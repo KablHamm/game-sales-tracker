@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Sales Tracker</title>
+<style>
+:root {
+  --bg: #f4f5f7; --panel: #ffffff; --ink: #16181d; --muted: #646b78; --line: #e2e5ea;
+  --accent: #3f5bd8; --accent-ink: #fff; --good: #138a4b; --good-bg: #e3f5eb; --warn-bg: #fff4dc; --warn: #8a5a00;
+  --bad: #c0392b; --chip: #eef0f4;
+  --steam: #1b2838; --gog: #7b2fbe; --xbox: #107c10;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318; --panel: #1a1d24; --ink: #e8eaef; --muted: #9aa1ae; --line: #2a2e38;
+    --accent: #6d84f0; --accent-ink: #0d0f14; --good: #4fd08a; --good-bg: #163325; --warn-bg: #3a2e12; --warn: #f0c060;
+    --bad: #ff7b6b; --chip: #242833; --steam: #66c0f4; --gog: #b77cf0; --xbox: #4fc34f;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+header h1 { font-size: 22px; margin: 0; letter-spacing: -.01em; }
+header .sub { color: var(--muted); font-size: 13px; }
+header .spacer { flex: 1; }
+button, select, input { font: inherit; color: inherit; }
+button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 7px 13px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .55; cursor: progress; }
+button.icon { padding: 4px 9px; color: var(--muted); }
+input[type=text], input[type=number], select { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 7px 10px; }
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.panel h2 { font-size: 15px; margin: 0 0 12px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 180px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.settings { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+.settings label { display: flex; gap: 6px; align-items: center; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--chip); }
+.pill.on { background: var(--good-bg); color: var(--good); }
+.pill.off { background: var(--warn-bg); color: var(--warn); }
+.tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+.tabs button { border-radius: 8px; }
+.tabs button[aria-selected=true] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+.results { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow: auto; }
+.res { display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; padding: 6px; border-radius: 8px; border: 1px solid var(--line); }
+.res img { width: 92px; height: 43px; object-fit: cover; border-radius: 4px; background: var(--chip); }
+.res .t { font-weight: 600; font-size: 14px; }
+.res .act { display: flex; gap: 6px; align-items: center; }
+.res input { width: 92px; }
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.toolbar h2 { margin: 0 8px 0 0; font-size: 17px; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 8px 8px 0; }
+.seg button[aria-pressed=true] { background: var(--chip); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card.hit { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
+.card .img { position: relative; aspect-ratio: 460/215; background: var(--chip); }
+.card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: .02em; }
+.badge.steam { background: #1b2838; } .badge.gog { background: #7b2fbe; } .badge.xbox { background: #107c10; }
+.card .x { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,.55); color: #fff; border: 0; border-radius: 6px; padding: 2px 8px; }
+.card .body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card .title { font-weight: 600; text-decoration: none; }
+.card .title:hover { text-decoration: underline; }
+.price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price .now { font-size: 22px; font-weight: 700; }
+.price .was { text-decoration: line-through; color: var(--muted); font-size: 13px; }
+.price .off { background: var(--good-bg); color: var(--good); font-weight: 700; font-size: 12px; padding: 1px 6px; border-radius: 4px; }
+.target { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.target input { width: 96px; padding: 5px 8px; }
+.status { font-size: 13px; font-weight: 600; }
+.status.hit { color: var(--good); }
+.status.none { color: var(--warn); }
+.meta { font-size: 12px; color: var(--muted); margin-top: auto; }
+.empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+#toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: calc(100% - 32px); }
+#toast.show { opacity: 1; }
+.err { color: var(--bad); }
+.phone { display: flex; gap: 18px; align-items: flex-start; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.phone ol { margin: 0; padding-left: 20px; flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 8px; }
+.phone details { flex-basis: 100%; }
+.qr { background: #fff; padding: 8px; border-radius: 8px; line-height: 0; }
+.qr:empty { display: none; }
+code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size: 13px; user-select: all; word-break: break-all; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🎮 Game Sales Tracker</h1>
+      <div class="sub" id="lastCheck">Loading…</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="primary" id="checkBtn">Check prices now</button>
+    <button id="quitBtn" title="Stop the app (background checks keep running)">Quit</button>
+  </header>
+
+  <div class="panel settings">
+    <label>Region <select id="country"></select></label>
+    <label>Background checks <span id="schedPill" class="pill">…</span></label>
+    <label>every <select id="hours">
+      <option value="1">1 hour</option><option value="2">2 hours</option><option value="4">4 hours</option>
+      <option value="6">6 hours</option><option value="12">12 hours</option><option value="24">24 hours</option>
+    </select></label>
+    <button id="schedBtn">…</button>
+    <span class="small muted" id="schedInfo"></span>
+  </div>
+
+  <div class="panel">
+    <h2>Notifications</h2>
+    <div class="settings">
+      <label><input type="checkbox" id="desktopOn"> Windows pop-ups</label>
+      <button id="testBtn">Test on this PC</button>
+      <label><input type="checkbox" id="phoneOn"> Phone (free ntfy app)</label>
+      <button id="testPhoneBtn" hidden>Test on my phone</button>
+    </div>
+    <div id="phoneSetup" class="phone" hidden>
+      <div id="qr" class="qr" aria-label="QR code for your phone alert channel"></div>
+      <ol class="small">
+        <li>Install <b>ntfy</b> on your phone:
+          <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> ·
+          <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></li>
+        <li>In the app tap <b>+</b> (Subscribe to topic) and enter this topic name:
+          <div class="row" style="margin-top:6px"><code id="topic"></code><button id="copyTopic" class="icon">Copy</button></div>
+          <span class="muted">On Android you can scan the QR code instead.</span></li>
+        <li>Click <b>Test on my phone</b> above. You should get a notification within a few seconds.</li>
+      </ol>
+      <details class="small muted">
+        <summary>Privacy and advanced options</summary>
+        <p>Alerts go through the free public server at ntfy.sh. Your topic name is long and random, so only someone who knows it
+          can see your alerts, and they only contain the game name and price. To change it, make a new topic and subscribe to that one instead.</p>
+        <div class="row"><button id="newTopic">Make a new topic</button>
+          <label class="row">Server <input type="text" id="ntfyServer" style="width:220px"></label></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>☁️ Run on GitHub, so alerts work when your PC is off</h2>
+    <div id="cloudOff">
+      <p class="small muted" style="margin-top:0">Puts the tracker in a <b>private</b> repository on your GitHub account. GitHub Actions then checks
+        prices on schedule and sends alerts to your phone, even when this PC is off. This app keeps working as before.
+        Changes you make here are uploaded automatically. It's free (private repos get 2,000 Actions minutes a month,
+        and each check uses about 1). Requires the GitHub CLI to be signed in.</p>
+      <form class="row" id="cloudForm">
+        <label class="row small">Repository name <input type="text" id="repoName" value="game-sales-tracker" style="width:200px"></label>
+        <button class="primary" type="submit">Set up on GitHub</button>
+      </form>
+    </div>
+    <div id="cloudOn" hidden>
+      <div class="small" id="cloudInfo" style="margin-bottom:10px"></div>
+      <div class="row">
+        <button id="cloudRun">Run cloud check now</button>
+        <button id="cloudPublish" title="Use after changing the app's code">Upload code changes</button>
+        <button id="cloudDisconnect" class="icon">Disconnect this PC</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h2>Add a game</h2>
+      <div class="tabs" role="tablist" id="storeTabs"></div>
+      <form class="row" id="searchForm">
+        <input type="text" class="grow" id="term" placeholder="Search by name, or paste a store link" autocomplete="off">
+        <button class="primary" type="submit">Search</button>
+      </form>
+      <div class="results" id="results"></div>
+    </div>
+    <div class="panel">
+      <h2>Import your Steam wishlist</h2>
+      <p class="small muted" style="margin-top:0">Paste your Steam profile link, SteamID or custom URL name. Your profile's
+        <b>Game details</b> must be set to Public (Steam &gt; Edit Profile &gt; Privacy Settings). Run it again any time to pick up new games.</p>
+      <form class="row" id="importForm">
+        <input type="text" class="grow" id="profile" placeholder="https://steamcommunity.com/id/yourname">
+        <button class="primary" type="submit">Import</button>
+      </form>
+      <p class="small muted">GOG and Xbox only show wishlists when you're signed in, so add those games with the search on the left.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <h2>Your wishlist</h2>
+    <div class="seg" id="filter">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="hit" aria-pressed="false">At my price</button>
+      <button data-f="none" aria-pressed="false">No target yet</button>
+    </div>
+    <select id="sort">
+      <option value="closest">Closest to my price</option>
+      <option value="discount">Biggest discount</option>
+      <option value="price">Lowest price</option>
+      <option value="name">Name</option>
+      <option value="added">Recently added</option>
+    </select>
+    <select id="storeFilter"><option value="">All stores</option></select>
+    <input type="text" id="q" placeholder="Filter…" style="width:150px">
+    <span class="small muted" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+let S = null, store = "steam", filter = "all";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = (v, cur) => v == null ? "—" :
+  new Intl.NumberFormat("en-GB", {style: "currency", currency: cur || "GBP"}).format(v);
+const when = iso => iso ? new Date(iso).toLocaleString("en-GB", {weekday: "short", hour: "2-digit", minute: "2-digit", day: "numeric", month: "short"}) : "never";
+const curOf = () => S ? ({GB:"GBP",US:"USD",IE:"EUR",DE:"EUR",CA:"CAD",AU:"AUD"}[S.settings.country] || "GBP") : "GBP";
+
+function flash(msg, isErr) {
+  const t = $("toast"); t.textContent = msg; t.classList.toggle("err", !!isErr); t.classList.add("show");
+  clearTimeout(flash.t); flash.t = setTimeout(() => t.classList.remove("show"), 4500);
+}
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({error: "Bad response"}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+async function busy(btn, fn) {
+  const label = btn.textContent; btn.disabled = true; btn.textContent = "Working…";
+  try { return await fn(); } catch (e) { flash(e.message, true); } finally { btn.disabled = false; if (btn.textContent === "Working…") btn.textContent = label; renderSettings(); }
+}
+
+function renderSettings() {
+  const c = $("country");
+  if (!c.options.length) for (const [k, v] of Object.entries(S.regions)) c.add(new Option(v, k));
+  c.value = S.settings.country;
+  $("hours").value = String(S.settings.check_hours);
+  const sc = S.schedule, cl = S.cloud;
+  $("schedPill").textContent = cl ? "On GitHub" : sc.installed ? "On" : "Off";
+  $("schedPill").className = "pill " + (cl || sc.installed ? "on" : "off");
+  $("schedBtn").hidden = !!cl;
+  $("schedBtn").textContent = sc.installed ? "Turn off" : "Turn on";
+  $("schedInfo").textContent = cl ? "Checks run on GitHub, even when this PC is off." :
+    sc.installed ? `Next check: ${when(sc.next_run)}` : "Turn on to get notified even when this page is closed.";
+  renderCloud();
+  $("lastCheck").textContent = `${S.games.length} game${S.games.length === 1 ? "" : "s"} tracked · last checked ${when(S.last_check)}`;
+  renderPhone();
+  if (!$("profile").value && S.settings.steam_profile) $("profile").value = S.settings.steam_profile;
+  const sf = $("storeFilter");
+  if (sf.options.length === 1) for (const [k, v] of Object.entries(S.stores)) sf.add(new Option(v, k));
+  const tabs = $("storeTabs");
+  if (!tabs.children.length) for (const [k, v] of Object.entries(S.stores)) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = v; b.dataset.s = k;
+    b.setAttribute("role", "tab"); b.onclick = () => { store = k; renderTabs(); $("results").innerHTML = ""; $("term").focus(); $("term").select(); };
+    tabs.append(b);
+  }
+  renderTabs();
+}
+function renderCloud() {
+  const cl = S.cloud;
+  $("cloudOff").hidden = !!cl; $("cloudOn").hidden = !cl;
+  if (!cl) return;
+  const r = cl.last_run;
+  const runText = !r ? "No cloud checks yet." :
+    r.status !== "completed" ? `A cloud check is running now (started ${when(r.at)}).` :
+    r.conclusion === "success" ? `Last cloud check: ${when(r.at)} ✓` : `Last cloud check ${when(r.at)} failed (${esc(r.conclusion)}).`;
+  $("cloudInfo").innerHTML = `Connected to <a href="${esc(cl.url)}" target="_blank" rel="noopener"><b>${esc(cl.repo)}</b></a> (private).
+    ${r ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${runText}</a>` : runText}
+    ${cl.pending_upload ? `<span class="err"> Your latest changes haven't uploaded yet. They'll retry automatically.</span>` : ""}
+    ${cl.error ? `<span class="err"> ${esc(cl.error)}</span>` : ""}
+    ${!S.settings.phone_enabled ? `<span class="err"> Turn on phone notifications. Cloud alerts can only go to your phone.</span>` : ""}`;
+}
+let qrFor = null;
+function renderPhone() {
+  const s = S.settings, on = !!s.phone_enabled;
+  $("desktopOn").checked = s.desktop_enabled !== false;
+  $("phoneOn").checked = on;
+  $("phoneSetup").hidden = !on;
+  $("testPhoneBtn").hidden = !on;
+  $("topic").textContent = s.ntfy_topic || "";
+  if (document.activeElement !== $("ntfyServer")) $("ntfyServer").value = s.ntfy_server || "https://ntfy.sh";
+  const link = `${(s.ntfy_server || "https://ntfy.sh").replace(/\/$/, "")}/${s.ntfy_topic}`;
+  if (on && s.ntfy_topic && qrFor !== link && window.QRCode) {
+    $("qr").innerHTML = "";
+    new QRCode($("qr"), {text: link, width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M});
+    $("qr").title = link; qrFor = link;
+  }
+}
+function renderTabs() {
+  for (const b of $("storeTabs").children) b.setAttribute("aria-selected", b.dataset.s === store);
+  $("term").placeholder = {steam: "Search Steam, or paste a store.steampowered.com link",
+    gog: "Search GOG, or paste a gog.com/game/… link", xbox: "Search Xbox, or paste an xbox.com/…/store/… link"}[store];
+}
+
+function statusOf(g) {
+  if (g.error) return {cls: "none", text: g.error, rank: 3};
+  if (g.price == null) return {cls: "none", text: "No price available (unreleased?)", rank: 3};
+  if (g.target == null) return {cls: "none", text: "Set a target price to get alerts", rank: 2};
+  if (g.price <= g.target) return {cls: "hit", text: "✓ At or below your price!", rank: 0};
+  return {cls: "", text: `${money(g.price - g.target, g.currency)} above your price`, rank: 1};
+}
+
+function renderGrid() {
+  const q = $("q").value.trim().toLowerCase(), sf = $("storeFilter").value, sort = $("sort").value;
+  let list = S.games.filter(g =>
+    (filter === "all" || (filter === "hit" && g.target != null && g.price != null && g.price <= g.target) || (filter === "none" && g.target == null)) &&
+    (!sf || g.store === sf) && (!q || g.title.toLowerCase().includes(q)));
+  const gap = g => g.price == null ? 1e9 : g.target == null ? 1e8 : (g.price - g.target) / Math.max(g.target, 1);
+  const cmp = {
+    closest: (a, b) => statusOf(a).rank - statusOf(b).rank || gap(a) - gap(b),
+    discount: (a, b) => (b.discount || 0) - (a.discount || 0),
+    price: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9),
+    name: (a, b) => a.title.localeCompare(b.title),
+    added: (a, b) => (b.added || "").localeCompare(a.added || ""),
+  }[sort];
+  list.sort(cmp);
+  $("count").textContent = list.length !== S.games.length ? `${list.length} of ${S.games.length}` : "";
+  const grid = $("grid");
+  if (!S.games.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">Nothing tracked yet. Import your Steam wishlist or search for a game above.</div>`; return; }
+  if (!list.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No games match.</div>`; return; }
+  grid.innerHTML = list.map(g => {
+    const st = statusOf(g), hit = st.cls === "hit";
+    const label = {steam: "STEAM", gog: "GOG", xbox: "XBOX"}[g.store];
+    return `<div class="card${hit ? " hit" : ""}">
+      <div class="img">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+        <span class="badge ${g.store}">${label}</span>
+        <button class="x" data-rm="${esc(g.key)}" title="Stop tracking" aria-label="Stop tracking ${esc(g.title)}">✕</button></div>
+      <div class="body">
+        <a class="title" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>
+        <div class="price"><span class="now">${g.price === 0 ? "Free" : money(g.price, g.currency)}</span>
+          ${g.discount ? `<span class="was">${money(g.base_price, g.currency)}</span><span class="off">-${g.discount}%</span>` : ""}</div>
+        <label class="target">Alert me at or below
+          <input type="number" min="0" step="0.01" inputmode="decimal" value="${g.target ?? ""}" placeholder="e.g. 10" data-key="${esc(g.key)}"></label>
+        <div class="status ${st.cls}">${esc(st.text)}</div>
+        <div class="meta">${g.lowest != null ? `Lowest seen ${money(g.lowest, g.currency)} · ` : ""}checked ${when(g.checked)}</div>
+      </div></div>`;
+  }).join("");
+}
+function render() { renderSettings(); renderGrid(); }
+
+$("grid").addEventListener("change", async e => {
+  const i = e.target.closest("input[data-key]"); if (!i) return;
+  try { S = await api("/api/update", {key: i.dataset.key, target: i.value}); render(); flash(i.value ? "Target saved" : "Target cleared"); }
+  catch (err) { flash(err.message, true); }
+});
+$("grid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input[data-key]")) e.target.blur(); });
+$("grid").addEventListener("click", async e => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  const g = S.games.find(x => x.key === b.dataset.rm);
+  if (!confirm(`Stop tracking ${g ? g.title : "this game"}?`)) return;
+  S = await api("/api/remove", {key: b.dataset.rm}); render();
+});
+
+let lastResults = [];
+$("searchForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const term = $("term").value.trim(); if (!term) return;
+  const btn = e.submitter || e.target.querySelector("button");
+  await busy(btn, async () => {
+    const {results} = await api("/api/search", {store, term});
+    lastResults = results;
+    $("results").innerHTML = results.length ? results.map((r, i) => `
+      <div class="res">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : "<span></span>"}
+        <div><div class="t">${esc(r.title)}</div><div class="small muted">${r.price === 0 ? "Free" : money(r.price, r.currency)}
+          ${r.discount ? ` · <span style="color:var(--good)">-${r.discount}%</span> from ${money(r.base_price, r.currency)}` : ""}</div></div>
+        <div class="act">${r.tracked ? `<span class="small muted">Tracking</span>` :
+          `<input type="number" min="0" step="0.01" placeholder="Target" data-i="${i}" aria-label="Target price for ${esc(r.title)}">
+           <button data-add="${i}">Track</button>`}</div></div>`).join("")
+      : `<div class="small muted">No results on ${esc(S.stores[store])}.</div>`;
+  });
+});
+$("results").addEventListener("click", async e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const r = lastResults[+b.dataset.add], t = $("results").querySelector(`input[data-i="${b.dataset.add}"]`).value;
+  await busy(b, async () => {
+    S = await api("/api/add", {item: r, target: t}); r.tracked = true; render();
+    b.parentElement.innerHTML = `<span class="small muted">Tracking</span>`;
+    flash(`Tracking ${r.title}` + (t ? ` (alert at ${money(+t, r.currency)})` : " (set a target price below)"));
+  });
+});
+$("results").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.dataset.i) { e.preventDefault(); $("results").querySelector(`[data-add="${e.target.dataset.i}"]`).click(); }
+});
+
+$("importForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.submitter || e.target.querySelector("button");
+  await busy(btn, async () => {
+    const r = await api("/api/import-steam", {profile: $("profile").value});
+    S = r; render();
+    flash(`Steam wishlist: ${r.result.wishlist_size} games, ${r.result.added} new. Set target prices below.`);
+    if (r.result.added) { filter = "none"; syncFilter(); renderGrid(); }
+  });
+});
+$("checkBtn").onclick = e => busy(e.target, async () => {
+  const r = await api("/api/check", {}); S = r; render();
+  const hits = r.result.hits.length;
+  flash(`Checked ${r.result.checked} games` + (hits ? ` · ${hits} at your price 🎉` : "") +
+        (r.result.cloud ? " · cloud check started (alerts go to your phone)" : "") +
+        (r.result.errors.length ? ` · problem: ${r.result.errors.join("; ")}` : ""), r.result.errors.length > 0);
+});
+$("country").onchange = e => busy($("checkBtn"), async () => { S = await api("/api/settings", {country: e.target.value}); render(); flash("Region changed, prices refreshed"); });
+$("hours").onchange = e => busy($("schedBtn"), async () => { S = await api("/api/settings", {check_hours: +e.target.value}); render(); flash("Check frequency saved"); });
+$("schedBtn").onclick = e => busy(e.target, async () => { S = await api("/api/schedule", {enabled: !S.schedule.installed}); render();
+  flash(S.schedule.installed ? "Background checks on" : "Background checks off"); });
+$("testBtn").onclick = e => busy(e.target, async () => { await api("/api/test-notification", {}); flash("Sent. Look at the bottom-right of your screen."); });
+const setting = async (body, msg) => { try { S = await api("/api/settings", body); render(); if (msg) flash(msg); } catch (e) { flash(e.message, true); render(); } };
+$("desktopOn").onchange = e => setting({desktop_enabled: e.target.checked}, e.target.checked ? "Windows pop-ups on" : "Windows pop-ups off");
+$("phoneOn").onchange = e => setting({phone_enabled: e.target.checked}, e.target.checked ? "Phone alerts on. Follow the steps to subscribe" : "Phone alerts off");
+$("newTopic").onclick = () => { if (confirm("Make a new topic? You'll need to subscribe to the new one in the ntfy app.")) setting({new_topic: true}, "New topic created. Subscribe to it in the app"); };
+$("ntfyServer").onchange = e => setting({ntfy_server: e.target.value}, "Server saved");
+$("copyTopic").onclick = async () => { try { await navigator.clipboard.writeText(S.settings.ntfy_topic); flash("Topic copied"); } catch { flash("Select the topic and copy it", true); } };
+$("testPhoneBtn").onclick = e => busy(e.target, async () => { await api("/api/test-phone", {}); flash("Sent! Check your phone."); });
+$("cloudForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const btn = e.submitter || e.target.querySelector("button");
+  busy(btn, async () => {
+    const r = await api("/api/cloud-setup", {name: $("repoName").value});
+    S = r; render();
+    flash(`All set! Running on GitHub as ${r.result.repo}. The first check has started.`);
+  });
+});
+$("cloudRun").onclick = e => busy(e.target, async () => { S = await api("/api/check", {}); render(); flash("Cloud check started. Any alerts arrive on your phone in about a minute."); });
+$("cloudPublish").onclick = e => busy(e.target, async () => { await api("/api/cloud-publish", {}); flash("Code uploaded to GitHub"); });
+$("cloudDisconnect").onclick = () => {
+  if (!confirm("Stop syncing this PC with GitHub?\n\nThe repository and its scheduled checks keep running. To stop those, disable the workflow or delete the repository on GitHub.")) return;
+  busy($("cloudDisconnect"), async () => { S = await api("/api/cloud-disconnect", {}); render(); flash("Disconnected. You can turn local background checks back on above."); });
+};
+$("quitBtn").onclick = async () => { await api("/api/quit", {}).catch(() => {}); document.body.innerHTML =
+  `<div class="wrap"><div class="empty">Tracker closed. ${S && S.schedule.installed ? "Background price checks will keep running." : ""} You can close this tab.</div></div>`; };
+
+function syncFilter() { for (const b of $("filter").children) b.setAttribute("aria-pressed", b.dataset.f === filter); }
+$("filter").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f; syncFilter(); renderGrid(); };
+for (const id of ["sort", "storeFilter"]) $(id).onchange = renderGrid;
+$("q").oninput = renderGrid;
+
+api("/api/state").then(s => { S = s; render(); }).catch(e => flash(e.message, true));
+</script>
+</body>
+</html>

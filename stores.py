@@ -1,0 +1,318 @@
+"""Store adapters for Steam, GOG and Xbox / Microsoft Store.
+
+Each adapter can search for games and fetch current prices for a batch of IDs.
+Every price comes back as a dict:
+    {"price": float|None, "base_price": float|None, "discount": int, "currency": str}
+Only public, no-login endpoints are used.
+"""
+import json
+import re
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) GameSalesTracker/1.0"
+
+# Region settings: country code -> currency, Xbox locale
+REGIONS = {
+    "GB": {"currency": "GBP", "locale": "en-GB", "name": "United Kingdom (£)"},
+    "US": {"currency": "USD", "locale": "en-US", "name": "United States ($)"},
+    "IE": {"currency": "EUR", "locale": "en-IE", "name": "Ireland (€)"},
+    "DE": {"currency": "EUR", "locale": "de-DE", "name": "Germany (€)"},
+    "CA": {"currency": "CAD", "locale": "en-CA", "name": "Canada ($)"},
+    "AU": {"currency": "AUD", "locale": "en-AU", "name": "Australia ($)"},
+}
+
+
+def region(country):
+    return REGIONS.get(country, REGIONS["GB"])
+
+
+def _get(url, as_json=True):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        body = r.read().decode("utf-8", "replace")
+    return json.loads(body) if as_json else body
+
+
+def _chunks(seq, n):
+    for i in range(0, len(seq), n):
+        yield seq[i:i + n]
+
+
+def _no_price(currency):
+    return {"price": None, "base_price": None, "discount": 0, "currency": currency}
+
+
+# --------------------------------------------------------------------------- Steam
+class Steam:
+    key = "steam"
+    name = "Steam"
+
+    @staticmethod
+    def url(store_id, country="GB"):
+        return f"https://store.steampowered.com/app/{store_id}/"
+
+    @staticmethod
+    def _items(appids, country):
+        """IStoreBrowseService/GetItems: names, images and prices in one batched call."""
+        out = {}
+        for batch in _chunks([int(a) for a in appids], 50):
+            payload = {
+                "ids": [{"appid": a} for a in batch],
+                "context": {"language": "english", "country_code": country},
+                "data_request": {"include_assets": True},
+            }
+            url = ("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json="
+                   + urllib.parse.quote(json.dumps(payload)))
+            data = _get(url)
+            for it in data.get("response", {}).get("store_items", []):
+                out[str(it.get("appid") or it.get("id"))] = it
+        return out
+
+    @staticmethod
+    def _parse(it, currency):
+        p = _no_price(currency)
+        opt = it.get("best_purchase_option")
+        if opt and opt.get("final_price_in_cents") is not None:
+            final = int(opt["final_price_in_cents"]) / 100
+            orig = opt.get("original_price_in_cents")
+            p["price"] = final
+            p["base_price"] = int(orig) / 100 if orig else final
+            p["discount"] = int(opt.get("discount_pct") or 0)
+        elif it.get("is_free"):
+            p["price"] = p["base_price"] = 0.0
+        return p
+
+    @staticmethod
+    def _image(it):
+        a = it.get("assets") or {}
+        fmt, header = a.get("asset_url_format"), a.get("header")
+        if fmt and header:
+            return "https://shared.akamai.steamstatic.com/store_item_assets/" + fmt.replace("${FILENAME}", header)
+        return f"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{it.get('appid')}/header.jpg"
+
+    @classmethod
+    def prices(cls, ids, country):
+        cur = region(country)["currency"]
+        items = cls._items(ids, country)
+        return {i: cls._parse(items[i], cur) if i in items else None for i in map(str, ids)}
+
+    @classmethod
+    def details(cls, ids, country):
+        """Title, image and price for each app id."""
+        cur = region(country)["currency"]
+        items = cls._items(ids, country)
+        out = {}
+        for i, it in items.items():
+            if it.get("success") != 1:
+                continue
+            out[i] = {"store": "steam", "store_id": i, "title": it.get("name") or f"App {i}",
+                      "image": cls._image(it), "url": cls.url(i), **cls._parse(it, cur)}
+        return out
+
+    @classmethod
+    def search(cls, term, country):
+        m = re.search(r"store\.steampowered\.com/app/(\d+)", term) or re.fullmatch(r"\s*(\d{2,9})\s*", term)
+        if m:
+            return list(cls.details([m.group(1)], country).values())
+        data = _get("https://store.steampowered.com/api/storesearch/?l=english&cc="
+                    + country + "&term=" + urllib.parse.quote(term))
+        ids = [str(x["id"]) for x in data.get("items", []) if x.get("type") == "app"][:10]
+        det = cls.details(ids, country) if ids else {}
+        return [det[i] for i in ids if i in det]
+
+    @staticmethod
+    def resolve_steamid(profile):
+        """Accept a SteamID64, a profile URL (/profiles/<id> or /id/<name>) or a custom name."""
+        profile = profile.strip()
+        m = re.search(r"(7656119\d{10})", profile)
+        if m:
+            return m.group(1)
+        m = re.search(r"steamcommunity\.com/id/([^/?#]+)", profile)
+        vanity = m.group(1) if m else profile.strip("/")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{2,64}", vanity):
+            raise ValueError("That doesn't look like a Steam profile link, ID or custom URL name.")
+        xml = _get(f"https://steamcommunity.com/id/{urllib.parse.quote(vanity)}/?xml=1", as_json=False)
+        try:
+            node = ET.fromstring(xml).find("steamID64")
+        except ET.ParseError:
+            node = None
+        if node is None or not (node.text or "").strip():
+            raise ValueError(f"Couldn't find a Steam profile called '{vanity}'.")
+        return node.text.strip()
+
+    @staticmethod
+    def wishlist_appids(steamid):
+        data = _get(f"https://api.steampowered.com/IWishlistService/GetWishlist/v1/?steamid={steamid}")
+        items = data.get("response", {}).get("items")
+        if items is None:
+            raise ValueError("Steam returned no wishlist. Make sure your profile's 'Game details' "
+                             "privacy setting is Public (Steam > Edit Profile > Privacy Settings).")
+        return [str(x["appid"]) for x in items]
+
+
+# --------------------------------------------------------------------------- GOG
+class GOG:
+    key = "gog"
+    name = "GOG"
+
+    @staticmethod
+    def url(slug_or_id, country="GB"):
+        return f"https://www.gog.com/en/game/{slug_or_id}"
+
+    @staticmethod
+    def _catalog(query, country, limit=12):
+        cur = region(country)["currency"]
+        url = ("https://catalog.gog.com/v1/catalog?limit=%d&order=desc:score&locale=en-US&countryCode=%s"
+               "&currencyCode=%s&productType=in:game,pack&query=like:%s"
+               % (limit, country, cur, urllib.parse.quote(query)))
+        return _get(url).get("products", [])
+
+    @staticmethod
+    def _from_catalog(p, currency):
+        price = p.get("price") or {}
+        fm, bm = price.get("finalMoney") or {}, price.get("baseMoney") or {}
+        final = float(fm["amount"]) if fm.get("amount") is not None else None
+        base = float(bm["amount"]) if bm.get("amount") is not None else final
+        disc = 0
+        if final is not None and base:
+            disc = round((1 - final / base) * 100)
+        return {"store": "gog", "store_id": str(p["id"]), "title": p.get("title"),
+                "image": p.get("coverHorizontal"), "url": GOG.url(p.get("slug")),
+                "price": final, "base_price": base, "discount": max(disc, 0),
+                "currency": fm.get("currency") or currency}
+
+    @classmethod
+    def search(cls, term, country):
+        cur = region(country)["currency"]
+        m = re.search(r"gog\.com/(?:[a-z]{2}/)?game/([a-z0-9_]+)", term)
+        if m:  # a pasted store link: read the product id from the page, then look it up
+            slug = m.group(1)
+            html = _get(f"https://www.gog.com/en/game/{slug}", as_json=False)
+            idm = re.search(r'card-product="(\d+)"', html) or re.search(r'productId:\s*"(\d+)"', html)
+            if not idm:
+                return []
+            pid = idm.group(1)
+            title_m = re.search(r'<meta property="og:title" content="([^"]+)"', html)
+            img_m = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+            title = title_m.group(1) if title_m else slug.replace("_", " ").title()
+            title = re.sub(r"\s*(-|\|)?\s*(on\s+)?GOG\.com\s*$", "", title, flags=re.I)
+            title = re.sub(r"\s*[-–]?\s*\d+%\s*off\s*$", "", title, flags=re.I).strip()
+            # prefer the catalog entry (nicer image + title) if a title search finds it
+            for p in cls._catalog(title, country, 24):
+                if str(p["id"]) == pid:
+                    return [cls._from_catalog(p, cur)]
+            price = cls.prices([pid], country).get(pid) or _no_price(cur)
+            return [{"store": "gog", "store_id": pid, "title": title,
+                     "image": img_m.group(1) if img_m else None, "url": cls.url(slug), **price}]
+        return [cls._from_catalog(p, cur) for p in cls._catalog(term, country)]
+
+    @staticmethod
+    def prices(ids, country):
+        cur = region(country)["currency"]
+        out = {str(i): None for i in ids}
+        for batch in _chunks([str(i) for i in ids], 40):
+            data = _get("https://api.gog.com/products/prices?ids=%s&countryCode=%s&currency=%s"
+                        % (",".join(batch), country, cur))
+            for item in data.get("_embedded", {}).get("items", []):
+                emb = item.get("_embedded", {})
+                pid = str(emb.get("product", {}).get("id"))
+                for pr in emb.get("prices", []):
+                    if pr.get("currency", {}).get("code") != cur:
+                        continue
+                    final = int(pr["finalPrice"].split()[0]) / 100
+                    base = int(pr["basePrice"].split()[0]) / 100
+                    disc = round((1 - final / base) * 100) if base else 0
+                    out[pid] = {"price": final, "base_price": base, "discount": max(disc, 0), "currency": cur}
+        return out
+
+
+# --------------------------------------------------------------------------- Xbox
+class Xbox:
+    key = "xbox"
+    name = "Xbox / Microsoft Store"
+
+    @staticmethod
+    def url(store_id, country="GB", title=None):
+        slug = re.sub(r"[^a-z0-9]+", "-", (title or "game").lower()).strip("-") or "game"
+        return f"https://www.xbox.com/{region(country)['locale']}/games/store/{slug}/{store_id}"
+
+    @staticmethod
+    def _products(ids, country):
+        loc = region(country)["locale"]
+        out = {}
+        for batch in _chunks([i.upper() for i in ids], 20):
+            data = _get("https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds=%s&market=%s&languages=%s"
+                        % (",".join(batch), country, loc))
+            for p in data.get("Products", []):
+                out[p["ProductId"].upper()] = p
+        return out
+
+    @staticmethod
+    def _parse(p, currency):
+        """Cheapest real purchase option. Skips Game Pass upsells, which show as £0 and need a subscription."""
+        best = None
+        for sku in p.get("DisplaySkuAvailabilities", []):
+            for a in sku.get("Availabilities", []):
+                if "Purchase" not in (a.get("Actions") or []) or a.get("RemediationRequired"):
+                    continue
+                pr = (a.get("OrderManagementData") or {}).get("Price") or {}
+                if pr.get("CurrencyCode") != currency or pr.get("ListPrice") is None:
+                    continue
+                lp, msrp = float(pr["ListPrice"]), float(pr.get("MSRP") or pr["ListPrice"])
+                if best is None or lp < best[0]:
+                    best = (lp, max(msrp, lp))
+        if best is None:
+            return _no_price(currency)
+        lp, msrp = best
+        disc = round((1 - lp / msrp) * 100) if msrp else 0
+        return {"price": lp, "base_price": msrp, "discount": max(disc, 0), "currency": currency}
+
+    @staticmethod
+    def _image(p):
+        imgs = (p.get("LocalizedProperties") or [{}])[0].get("Images", [])
+        for purpose in ("SuperHeroArt", "TitledHeroArt", "BoxArt", "Poster", "Logo"):
+            for i in imgs:
+                if i.get("ImagePurpose") == purpose and i.get("Uri"):
+                    uri = i["Uri"]
+                    return ("https:" + uri if uri.startswith("//") else uri) + "?w=460"
+        return None
+
+    @classmethod
+    def details(cls, ids, country):
+        cur = region(country)["currency"]
+        out = {}
+        for pid, p in cls._products(ids, country).items():
+            title = (p.get("LocalizedProperties") or [{}])[0].get("ProductTitle") or pid
+            out[pid] = {"store": "xbox", "store_id": pid, "title": title, "image": cls._image(p),
+                        "url": cls.url(pid, country, title), **cls._parse(p, cur)}
+        return out
+
+    @classmethod
+    def prices(cls, ids, country):
+        cur = region(country)["currency"]
+        prods = cls._products(ids, country)
+        return {i: cls._parse(prods[i.upper()], cur) if i.upper() in prods else None for i in ids}
+
+    @classmethod
+    def search(cls, term, country):
+        m = re.search(r"(?:xbox\.com|microsoft\.com)/.*?\b([0-9A-Za-z]{12})(?:[/?#]|$)", term) \
+            or re.fullmatch(r"\s*(9[0-9A-Za-z]{11})\s*", term)
+        if m:
+            ids = [m.group(1).upper()]
+        else:
+            loc = region(country)["locale"]
+            data = _get("https://displaycatalog.mp.microsoft.com/v7.0/productFamilies/autosuggest?market=%s"
+                        "&languages=%s&productFamilyNames=Games&query=%s" % (country, loc, urllib.parse.quote(term)))
+            ids = []
+            for fam in data.get("Results", []):
+                for p in fam.get("Products", []):
+                    if p.get("ProductId") and p["ProductId"].upper() not in ids:
+                        ids.append(p["ProductId"].upper())
+            ids = ids[:10]
+        det = cls.details(ids, country) if ids else {}
+        return [det[i] for i in ids if i in det]
+
+
+STORES = {"steam": Steam, "gog": GOG, "xbox": Xbox}

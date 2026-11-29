@@ -1,0 +1,278 @@
+"""Run the price checks on GitHub Actions, so alerts keep coming when your PC is off.
+
+Talks to GitHub through its web API using the GitHub CLI's login (`gh auth token`), so git itself isn't needed.
+  - Your wishlist (data/wishlist.json) is uploaded whenever you change it in the app.
+  - GitHub Actions checks prices on a schedule, sends phone alerts, and saves data/prices.json in the repo.
+  - The app downloads the latest prices when you open it.
+The ntfy topic is stored as an encrypted repository secret (NTFY_TOPIC), never in a file.
+"""
+import base64
+import json
+import os
+import subprocess
+import threading
+import time
+import urllib.error
+import urllib.request
+
+import tracker
+
+API = "https://api.github.com"
+BASE = os.path.dirname(os.path.abspath(__file__))
+WORKFLOW = ".github/workflows/price-check.yml"
+CODE_FILES = ["app.py", "stores.py", "tracker.py", "notify.py", "scheduler.py", "github_sync.py",
+              "web/index.html", "README.md", "Game Sales Tracker.bat", ".gitignore"]
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+_token = None
+_push_lock = threading.Lock()
+_pending = threading.Event()
+_last_pull = 0.0
+_status_cache = (0.0, None)
+
+
+class GitHubError(Exception):
+    pass
+
+
+def _gh(*args, input_text=None):
+    r = subprocess.run(["gh", *args], capture_output=True, text=True, input=input_text,
+                       timeout=60, creationflags=NO_WINDOW)
+    if r.returncode != 0:
+        raise GitHubError((r.stderr or r.stdout).strip() or f"gh {args[0]} failed")
+    return r.stdout.strip()
+
+
+def token():
+    global _token
+    if not _token:
+        try:
+            _token = _gh("auth", "token")
+        except FileNotFoundError:
+            raise GitHubError("The GitHub CLI (gh) isn't installed. Get it from https://cli.github.com")
+        except GitHubError:
+            raise GitHubError("Not signed in to GitHub. Run 'gh auth login' in a terminal first.")
+    return _token
+
+
+def api(method, path, body=None):
+    req = urllib.request.Request(API + path, method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Authorization": f"Bearer {token()}",
+                                          "Accept": "application/vnd.github+json",
+                                          "X-GitHub-Api-Version": "2022-11-28",
+                                          "User-Agent": "GameSalesTracker/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read()).get("message", "")
+        except Exception:
+            msg = ""
+        err = GitHubError(f"GitHub {e.code}: {msg or e.reason}")
+        err.code = e.code
+        raise err
+
+
+# ------------------------------------------------------------------ files
+def get_file(repo, path):
+    """Returns (bytes, sha), or (None, None) if the file doesn't exist."""
+    try:
+        d = api("GET", f"/repos/{repo}/contents/{path}")
+    except GitHubError as e:
+        if getattr(e, "code", None) == 404:
+            return None, None
+        raise
+    return base64.b64decode(d["content"]), d["sha"]
+
+
+def put_file(repo, path, content, message):
+    for attempt in range(4):
+        _, sha = get_file(repo, path)
+        body = {"message": message, "content": base64.b64encode(content).decode()}
+        if sha:
+            body["sha"] = sha
+        try:
+            return api("PUT", f"/repos/{repo}/contents/{path}", body)
+        except GitHubError as e:
+            if getattr(e, "code", None) in (409, 422) and attempt < 3:  # someone else committed; retry
+                time.sleep(1.5)
+                continue
+            raise
+
+
+def _local(path):
+    with open(os.path.join(BASE, path), "rb") as f:
+        return f.read()
+
+
+def push_wishlist(repo):
+    """Upload data/wishlist.json (runs in the background after every change)."""
+    with _push_lock:
+        _pending.clear()
+        try:
+            put_file(repo, "data/wishlist.json", _local("data/wishlist.json"), "Update wishlist")
+            tracker.log("Uploaded wishlist to GitHub")
+        except Exception as e:
+            _pending.set()
+            tracker.log(f"ERROR uploading wishlist to GitHub: {e}")
+
+
+def push_async(repo):
+    _pending.set()
+    threading.Thread(target=push_wishlist, args=(repo,), daemon=True).start()
+
+
+def pull(repo, force=False):
+    """Download the latest prices (and wishlist, unless you have unsent changes). At most once a minute."""
+    global _last_pull
+    if not force and time.time() - _last_pull < 60:
+        return
+    _last_pull = time.time()
+    prices, _ = get_file(repo, "data/prices.json")
+    wishlist, _ = (None, None) if _pending.is_set() else get_file(repo, "data/wishlist.json")
+    with tracker.locked():
+        if prices is not None:
+            remote = json.loads(prices)
+            local = tracker._read(tracker.PRICES_FILE)
+            # keep prices for games added here that the cloud hasn't checked yet
+            for key, p in local.get("prices", {}).items():
+                remote.setdefault("prices", {}).setdefault(key, p)
+            tracker._write(tracker.PRICES_FILE, remote)
+        if wishlist is not None:
+            tracker._write(tracker.WISHLIST_FILE, json.loads(wishlist))
+
+
+# ------------------------------------------------------------------ workflow
+def workflow_yaml(hours):
+    hours = int(hours)
+    cron = "23 8 * * *" if hours >= 24 else ("23 * * * *" if hours <= 1 else f"23 */{hours} * * *")
+    return f"""name: Price check
+
+on:
+  schedule:
+    - cron: "{cron}"   # every {hours} hour(s), UTC
+  workflow_dispatch:     # lets the app start a check on demand
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check prices and send alerts
+        env:
+          NTFY_TOPIC: ${{{{ secrets.NTFY_TOPIC }}}}
+          NTFY_SERVER: ${{{{ vars.NTFY_SERVER }}}}
+        run: python app.py --check
+      - name: Save prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -q -m "Price check $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
+"""
+
+
+def set_schedule(repo, hours):
+    put_file(repo, WORKFLOW, workflow_yaml(hours).encode(), f"Check prices every {hours} hour(s)")
+
+
+def set_topic(repo, topic):
+    _gh("secret", "set", "NTFY_TOPIC", "--repo", repo, input_text=topic)
+
+
+def trigger_check(repo):
+    branch = api("GET", f"/repos/{repo}")["default_branch"]
+    api("POST", f"/repos/{repo}/actions/workflows/price-check.yml/dispatches", {"ref": branch})
+
+
+def status(repo):
+    """Latest cloud run (cached for a minute)."""
+    global _status_cache
+    if time.time() - _status_cache[0] < 60 and _status_cache[1] and _status_cache[1]["repo"] == repo:
+        return _status_cache[1]
+    out = {"repo": repo, "url": f"https://github.com/{repo}", "pending_upload": _pending.is_set()}
+    try:
+        runs = api("GET", f"/repos/{repo}/actions/workflows/price-check.yml/runs?per_page=1").get("workflow_runs", [])
+        if runs:
+            r = runs[0]
+            out["last_run"] = {"status": r["status"], "conclusion": r["conclusion"],
+                               "at": r["run_started_at"] or r["created_at"], "url": r["html_url"]}
+    except Exception as e:
+        out["error"] = str(e)
+    _status_cache = (time.time(), out)
+    return out
+
+
+def forget_status():
+    global _status_cache
+    _status_cache = (0.0, None)
+
+
+# ------------------------------------------------------------------ setup
+def publish_code(repo, hours, include_data=False, message="Update Game Sales Tracker"):
+    """Upload the app's code (and optionally your data) as a single commit."""
+    info = api("GET", f"/repos/{repo}")
+    branch = info["default_branch"]
+    head = api("GET", f"/repos/{repo}/git/ref/heads/{branch}")["object"]["sha"]
+    base_tree = api("GET", f"/repos/{repo}/git/commits/{head}")["tree"]["sha"]
+    files = {p: _local(p) for p in CODE_FILES if os.path.exists(os.path.join(BASE, p))}
+    files[WORKFLOW] = workflow_yaml(hours).encode()
+    if include_data:
+        for p in ("data/wishlist.json", "data/prices.json"):
+            if os.path.exists(os.path.join(BASE, p)):
+                files[p] = _local(p)
+    tree = []
+    for path, content in files.items():
+        blob = api("POST", f"/repos/{repo}/git/blobs",
+                   {"content": base64.b64encode(content).decode(), "encoding": "base64"})
+        tree.append({"path": path, "mode": "100644", "type": "blob", "sha": blob["sha"]})
+    new_tree = api("POST", f"/repos/{repo}/git/trees", {"base_tree": base_tree, "tree": tree})["sha"]
+    commit = api("POST", f"/repos/{repo}/git/commits", {"message": message, "tree": new_tree, "parents": [head]})
+    api("PATCH", f"/repos/{repo}/git/refs/heads/{branch}", {"sha": commit["sha"]})
+    return commit["sha"]
+
+
+def setup(name, hours, topic):
+    """Create a private repo, upload everything, store the ntfy topic as a secret. Returns 'owner/name'."""
+    login = api("GET", "/user")["login"]
+    repo = f"{login}/{name}"
+    try:
+        api("GET", f"/repos/{repo}")
+        exists = True
+    except GitHubError as e:
+        if getattr(e, "code", None) != 404:
+            raise
+        exists = False
+    if not exists:
+        api("POST", "/user/repos", {"name": name, "private": True, "auto_init": True,
+                                     "description": "Game Sales Tracker: wishlist price alerts"})
+        for _ in range(10):  # the new repo's first commit can take a moment to appear
+            try:
+                api("GET", f"/repos/{repo}/git/ref/heads/main")
+                break
+            except GitHubError:
+                time.sleep(1)
+    elif not api("GET", f"/repos/{repo}").get("private"):
+        raise GitHubError(f"{repo} already exists and is public. Pick another name so your wishlist stays private.")
+    elif get_file(repo, "github_sync.py")[0] is None:
+        raise GitHubError(f"You already have a repository called {repo}. Pick another name.")
+    publish_code(repo, hours, include_data=True, message="Set up Game Sales Tracker")
+    set_topic(repo, topic)
+    forget_status()
+    return repo

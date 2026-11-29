@@ -1,0 +1,61 @@
+"""Notifications: Windows toasts (driven through PowerShell) and phone push via ntfy (https://ntfy.sh)."""
+import base64
+import json
+import secrets
+import subprocess
+import urllib.request
+from xml.sax.saxutils import escape, quoteattr
+
+# Windows PowerShell's AppUserModelID: lets an unpackaged script show toasts.
+APP_ID = r"{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe"
+
+
+def toast(title, body, url=None):
+    """Show a Windows notification. Clicking it (or the button) opens `url` in the browser."""
+    launch = f" activationType=\"protocol\" launch={quoteattr(url)}" if url else ""
+    actions = (f"<actions><action content=\"Open store page\" activationType=\"protocol\" "
+               f"arguments={quoteattr(url)}/></actions>") if url else ""
+    # "reminder" keeps the toast on screen until dismissed; it needs a button, so only with a url
+    scenario = " scenario=\"reminder\"" if url else ""
+    xml = (f"<toast{launch}{scenario}><visual><binding template=\"ToastGeneric\">"
+           f"<text>{escape(title)}</text><text>{escape(body)}</text>"
+           f"<text placement=\"attribution\">Game Sales Tracker</text>"
+           f"</binding></visual>{actions}<audio src=\"ms-winsoundevent:Notification.Default\"/></toast>")
+    xml_b64 = base64.b64encode(xml.encode("utf-8")).decode("ascii")
+    script = f"""
+[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] > $null
+[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] > $null
+$xml = New-Object Windows.Data.Xml.Dom.XmlDocument
+$xml.LoadXml([System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{xml_b64}')))
+$t = New-Object Windows.UI.Notifications.ToastNotification $xml
+[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('{APP_ID}').Show($t)
+"""
+    encoded = base64.b64encode(script.encode("utf-16-le")).decode("ascii")
+    subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                    "-EncodedCommand", encoded],
+                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=60, check=False,
+                   capture_output=True)
+
+
+# --------------------------------------------------------------------------- phone (ntfy)
+DEFAULT_NTFY_SERVER = "https://ntfy.sh"
+
+
+def new_topic():
+    """A long random topic name. Anyone who knows it could read your alerts, so it must be unguessable."""
+    return "game-sales-" + secrets.token_urlsafe(15).replace("_", "x").replace("-", "y")
+
+
+def phone(topic, title, body, url=None, server=DEFAULT_NTFY_SERVER, priority=4):
+    """Send a push notification to the ntfy app on your phone. Tapping it opens `url`."""
+    if not topic:
+        raise ValueError("No phone topic set up")
+    msg = {"topic": topic, "title": title, "message": body, "priority": priority, "tags": ["video_game"]}
+    if url:
+        msg["click"] = url
+        msg["actions"] = [{"action": "view", "label": "Open store page", "url": url}]
+    req = urllib.request.Request((server or DEFAULT_NTFY_SERVER).rstrip("/") + "/",
+                                 data=json.dumps(msg).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": "GameSalesTracker/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read().decode("utf-8") or "{}")

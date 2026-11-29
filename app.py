@@ -1,0 +1,329 @@
+"""Game Sales Tracker.
+
+    python app.py              open the wishlist manager in your browser
+    python app.py --check      check prices now and notify (what the scheduled task runs)
+    python app.py --test-toast show a sample notification
+    python app.py --cloud-setup [repo-name]   put it on GitHub so checks run while your PC is off
+    python app.py --publish    upload code changes to your GitHub repo
+"""
+import json
+import os
+import re
+import socket
+import sys
+import threading
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import github_sync
+import notify
+import scheduler
+import tracker
+from stores import REGIONS, STORES, Steam
+
+HOST, PORT = "127.0.0.1", 8765
+WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "index.html")
+ALLOWED_HOSTS = {f"127.0.0.1:{PORT}", f"localhost:{PORT}"}
+
+
+def cloud_repo():
+    return tracker.local_settings().get("github_repo") or ""
+
+
+def _wishlist_changed():
+    repo = cloud_repo()
+    if repo:
+        github_sync.push_async(repo)
+
+
+tracker.on_wishlist_saved = _wishlist_changed
+
+
+def state(pull=True):
+    repo = cloud_repo()
+    cloud = None
+    if repo:
+        try:
+            if pull:
+                github_sync.pull(repo)
+            cloud = github_sync.status(repo)
+        except Exception as e:
+            cloud = {"repo": repo, "url": f"https://github.com/{repo}", "error": str(e)}
+    data = tracker.load()
+    return {**data, "regions": {k: v["name"] for k, v in REGIONS.items()},
+            "stores": {k: s.name for k, s in STORES.items()}, "schedule": scheduler.status(), "cloud": cloud}
+
+
+def cloud_setup(name):
+    name = (name or "game-sales-tracker").strip()
+    if not re.fullmatch(r"[A-Za-z0-9._-]{1,100}", name):
+        raise ValueError("Repository name can only use letters, numbers, '.', '-' and '_'")
+    with tracker.editing() as d:
+        s = d["settings"]
+        s["phone_enabled"] = True  # cloud alerts go to your phone
+        if not s["ntfy_topic"]:
+            s["ntfy_topic"] = notify.new_topic()
+        hours, topic = s["check_hours"], s["ntfy_topic"]
+    repo = github_sync.setup(name, hours, topic)
+    with tracker.editing() as d:
+        d["settings"]["github_repo"] = repo
+    scheduler.uninstall()  # GitHub does the checks now; avoids double alerts
+    try:
+        github_sync.trigger_check(repo)  # first check straight away
+    except Exception as e:
+        tracker.log(f"Couldn't start first cloud check: {e}")
+    return repo
+
+
+def import_steam(profile):
+    steamid = Steam.resolve_steamid(profile)
+    appids = Steam.wishlist_appids(steamid)
+    data = tracker.load()
+    have = {g["key"] for g in data["games"]}
+    new_ids = [a for a in appids if tracker.game_key("steam", a) not in have]
+    details = Steam.details(new_ids, data["settings"]["country"]) if new_ids else {}
+    added = tracker.add_games([details[a] for a in new_ids if a in details])
+    with tracker.editing() as d:
+        d["settings"]["steam_profile"] = profile.strip()
+    return {"wishlist_size": len(appids), "added": added, "already": len(appids) - len(new_ids)}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "GameSalesTracker/1.0"
+
+    def log_message(self, *args):
+        pass
+
+    def _send(self, code, body, ctype="application/json"):
+        raw = body if isinstance(body, bytes) else json.dumps(body).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(raw)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def _host_ok(self):
+        # Blocks DNS-rebinding: only answer requests addressed to this machine.
+        return self.headers.get("Host", "") in ALLOWED_HOSTS
+
+    def do_GET(self):
+        if not self._host_ok():
+            return self._send(403, {"error": "forbidden"})
+        if self.path in ("/", "/index.html"):
+            with open(WEB, "rb") as f:
+                return self._send(200, f.read(), "text/html; charset=utf-8")
+        if self.path == "/api/state":
+            return self._send(200, state())
+        if self.path == "/api/ping":
+            return self._send(200, {"app": "game-sales-tracker"})
+        self._send(404, {"error": "not found"})
+
+    def do_POST(self):
+        # Requiring a JSON content type forces a CORS preflight, so other websites can't post here.
+        if not self._host_ok() or not self.headers.get("Content-Type", "").startswith("application/json"):
+            return self._send(403, {"error": "forbidden"})
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(n) or b"{}")
+            result = self.route(self.path, body)
+            self._send(200, result)
+        except (ValueError, KeyError) as e:
+            self._send(400, {"error": str(e)})
+        except Exception as e:
+            tracker.log(f"ERROR {self.path}: {e!r}")
+            self._send(500, {"error": f"{type(e).__name__}: {e}"})
+
+    def route(self, path, b):
+        if path == "/api/search":
+            store = STORES[b["store"]]
+            term = (b.get("term") or "").strip()
+            if not term:
+                return {"results": []}
+            have = {g["key"] for g in tracker.load()["games"]}
+            res = store.search(term, tracker.load()["settings"]["country"])
+            for r in res:
+                r["tracked"] = tracker.game_key(r["store"], r["store_id"]) in have
+            return {"results": res}
+
+        if path == "/api/add":
+            item = b["item"]
+            if item.get("store") not in STORES:
+                raise ValueError("unknown store")
+            tracker.add_games([item], target=_money(b.get("target")))
+            return state()
+
+        if path == "/api/update":
+            with tracker.editing() as d:
+                for g in d["games"]:
+                    if g["key"] == b["key"]:
+                        g["target"] = _money(b.get("target"))
+                        g["notified_price"] = None  # new target: allow a fresh alert
+            return state()
+
+        if path == "/api/remove":
+            with tracker.editing() as d:
+                d["games"] = [g for g in d["games"] if g["key"] != b["key"]]
+            return state()
+
+        if path == "/api/check":
+            repo = cloud_repo()
+            if repo:
+                # GitHub sends the alerts; here we only refresh what's on screen
+                github_sync.trigger_check(repo)
+                github_sync.forget_status()
+                res = tracker.check(send_notifications=False)
+            else:
+                res = tracker.check(send_notifications=True)
+            hits = [g["title"] for g in tracker.load()["games"] if tracker.is_hit(g)] if repo else \
+                   [g["title"] for g in res["hits"]]
+            return {**state(pull=False), "result": {"checked": res["checked"], "errors": res["errors"],
+                                                    "hits": hits, "cloud": bool(repo)}}
+
+        if path == "/api/cloud-setup":
+            repo = cloud_setup(b.get("name"))
+            return {**state(pull=False), "result": {"repo": repo}}
+
+        if path == "/api/cloud-disconnect":
+            with tracker.editing() as d:
+                d["settings"]["github_repo"] = ""
+            return state()
+
+        if path == "/api/cloud-publish":
+            repo = cloud_repo()
+            if not repo:
+                raise ValueError("Not connected to GitHub")
+            github_sync.publish_code(repo, tracker.load()["settings"]["check_hours"])
+            return {"ok": True}
+
+        if path == "/api/import-steam":
+            res = import_steam(b["profile"])
+            return {**state(), "result": res}
+
+        if path == "/api/settings":
+            with tracker.editing() as d:
+                old_country = d["settings"]["country"]
+                if b.get("country") in REGIONS:
+                    d["settings"]["country"] = b["country"]
+                if b.get("check_hours"):
+                    d["settings"]["check_hours"] = max(1, min(24, int(b["check_hours"])))
+                for k in ("phone_enabled", "desktop_enabled"):
+                    if k in b:
+                        d["settings"][k] = bool(b[k])
+                if b.get("new_topic") or (d["settings"]["phone_enabled"] and not d["settings"]["ntfy_topic"]):
+                    d["settings"]["ntfy_topic"] = notify.new_topic()
+                if b.get("ntfy_topic"):
+                    t = b["ntfy_topic"].strip()
+                    if not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", t):
+                        raise ValueError("Topic must be 8-64 letters, numbers, - or _")
+                    d["settings"]["ntfy_topic"] = t
+                if b.get("ntfy_server"):
+                    s = b["ntfy_server"].strip().rstrip("/")
+                    if not re.fullmatch(r"https?://[^\s/]+(/[^\s]*)?", s):
+                        raise ValueError("Server must be a web address like https://ntfy.sh")
+                    d["settings"]["ntfy_server"] = s
+                hours, country = d["settings"]["check_hours"], d["settings"]["country"]
+                topic = d["settings"]["ntfy_topic"]
+            repo = cloud_repo()
+            if b.get("check_hours") and repo:
+                github_sync.set_schedule(repo, hours)
+            elif b.get("check_hours") and scheduler.status().get("installed"):
+                scheduler.install(hours)
+            if repo and (b.get("new_topic") or b.get("ntfy_topic")):
+                github_sync.set_topic(repo, topic)  # keep the cloud check's secret in step
+            if country != old_country:
+                tracker.check(send_notifications=False)  # refresh prices in the new currency
+            return state()
+
+        if path == "/api/schedule":
+            if b.get("enabled"):
+                scheduler.install(tracker.load()["settings"]["check_hours"])
+            else:
+                scheduler.uninstall()
+            return state()
+
+        if path == "/api/test-notification":
+            notify.toast("🎮 Test: Example Game hit your price!",
+                         "Now £9.99 on Steam (75% off £39.99). Your target: £10.00",
+                         "https://store.steampowered.com/")
+            return {"ok": True}
+
+        if path == "/api/test-phone":
+            s = tracker.load()["settings"]
+            if not s.get("ntfy_topic"):
+                raise ValueError("Turn on phone notifications first")
+            notify.phone(s["ntfy_topic"], "🎮 Test: Example Game hit your price!",
+                         "Now £9.99 on Steam (75% off £39.99). Your target: £10.00. "
+                         "Phone alerts are working!", "https://store.steampowered.com/", s.get("ntfy_server"))
+            return {"ok": True}
+
+        if path == "/api/quit":
+            threading.Timer(0.3, self.server.shutdown).start()
+            return {"ok": True}
+
+        raise KeyError(f"unknown endpoint {path}")
+
+
+def _money(v):
+    if v in (None, ""):
+        return None
+    v = round(float(str(v).replace(",", "").lstrip("£$€")), 2)
+    if v < 0:
+        raise ValueError("Target price can't be negative")
+    return v
+
+
+def already_running():
+    try:
+        with socket.create_connection((HOST, PORT), timeout=1):
+            return True
+    except OSError:
+        return False
+
+
+def serve(open_browser=True):
+    url = f"http://localhost:{PORT}/"
+    if already_running():
+        if open_browser:
+            webbrowser.open(url)
+        return
+    httpd = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"Game Sales Tracker running at {url}  (close this window or click Quit in the app to stop)")
+    if open_browser:
+        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+def main(argv):
+    if "--check" in argv:
+        try:
+            res = tracker.check(send_notifications=True)
+            print(f"Checked {res['checked']} game(s), {len(res['hits'])} new deal(s).")
+            for e in res["errors"]:
+                print("  error:", e)
+        except Exception as e:
+            tracker.log(f"ERROR during scheduled check: {e!r}")
+            raise
+    elif "--cloud-setup" in argv:
+        i = argv.index("--cloud-setup")
+        name = argv[i + 1] if len(argv) > i + 1 and not argv[i + 1].startswith("--") else None
+        repo = cloud_setup(name)
+        print(f"Done! Price checks now run on GitHub: https://github.com/{repo}/actions")
+    elif "--publish" in argv:
+        repo = cloud_repo()
+        if not repo:
+            sys.exit("Not connected to GitHub yet. Run: python app.py --cloud-setup")
+        github_sync.publish_code(repo, tracker.load()["settings"]["check_hours"])
+        print(f"Uploaded code to https://github.com/{repo}")
+    elif "--test-toast" in argv:
+        notify.toast("🎮 Test: Example Game hit your price!", "Now £9.99 on Steam (75% off £39.99)",
+                     "https://store.steampowered.com/")
+    else:
+        serve(open_browser="--no-browser" not in argv)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
