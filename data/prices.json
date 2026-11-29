@@ -1,20 +1,4 @@
 {
- "last_check": "2026-11-29T21:14:29+00:00",
- "prices": {
-  "steam:367520": {
-   "notified_price": null,
-   "checked": "2026-11-29T21:14:29+00:00",
-   "price": 12.79,
-   "base_price": 12.79,
-   "discount": 0,
-   "currency": "GBP",
-   "lowest": 12.79,
-   "history": [
-    [
-     "2026-11-29",
-     12.79
-    ]
-   ]
-  }
- }
+ "last_check": "2026-11-29T21:41:17+00:00",
+ "prices": {}
 }
