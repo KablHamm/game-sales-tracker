@@ -22,7 +22,10 @@ API = "https://api.github.com"
 BASE = os.path.dirname(os.path.abspath(__file__))
 WORKFLOW = ".github/workflows/price-check.yml"
 CODE_FILES = ["app.py", "stores.py", "tracker.py", "notify.py", "scheduler.py", "github_sync.py",
-              "web/index.html", "web/icon.png", "icon.ico", "README.md", "Wishlist.bat", ".gitignore"]
+              "web/index.html", "web/icon.png", "icon.ico", "README.md", "Wishlist.bat", ".gitignore",
+              # the phone web app, served by GitHub Pages from /docs
+              "docs/index.html", "docs/sw.js", "docs/manifest.webmanifest", "docs/config.json",
+              "docs/icon-192.png", "docs/icon-512.png", "docs/badge.png", "docs/.nojekyll"]
 # files from older versions to delete from the repo when publishing
 REMOVED_FILES = ["Game Sales Tracker.bat"]
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -177,7 +180,12 @@ def pull(repo, force=False):
 
 
 # ------------------------------------------------------------------ workflow
-def workflow_yaml(hours):
+def web_app_url(repo):
+    owner, name = repo.split("/")
+    return f"https://{owner.lower()}.github.io/{name}/"
+
+
+def workflow_yaml(hours, repo):
     hours = int(hours)
     cron = "23 8 * * *" if hours >= 24 else ("23 * * * *" if hours <= 1 else f"23 */{hours} * * *")
     return f"""name: Price check
@@ -185,7 +193,12 @@ def workflow_yaml(hours):
 on:
   schedule:
     - cron: "{cron}"   # every {hours} hour(s), UTC
-  workflow_dispatch:     # lets the app start a check on demand
+  workflow_dispatch:     # lets the apps start a check on demand
+    inputs:
+      test_push:
+        description: "Only send a test notification to phones"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -202,16 +215,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install push library
+        run: pip install --quiet --disable-pip-version-check "pywebpush>=2,<3"
       - name: Check prices and send alerts
         env:
           NTFY_TOPIC: ${{{{ secrets.NTFY_TOPIC }}}}
           NTFY_SERVER: ${{{{ vars.NTFY_SERVER }}}}
-        run: python app.py --check
+          VAPID_PRIVATE_KEY: ${{{{ secrets.VAPID_PRIVATE_KEY }}}}
+          WEB_APP_URL: {web_app_url(repo)}
+          TEST_PUSH: ${{{{ inputs.test_push }}}}
+        run: |
+          if [ "$TEST_PUSH" = "true" ]; then python app.py --test-push; else python app.py --check; fi
       - name: Save prices
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/prices.json
+          git add data/
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -q -m "Price check $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
@@ -220,7 +239,7 @@ jobs:
 
 
 def set_schedule(repo, hours):
-    put_file(repo, WORKFLOW, workflow_yaml(hours).encode(), f"Check prices every {hours} hour(s)")
+    put_file(repo, WORKFLOW, workflow_yaml(hours, repo).encode(), f"Check prices every {hours} hour(s)")
 
 
 def set_topic(repo, topic):
@@ -238,6 +257,13 @@ def status(repo):
     if time.time() - _status_cache[0] < 60 and _status_cache[1] and _status_cache[1]["repo"] == repo:
         return _status_cache[1]
     out = {"repo": repo, "url": f"https://github.com/{repo}", "pending_upload": _pending.is_set()}
+    if os.path.exists(os.path.join(BASE, "docs", "config.json")):
+        out["web_app"] = web_app_url(repo)
+    try:
+        subs, _ = get_file(repo, "data/subscribers.json")
+        out["phones"] = len(json.loads(subs).get("subscriptions", [])) if subs else 0
+    except Exception:
+        pass
     try:
         runs = api("GET", f"/repos/{repo}/actions/workflows/price-check.yml/runs?per_page=1").get("workflow_runs", [])
         if runs:
@@ -263,7 +289,7 @@ def publish_code(repo, hours, include_data=False, message="Update Wishlist"):
     head = api("GET", f"/repos/{repo}/git/ref/heads/{branch}")["object"]["sha"]
     base_tree = api("GET", f"/repos/{repo}/git/commits/{head}")["tree"]["sha"]
     files = {p: _local(p) for p in CODE_FILES if os.path.exists(os.path.join(BASE, p))}
-    files[WORKFLOW] = workflow_yaml(hours).encode()
+    files[WORKFLOW] = workflow_yaml(hours, repo).encode()
     if include_data:
         for p in ("data/wishlist.json", "data/prices.json"):
             if os.path.exists(os.path.join(BASE, p)):
@@ -307,6 +333,67 @@ def setup(name, hours, topic):
     elif get_file(repo, "github_sync.py")[0] is None:
         raise GitHubError(f"You already have a repository called {repo}. Pick another name.")
     publish_code(repo, hours, include_data=True, message="Set up Wishlist")
-    set_topic(repo, topic)
+    if topic:
+        set_topic(repo, topic)
     forget_status()
     return repo
+
+
+def _b64url(b):
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+
+def _secret_exists(repo, name):
+    try:
+        api("GET", f"/repos/{repo}/actions/secrets/{name}")
+        return True
+    except GitHubError as e:
+        if getattr(e, "code", None) == 404:
+            return False
+        raise
+
+
+def enable_web_app(repo, hours):
+    """Turn on the phone web app: push-signing keys, public repo, GitHub Pages from /docs.
+    Returns the web app's address."""
+    cfg_path = os.path.join(BASE, "docs", "config.json")
+    cfg = {}
+    if os.path.exists(cfg_path):
+        with open(cfg_path, encoding="utf-8") as f:
+            cfg = json.load(f)
+    if not cfg.get("vapidPublicKey") or not _secret_exists(repo, "VAPID_PRIVATE_KEY"):
+        # VAPID keys sign the push messages. Private half -> GitHub secret; public half -> the web app.
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import ec
+        key = ec.generate_private_key(ec.SECP256R1())
+        private = _b64url(key.private_numbers().private_value.to_bytes(32, "big"))
+        public = _b64url(key.public_key().public_bytes(serialization.Encoding.X962,
+                                                       serialization.PublicFormat.UncompressedPoint))
+        _gh("secret", "set", "VAPID_PRIVATE_KEY", "--repo", repo, input_text=private)
+        cfg["vapidPublicKey"] = public
+    cfg.update({"repo": repo, "appUrl": web_app_url(repo)})
+    with open(cfg_path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(cfg, f, indent=1)
+        f.write("\n")
+
+    info = api("GET", f"/repos/{repo}")
+    if info.get("private"):
+        api("PATCH", f"/repos/{repo}", {"private": False})  # free GitHub Pages needs a public repo
+    publish_code(repo, hours, message="Add the Wishlist web app")
+    source = {"source": {"branch": info["default_branch"], "path": "/docs"}}
+    try:
+        api("POST", f"/repos/{repo}/pages", source)
+    except GitHubError as e:
+        if getattr(e, "code", None) != 409:  # 409 = Pages already on
+            raise
+        api("PUT", f"/repos/{repo}/pages", source)
+    forget_status()
+    return web_app_url(repo)
+
+
+def remove_ntfy(repo):
+    try:
+        api("DELETE", f"/repos/{repo}/actions/secrets/NTFY_TOPIC")
+    except GitHubError as e:
+        if getattr(e, "code", None) != 404:
+            raise

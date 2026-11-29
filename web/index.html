@@ -127,7 +127,7 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
     <div class="settings">
       <label><input type="checkbox" id="desktopOn"> Windows pop-ups</label>
       <button id="testBtn">Test on this PC</button>
-      <label><input type="checkbox" id="phoneOn"> Phone (free ntfy app)</label>
+      <label title="Optional: alerts through the ntfy app. The phone web app (GitHub section) doesn't need it."><input type="checkbox" id="phoneOn"> Phone via ntfy app (optional)</label>
       <button id="testPhoneBtn" hidden>Test on my phone</button>
     </div>
     <div id="phoneSetup" class="phone" hidden>
@@ -154,10 +154,11 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
   <div class="panel">
     <h2>☁️ Run on GitHub, so alerts work when your PC is off</h2>
     <div id="cloudOff">
-      <p class="small muted" style="margin-top:0">Puts Wishlist in a <b>private</b> repository on your GitHub account. GitHub Actions then checks
-        prices on schedule and sends alerts to your phone, even when this PC is off. This app keeps working as before.
-        Changes you make here are uploaded automatically. It's free (private repos get 2,000 Actions minutes a month,
-        and each check uses about 1). Requires the GitHub CLI to be signed in.</p>
+      <p class="small muted" style="margin-top:0">Puts Wishlist in a repository on your GitHub account, with a web app for your phone. GitHub Actions then checks
+        prices on schedule and sends notifications to your phone, even when this PC is off. This app keeps working as before,
+        and changes you make here are uploaded automatically. The repository is <b>public</b> (free GitHub Pages needs that),
+        so anyone could see which games you're watching. Nothing secret is stored in it. It's free.
+        Requires the GitHub CLI to be signed in.</p>
       <form class="row" id="cloudForm">
         <label class="row small">Repository name <input type="text" id="repoName" value="wishlist" style="width:200px"></label>
         <button class="primary" type="submit">Set up on GitHub</button>
@@ -165,6 +166,15 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
     </div>
     <div id="cloudOn" hidden>
       <div class="small" id="cloudInfo" style="margin-bottom:10px"></div>
+      <div id="webApp" class="phone" hidden style="margin:0 0 12px;padding-top:12px">
+        <div id="webQr" class="qr" aria-label="QR code for the phone web app"></div>
+        <ol class="small">
+          <li>📱 <b>On your phone</b>, scan this code or open <a id="webAppLink" target="_blank" rel="noopener"></a> in Chrome.</li>
+          <li>Tap <b>⋮</b> &gt; <b>Add to Home screen</b> (or <b>Install app</b>) so it opens like an app.</li>
+          <li>Tap <b>Connect</b> and follow the steps, then <b>Turn on notifications</b>.</li>
+          <li class="muted" id="phoneCount"></li>
+        </ol>
+      </div>
       <div class="row">
         <button id="cloudRun">Run cloud check now</button>
         <button id="cloudPublish" title="Use after changing the app's code">Upload code changes</button>
@@ -275,12 +285,20 @@ function renderCloud() {
   const runText = !r ? "No cloud checks yet." :
     r.status !== "completed" ? `A cloud check is running now (started ${when(r.at)}).` :
     r.conclusion === "success" ? `Last cloud check: ${when(r.at)} ✓` : `Last cloud check ${when(r.at)} failed (${esc(r.conclusion)}).`;
-  $("cloudInfo").innerHTML = `Connected to <a href="${esc(cl.url)}" target="_blank" rel="noopener"><b>${esc(cl.repo)}</b></a> (private).
+  $("cloudInfo").innerHTML = `Connected to <a href="${esc(cl.url)}" target="_blank" rel="noopener"><b>${esc(cl.repo)}</b></a>.
     ${r ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${runText}</a>` : runText}
     ${cl.pending_upload ? `<span class="err"> Your latest changes haven't uploaded yet. They'll retry automatically.</span>` : ""}
-    ${cl.error ? `<span class="err"> ${esc(cl.error)}</span>` : ""}
-    ${!S.settings.phone_enabled ? `<span class="err"> Turn on phone notifications. Cloud alerts can only go to your phone.</span>` : ""}`;
+    ${cl.error ? `<span class="err"> ${esc(cl.error)}</span>` : ""}`;
+  const w = cl.web_app;
+  $("webApp").hidden = !w;
+  if (w) {
+    $("webAppLink").href = w; $("webAppLink").textContent = w.replace(/^https:\/\//, "");
+    $("phoneCount").textContent = cl.phones ? `${cl.phones} phone${cl.phones === 1 ? " has" : "s have"} notifications on.` :
+      "No phones have notifications on yet.";
+    if (webQrFor !== w && window.QRCode) { $("webQr").innerHTML = ""; new QRCode($("webQr"), {text: w, width: 132, height: 132, correctLevel: QRCode.CorrectLevel.M}); webQrFor = w; }
+  }
 }
+let webQrFor = null;
 let qrFor = null;
 function renderPhone() {
   const s = S.settings, on = !!s.phone_enabled;

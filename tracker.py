@@ -29,10 +29,14 @@ LOCAL_FILE = os.path.join(DATA_DIR, "local.json")
 LOCK_FILE = os.path.join(DATA_DIR, ".lock")
 LOG_FILE = os.path.join(DATA_DIR, "check.log")
 
-SHARED_SETTINGS = {"country": "GB", "check_hours": 4, "steam_profile": ""}
+SUBSCRIBERS_FILE = os.path.join(DATA_DIR, "subscribers.json")  # phones that turned on web app notifications
+
+# Shared settings go to GitHub (the repo is public, so nothing personal here)
+SHARED_SETTINGS = {"country": "GB", "check_hours": 4}
 LOCAL_SETTINGS = {"desktop_enabled": True, "phone_enabled": False, "ntfy_topic": "",
-                  "ntfy_server": "https://ntfy.sh", "github_repo": ""}
-GAME_FIELDS = ("key", "store", "store_id", "title", "image", "url", "target", "added")
+                  "ntfy_server": "https://ntfy.sh", "github_repo": "", "steam_profile": ""}
+# "pending" holds a store link added from the phone web app; the next price check fills in the details
+GAME_FIELDS = ("key", "store", "store_id", "title", "image", "url", "target", "added", "pending")
 HISTORY_LIMIT = 120
 IN_CLOUD = bool(os.environ.get("GITHUB_ACTIONS"))
 
@@ -221,6 +225,8 @@ def fetch_all(games, country):
     results, errors = {}, []
     by_store = {}
     for g in games:
+        if g.get("pending") or not g.get("store_id"):
+            continue
         by_store.setdefault(g["store"], []).append(g["store_id"])
     for store, ids in by_store.items():
         try:
@@ -233,12 +239,52 @@ def fetch_all(games, country):
     return results, errors
 
 
+def resolve_pending():
+    """Games added from the phone web app arrive as just a store link. Look them up and fill in the details."""
+    with editing() as data:
+        country = data["settings"]["country"]
+        if not any(g.get("pending") for g in data["games"]):
+            return
+        by_key = {}
+        for g in data["games"]:
+            link = g.get("pending")
+            if not link:
+                by_key.setdefault(g["key"], g)
+                continue
+            try:
+                found = STORES[g["store"]].search(link, country)
+            except Exception as e:
+                g["error"] = f"Couldn't look this up yet ({e}). Will retry."
+                by_key[g["key"]] = g
+                continue
+            if not found:
+                g["error"] = "Couldn't find a game at that link. Check it and add it again."
+                g["checked"] = now_iso()
+                by_key[g["key"]] = g
+                continue
+            r = found[0]
+            key = game_key(r["store"], r["store_id"])
+            if key in by_key:  # already tracked: just take the new target
+                if g.get("target") is not None:
+                    by_key[key]["target"] = g["target"]
+                    by_key[key]["notified_price"] = None
+                continue
+            new = {"key": key, "store": r["store"], "store_id": str(r["store_id"]), "title": r["title"],
+                   "image": r.get("image"), "url": r.get("url"), "target": g.get("target"),
+                   "added": g.get("added") or now_iso(), "notified_price": None}
+            apply_price(new, r)
+            by_key[key] = new
+            log(f"Added from phone: {r['title']}")
+        data["games"] = list(by_key.values())
+
+
 def check(send_notifications=True):
     """Fetch current prices, save them, and notify about games at/below target.
 
     A game only notifies once per price: again only if it drops further, or after it
     has gone back above your target and returned.
     """
+    resolve_pending()
     snapshot = load()
     country = snapshot["settings"]["country"]
     results, errors = fetch_all(snapshot["games"], country)
@@ -291,8 +337,29 @@ def send(title, body, url, settings):
             notify.phone(settings["ntfy_topic"], title, body, url, settings.get("ntfy_server"))
         except Exception as e:
             errors.append(f"Phone notification: {e}")
+    errors += send_web_push(title, body, url)
     for e in errors:
         log(f"ERROR {e}")
+    return errors
+
+
+def send_web_push(title, body, url):
+    """Push to every phone that turned on notifications in the web app (cloud check only:
+    the signing key is a GitHub secret). Phones that unsubscribed are removed from the list."""
+    key = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
+    if not key:
+        return []
+    subs = _read(SUBSCRIBERS_FILE).get("subscriptions", [])
+    if not subs:
+        return []
+    sent, expired, errors = notify.web_push(subs, title, body, url, key, os.environ.get("WEB_APP_URL", ""))
+    if expired:
+        with locked():
+            current = _read(SUBSCRIBERS_FILE)
+            current["subscriptions"] = [s for s in current.get("subscriptions", []) if s["endpoint"] not in expired]
+            _write(SUBSCRIBERS_FILE, current)
+        log(f"Removed {len(expired)} phone(s) that turned notifications off")
+    log(f"Web push: sent to {sent} phone(s)")
     return errors
 
 

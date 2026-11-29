@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wishlist</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#5c6ef5">
+<style>
+:root {
+  --bg: #f4f5f7; --panel: #fff; --ink: #16181d; --muted: #646b78; --line: #e2e5ea;
+  --accent: #4f62e8; --accent-ink: #fff; --good: #138a4b; --good-bg: #e3f5eb; --warn: #8a5a00; --warn-bg: #fff4dc;
+  --bad: #c0392b; --chip: #eef0f4;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318; --panel: #1a1d24; --ink: #e8eaef; --muted: #9aa1ae; --line: #2a2e38;
+    --accent: #6d84f0; --accent-ink: #0d0f14; --good: #4fd08a; --good-bg: #163325; --warn: #f0c060; --warn-bg: #3a2e12;
+    --bad: #ff7b6b; --chip: #242833;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 720px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 80px; }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+header img { width: 36px; height: 36px; }
+header h1 { margin: 0; font-size: 22px; }
+header .sub { color: var(--muted); font-size: 13px; }
+header .grow { flex: 1; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+button { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 9px 14px; cursor: pointer; min-height: 42px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+button.small { min-height: 34px; padding: 5px 10px; font-size: 14px; }
+button:disabled { opacity: .55; }
+input[type=text], input[type=number], input[type=password], input[type=url] {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 9px 11px; min-height: 42px; width: 100%; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+.panel h2 { margin: 0 0 8px; font-size: 16px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.pill.on { background: var(--good-bg); color: var(--good); }
+.pill.off { background: var(--warn-bg); color: var(--warn); }
+.add { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+.add button { grid-column: 1 / -1; }
+.filters { display: flex; gap: 6px; margin: 4px 0 12px; overflow-x: auto; }
+.filters button { min-height: 36px; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+.filters button[aria-pressed=true] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: 118px 1fr; }
+.card.hit { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
+.card .img { background: var(--chip); position: relative; }
+.card .img img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+.badge { position: absolute; left: 6px; top: 6px; font-size: 10px; font-weight: 700; color: #fff; padding: 1px 6px; border-radius: 5px; z-index: 1; }
+.badge.steam { background: #1b2838; } .badge.gog { background: #7b2fbe; } .badge.xbox { background: #107c10; }
+.card .body { padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.title { font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.price { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.now { font-size: 20px; font-weight: 700; }
+.was { text-decoration: line-through; color: var(--muted); font-size: 13px; }
+.off { background: var(--good-bg); color: var(--good); font-weight: 700; font-size: 12px; padding: 1px 6px; border-radius: 4px; }
+.target { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.target input { width: 92px; min-height: 36px; padding: 5px 8px; }
+.status { font-size: 13px; font-weight: 600; }
+.status.hit { color: var(--good); } .status.none { color: var(--warn); }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.meta button { min-height: 30px; padding: 2px 9px; font-size: 13px; }
+.empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+#toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--panel);
+  padding: 11px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; width: max-content; max-width: calc(100% - 32px); z-index: 10; }
+#toast.show { opacity: 1; }
+#toast.err { background: var(--bad); color: #fff; }
+dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--ink); padding: 18px; width: min(560px, calc(100% - 24px)); }
+dialog::backdrop { background: rgba(0,0,0,.5); }
+dialog ol { padding-left: 20px; margin: 8px 0 14px; display: flex; flex-direction: column; gap: 6px; }
+code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon-192.png" alt="">
+    <div class="grow">
+      <h1>Wishlist</h1>
+      <div class="sub" id="sub">Loading…</div>
+    </div>
+    <button class="small" id="refreshBtn" aria-label="Refresh">↻</button>
+  </header>
+
+  <div class="panel" id="connectPanel" hidden>
+    <h2>Connect to GitHub</h2>
+    <p class="small muted" style="margin:0 0 10px">You can look at your list now. To turn on notifications and change games, connect this phone once.</p>
+    <button class="primary" id="connectBtn">Connect</button>
+  </div>
+
+  <div class="panel" id="notifPanel" hidden>
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Notifications on this phone <span class="pill off" id="notifPill">Off</span></h2>
+    </div>
+    <p class="small muted" id="notifText" style="margin:8px 0 10px"></p>
+    <div class="row">
+      <button class="primary" id="notifOn">Turn on notifications</button>
+      <button id="notifTest" hidden>Send a test</button>
+      <button id="notifOff" hidden>Turn off</button>
+    </div>
+  </div>
+
+  <div class="panel" id="addPanel" hidden>
+    <h2>Add a game</h2>
+    <form class="add" id="addForm">
+      <input type="url" id="link" placeholder="Paste a Steam, GOG or Xbox store link" required inputmode="url" autocomplete="off">
+      <input type="number" id="addTarget" placeholder="£ target" min="0" step="0.01" inputmode="decimal" aria-label="Target price">
+      <button class="primary" type="submit">Add</button>
+    </form>
+    <p class="small muted" style="margin:8px 0 0">In the store app or website, tap <b>Share</b> &gt; <b>Copy link</b>, then paste it here. Its name and price appear in about a minute.</p>
+  </div>
+
+  <div class="filters" id="filters">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="hit" aria-pressed="false">At my price</button>
+    <button data-f="none" aria-pressed="false">No target</button>
+  </div>
+  <div class="list" id="list"><div class="empty">Loading your wishlist…</div></div>
+
+  <div class="row" style="justify-content:center;margin-top:18px">
+    <button id="checkBtn" hidden>Check prices now</button>
+    <button id="disconnectBtn" class="small" hidden>Disconnect this phone</button>
+  </div>
+</div>
+
+<dialog id="connectDlg">
+  <h2 style="margin-top:0">Connect this phone</h2>
+  <p class="small">Wishlist saves your list in your GitHub repository, so this phone needs a key that's only allowed to change that one repository.
+    You only do this once.</p>
+  <ol class="small">
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>New fine-grained token</b></a> on GitHub and sign in.</li>
+    <li><b>Token name:</b> <code>Wishlist phone</code>. Set <b>Expiration</b> to whatever you like (for example 1 year).</li>
+    <li><b>Repository access:</b> choose <b>Only select repositories</b> and pick <code id="repoName"></code>.</li>
+    <li><b>Permissions</b>, then <b>Repository permissions</b>: set <b>Contents</b> to <b>Read and write</b> and <b>Actions</b> to <b>Read and write</b>.</li>
+    <li>Tap <b>Generate token</b>, copy it, and paste it below.</li>
+  </ol>
+  <form id="connectForm" class="row">
+    <input type="password" id="tokenInput" placeholder="github_pat_…" autocomplete="off" required>
+    <div class="row" style="width:100%;justify-content:flex-end">
+      <button type="button" id="cancelConnect">Cancel</button>
+      <button class="primary" type="submit">Connect</button>
+    </div>
+  </form>
+  <p class="small muted" style="margin-bottom:0">The key is stored only on this phone and is only sent to GitHub.</p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const API = "https://api.github.com";
+let CFG, BRANCH = "main", token = null, games = [], lastCheck = null, filter = "all", busyPoll = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = (v, cur) => v == null ? "—" : new Intl.NumberFormat("en-GB", {style: "currency", currency: cur || "GBP"}).format(v);
+const when = iso => iso ? new Date(iso).toLocaleString("en-GB", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : "never";
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+};
+
+function toast(msg, err) {
+  const t = $("toast"); t.textContent = msg; t.className = err ? "show err" : "show";
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.className = "", 4500);
+}
+async function busy(btn, fn) {
+  const label = btn.textContent; btn.disabled = true; btn.textContent = "Working…";
+  try { return await fn(); } catch (e) { toast(e.message || String(e), true); }
+  finally { btn.disabled = false; if (btn.textContent === "Working…") btn.textContent = label; }
+}
+
+// ---------------------------------------------------------------- GitHub
+async function gh(method, path, body, accept) {
+  const headers = {"Accept": accept || "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
+  if (token) headers.Authorization = "Bearer " + token;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const r = await fetch(API + path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store"});
+  if (!r.ok) {
+    let m = ""; try { m = (await r.json()).message; } catch {}
+    const e = new Error(r.status === 401 ? "GitHub didn't accept the key. Connect again with a new one." :
+                        r.status === 403 || r.status === 404 && token ? `GitHub refused (${m || r.status}). Check the key's permissions.` : `GitHub ${r.status}: ${m}`);
+    e.status = r.status; throw e;
+  }
+  return r.status === 204 ? null : accept && accept.includes("raw") ? r.text() : r.json();
+}
+const b64decode = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const b64encode = s => { const b = new TextEncoder().encode(s); let x = ""; for (const c of b) x += String.fromCharCode(c); return btoa(x); };
+
+async function readData(path) {
+  if (token) {
+    try { return JSON.parse(await gh("GET", `/repos/${CFG.repo}/contents/${path}?ref=${BRANCH}`, undefined, "application/vnd.github.raw+json")); }
+    catch (e) { if (e.status === 404) return {}; throw e; }
+  }
+  const r = await fetch(`https://raw.githubusercontent.com/${CFG.repo}/${BRANCH}/${path}`, {cache: "no-store"});
+  return r.ok ? r.json() : {};
+}
+// Read-change-write with retry, so edits from the PC app and this phone don't overwrite each other.
+async function mutate(path, change, message) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    let data = {}, sha;
+    try { const f = await gh("GET", `/repos/${CFG.repo}/contents/${path}?ref=${BRANCH}`); data = JSON.parse(b64decode(f.content)); sha = f.sha; }
+    catch (e) { if (e.status !== 404) throw e; }
+    change(data);
+    try {
+      await gh("PUT", `/repos/${CFG.repo}/contents/${path}`, {message, branch: BRANCH,
+        content: b64encode(JSON.stringify(data, null, 1) + "\n"), ...(sha ? {sha} : {})});
+      return data;
+    } catch (e) { if (![409, 422].includes(e.status) || attempt === 3) throw e; await new Promise(r => setTimeout(r, 1200)); }
+  }
+}
+async function runCloud(testPush) {
+  await gh("POST", `/repos/${CFG.repo}/actions/workflows/price-check.yml/dispatches`,
+           {ref: BRANCH, inputs: {test_push: testPush ? "true" : "false"}});
+}
+
+// ---------------------------------------------------------------- data
+async function load() {
+  const [wl, pr] = await Promise.all([readData("data/wishlist.json"), readData("data/prices.json")]);
+  const prices = pr.prices || {};
+  games = (wl.games || []).map(g => ({...(prices[g.key] || {}), ...g}));
+  lastCheck = pr.last_check;
+  render();
+}
+function statusOf(g) {
+  if (g.pending) return g.error ? {cls: "none", text: g.error} : {cls: "none", text: "Looking up this game…"};
+  if (g.error) return {cls: "none", text: g.error};
+  if (g.price == null) return {cls: "none", text: "No price yet"};
+  if (g.target == null) return {cls: "none", text: "Set a target to get alerts"};
+  if (g.price <= g.target) return {cls: "hit", text: "✓ At or below your price!"};
+  return {cls: "", text: `${money(g.price - g.target, g.currency)} above your price`};
+}
+function rank(g) {
+  const s = statusOf(g).cls;
+  return s === "hit" ? -1 : g.target == null || g.price == null ? 1e9 : (g.price - g.target) / Math.max(g.target, 1);
+}
+function render() {
+  $("sub").textContent = `${games.length} game${games.length === 1 ? "" : "s"} · checked ${when(lastCheck)}`;
+  const editable = !!token;
+  $("connectPanel").hidden = editable;
+  $("addPanel").hidden = $("checkBtn").hidden = $("disconnectBtn").hidden = !editable;
+  renderNotif();
+  const list = games.filter(g => filter === "all" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && g.target == null))
+                    .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
+  if (!games.length) { $("list").innerHTML = `<div class="empty">Your wishlist is empty.${editable ? " Paste a store link above to add a game." : ""}</div>`; return; }
+  if (!list.length) { $("list").innerHTML = `<div class="empty">No games match.</div>`; return; }
+  $("list").innerHTML = list.map(g => {
+    const st = statusOf(g);
+    return `<div class="card${st.cls === "hit" ? " hit" : ""}">
+      <div class="img"><span class="badge ${esc(g.store)}">${esc({steam: "STEAM", gog: "GOG", xbox: "XBOX"}[g.store] || "")}</span>
+        ${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
+      <div class="body">
+        <a class="title" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>
+        ${g.pending ? "" : `<div class="price"><span class="now">${g.price === 0 ? "Free" : money(g.price, g.currency)}</span>
+          ${g.discount ? `<span class="was">${money(g.base_price, g.currency)}</span><span class="off">-${g.discount}%</span>` : ""}</div>`}
+        <label class="target">Alert at or below
+          <input type="number" min="0" step="0.01" inputmode="decimal" value="${g.target ?? ""}" placeholder="e.g. 10" data-key="${esc(g.key)}" ${editable ? "" : "disabled"}></label>
+        <div class="status ${st.cls}">${esc(st.text)}</div>
+        <div class="meta"><span>${g.lowest != null ? `Lowest ${money(g.lowest, g.currency)}` : ""}</span>
+          ${editable ? `<button data-rm="${esc(g.key)}">Remove</button>` : ""}</div>
+      </div></div>`;
+  }).join("");
+}
+
+// after a change, refresh a few times while the cloud check runs
+function pollForUpdates() {
+  clearInterval(busyPoll); let n = 0;
+  busyPoll = setInterval(() => { load().catch(() => {}); if (++n >= 8) clearInterval(busyPoll); }, 15000);
+}
+
+// ---------------------------------------------------------------- notifications
+let swReg = null;
+const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function keyBytes(b64) {
+  const s = atob((b64 + "===".slice((b64.length + 3) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(s, c => c.charCodeAt(0));
+}
+async function currentSub() { return swReg ? swReg.pushManager.getSubscription() : null; }
+async function renderNotif() {
+  const p = $("notifPanel"); p.hidden = false;
+  if (!pushSupported()) {
+    $("notifText").textContent = "This browser can't receive notifications from web apps. Open this page in Chrome.";
+    $("notifOn").hidden = $("notifTest").hidden = $("notifOff").hidden = true; return;
+  }
+  const sub = await currentSub();
+  const on = !!sub && Notification.permission === "granted" && store.get("wl_endpoint") === sub.endpoint;
+  $("notifPill").textContent = on ? "On" : "Off"; $("notifPill").className = "pill " + (on ? "on" : "off");
+  $("notifOn").hidden = on; $("notifTest").hidden = $("notifOff").hidden = !on;
+  $("notifText").textContent = Notification.permission === "denied"
+    ? "Notifications are blocked for this site. In Chrome, tap the icon left of the address, then Permissions > Notifications > Allow."
+    : on ? "You'll get an alert here when a game hits your price, even when this page is closed."
+    : token ? "Get an alert on this phone when a game hits your price." : "Connect to GitHub first (above).";
+  $("notifOn").disabled = !token;
+}
+async function turnOn() {
+  if (!token) { openConnect(); return; }
+  if (await Notification.requestPermission() !== "granted") throw new Error("Notifications weren't allowed.");
+  let sub = await currentSub();
+  if (!sub) sub = await swReg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(CFG.vapidPublicKey)});
+  const j = sub.toJSON();
+  await mutate("data/subscribers.json", d => {
+    d.subscriptions = (d.subscriptions || []).filter(s => s.endpoint !== j.endpoint);
+    d.subscriptions.push({endpoint: j.endpoint, keys: j.keys, added: new Date().toISOString()});
+  }, "Turn on notifications for a phone");
+  store.set("wl_endpoint", j.endpoint);
+  await renderNotif();
+  toast("Notifications on! Tap \"Send a test\" to try it.");
+}
+async function turnOff() {
+  const sub = await currentSub();
+  const endpoint = sub ? sub.endpoint : store.get("wl_endpoint");
+  if (token && endpoint) await mutate("data/subscribers.json", d => {
+    d.subscriptions = (d.subscriptions || []).filter(s => s.endpoint !== endpoint);
+  }, "Turn off notifications for a phone");
+  if (sub) await sub.unsubscribe();
+  store.set("wl_endpoint", null);
+  await renderNotif(); toast("Notifications off on this phone");
+}
+
+// ---------------------------------------------------------------- connect
+function openConnect() { $("repoName").textContent = CFG.repo.split("/")[1]; $("connectDlg").showModal(); $("tokenInput").focus(); }
+$("connectBtn").onclick = openConnect;
+$("cancelConnect").onclick = () => $("connectDlg").close();
+$("connectForm").addEventListener("submit", e => {
+  e.preventDefault();
+  busy(e.submitter || e.target.querySelector("button.primary"), async () => {
+    token = $("tokenInput").value.trim();
+    try {
+      const info = await gh("GET", `/repos/${CFG.repo}`);
+      if (!info.permissions || !info.permissions.push) throw new Error("That key can't change the repository. Give it Contents: Read and write.");
+      BRANCH = info.default_branch || BRANCH;
+    } catch (err) { token = null; throw err; }
+    store.set("wl_token", token);
+    $("tokenInput").value = ""; $("connectDlg").close();
+    await load(); toast("Connected! Now turn on notifications.");
+  });
+});
+$("disconnectBtn").onclick = () => {
+  if (!confirm("Remove the GitHub key from this phone? Notifications that are on stay on.")) return;
+  token = null; store.set("wl_token", null); render();
+};
+
+// ---------------------------------------------------------------- actions
+$("notifOn").onclick = e => busy(e.target, turnOn);
+$("notifOff").onclick = e => busy(e.target, turnOff);
+$("notifTest").onclick = e => busy(e.target, async () => { await runCloud(true); toast("Sending… it should arrive in about 30 seconds."); });
+$("refreshBtn").onclick = e => busy(e.target, load);
+$("checkBtn").onclick = e => busy(e.target, async () => { await runCloud(false); toast("Checking prices… this page updates in about a minute."); pollForUpdates(); });
+$("filters").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f;
+  for (const x of $("filters").children) x.setAttribute("aria-pressed", x === b); render(); };
+
+function storeOf(link) {
+  if (/steampowered\.com\/app\/\d+|^\s*\d{2,9}\s*$/.test(link)) return "steam";
+  if (/gog\.com\/(?:[a-z]{2}\/)?game\/[a-z0-9_]+/.test(link)) return "gog";
+  if (/(xbox|microsoft)\.com\/.*\b[0-9A-Za-z]{12}(?:[\/?#]|$)/.test(link)) return "xbox";
+  return null;
+}
+function guessTitle(link) {
+  const m = link.match(/steampowered\.com\/app\/\d+\/([^/?#]+)/) || link.match(/gog\.com\/(?:[a-z]{2}\/)?game\/([a-z0-9_]+)/) ||
+            link.match(/store\/([^/?#]+)\/[0-9A-Za-z]{12}/);
+  return m ? decodeURIComponent(m[1]).replace(/[_-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : "New game";
+}
+$("addForm").addEventListener("submit", e => {
+  e.preventDefault();
+  busy(e.submitter || e.target.querySelector("button"), async () => {
+    const link = $("link").value.trim(), s = storeOf(link);
+    if (!s) throw new Error("That isn't a Steam, GOG or Xbox store link.");
+    const t = $("addTarget").value === "" ? null : Math.round(parseFloat($("addTarget").value) * 100) / 100;
+    const steamId = (link.match(/app\/(\d+)/) || [])[1];
+    await mutate("data/wishlist.json", d => {
+      d.games = d.games || [];
+      d.games.push({key: "pending:" + Date.now().toString(36), store: s, store_id: "", title: guessTitle(link),
+        image: steamId ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${steamId}/header.jpg` : null,
+        url: link, target: t, added: new Date().toISOString(), pending: link});
+    }, "Add a game from the phone");
+    $("link").value = ""; $("addTarget").value = "";
+    await runCloud(false);
+    await load(); pollForUpdates();
+    toast("Added! Looking it up, which takes about a minute.");
+  });
+});
+$("list").addEventListener("change", async e => {
+  const i = e.target.closest("input[data-key]"); if (!i) return;
+  const v = i.value === "" ? null : Math.round(parseFloat(i.value) * 100) / 100;
+  if (v != null && (isNaN(v) || v < 0)) { toast("Enter a price like 9.99", true); return; }
+  i.disabled = true;
+  try {
+    await mutate("data/wishlist.json", d => { for (const g of d.games || []) if (g.key === i.dataset.key) g.target = v; },
+                 "Change a target price from the phone");
+    const g = games.find(x => x.key === i.dataset.key); if (g) g.target = v;
+    render(); toast(v == null ? "Target cleared" : `Target saved: ${money(v, g && g.currency)}`);
+  } catch (err) { toast(err.message, true); i.disabled = false; }
+});
+$("list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input[data-key]")) e.target.blur(); });
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  const g = games.find(x => x.key === b.dataset.rm);
+  if (!confirm(`Stop tracking ${g ? g.title : "this game"}?`)) return;
+  busy(b, async () => {
+    await mutate("data/wishlist.json", d => { d.games = (d.games || []).filter(x => x.key !== b.dataset.rm); }, "Remove a game from the phone");
+    games = games.filter(x => x.key !== b.dataset.rm); render();
+  });
+});
+
+// ---------------------------------------------------------------- start
+(async () => {
+  try {
+    CFG = await fetch("config.json", {cache: "no-store"}).then(r => r.json());
+    token = store.get("wl_token");
+    if (pushSupported()) swReg = await navigator.serviceWorker.register("sw.js").catch(() => null);
+    if (token) {
+      try { BRANCH = (await gh("GET", `/repos/${CFG.repo}`)).default_branch || BRANCH; }
+      catch (e) { if (e.status === 401) { token = null; store.set("wl_token", null); toast("Your GitHub key expired. Connect again.", true); } }
+    }
+    await load();
+  } catch (e) {
+    $("list").innerHTML = `<div class="empty">Couldn't load your wishlist (${esc(e.message)}). Pull down or tap ↻ to retry.</div>`;
+  }
+})();
+</script>
+</body>
+</html>

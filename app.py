@@ -61,13 +61,12 @@ def cloud_setup(name):
         raise ValueError("Repository name can only use letters, numbers, '.', '-' and '_'")
     with tracker.editing() as d:
         s = d["settings"]
-        s["phone_enabled"] = True  # cloud alerts go to your phone
-        if not s["ntfy_topic"]:
-            s["ntfy_topic"] = notify.new_topic()
-        hours, topic = s["check_hours"], s["ntfy_topic"]
+        hours = s["check_hours"]
+        topic = s["ntfy_topic"] if s["phone_enabled"] else None  # optional: ntfy alerts too
     repo = github_sync.setup(name, hours, topic)
     with tracker.editing() as d:
         d["settings"]["github_repo"] = repo
+    github_sync.enable_web_app(repo, hours)  # phone web app with its own notifications
     scheduler.uninstall()  # GitHub does the checks now; avoids double alerts
     try:
         github_sync.trigger_check(repo)  # first check straight away
@@ -316,6 +315,16 @@ def main(argv):
         name = argv[i + 1] if len(argv) > i + 1 and not argv[i + 1].startswith("--") else None
         repo = cloud_setup(name)
         print(f"Done! Price checks now run on GitHub: https://github.com/{repo}/actions")
+    elif "--test-push" in argv:  # run by the cloud workflow when you tap "Send test" in the web app
+        errors = tracker.send_web_push("🎮 Wishlist notifications are on!",
+                                       "You'll get an alert like this when a game hits your price.", None)
+        print("Test push sent." if not errors else f"Problems: {errors}")
+    elif "--web-app" in argv:
+        repo = cloud_repo()
+        if not repo:
+            sys.exit("Not connected to GitHub yet. Run: python app.py --cloud-setup")
+        url = github_sync.enable_web_app(repo, tracker.load()["settings"]["check_hours"])
+        print(f"Web app: {url}  (GitHub Pages can take a minute or two to appear the first time)")
     elif "--publish" in argv:
         repo = cloud_repo()
         if not repo:

@@ -4,6 +4,7 @@ import json
 import pathlib
 import secrets
 import subprocess
+import urllib.parse
 import urllib.request
 from xml.sax.saxutils import escape, quoteattr
 
@@ -62,3 +63,29 @@ def phone(topic, title, body, url=None, server=DEFAULT_NTFY_SERVER, priority=4):
                                  headers={"Content-Type": "application/json", "User-Agent": "GameSalesTracker/1.0"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return json.loads(r.read().decode("utf-8") or "{}")
+
+
+# --------------------------------------------------------------------------- phone (web app push)
+def web_push(subscriptions, title, body, url, vapid_private_key, app_url):
+    """Send a browser push notification to each subscribed phone. Needs the `pywebpush` package
+    (installed by the GitHub Actions workflow). Returns (sent_count, expired_endpoints, errors)."""
+    from pywebpush import WebPushException, webpush
+
+    payload = json.dumps({"title": title, "body": body, "url": url or app_url})
+    # VAPID "sub" must be a contact: an https origin (no path) is allowed and avoids publishing an email
+    parts = urllib.parse.urlsplit(app_url or "https://github.com")
+    contact = f"https://{parts.hostname}"
+    sent, expired, errors = 0, set(), []
+    for sub in subscriptions:
+        try:
+            webpush(subscription_info={"endpoint": sub["endpoint"], "keys": sub["keys"]}, data=payload,
+                    vapid_private_key=vapid_private_key, ttl=86400,
+                    vapid_claims={"sub": contact})
+            sent += 1
+        except WebPushException as e:
+            status = getattr(e.response, "status_code", None)
+            if status in (404, 410):  # that phone unsubscribed or reinstalled the browser
+                expired.add(sub["endpoint"])
+            else:
+                errors.append(f"Web push: {status or e}")
+    return sent, expired, errors
