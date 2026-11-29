@@ -1,3 +1,12 @@
 {
- "subscriptions": []
+ "subscriptions": [
+  {
+   "endpoint": "https://fcm.googleapis.com/fcm/send/f6HQa3svEIA:APA91bHPWviVfmA8MTQ83Cs3b_xfLiYWWHLwwxFprQlsAcMKL6egm4TcFrAB6hhoFhNOA_EHz4o8JCqj5nv_xB_D38UphM2gxxlqUS9czWDQNWz4Z7-GFTilE4NlRVG1hVn4AMFSeEZH",
+   "keys": {
+    "p256dh": "BO6DQScdpB6R0zyWvadSkiTPEWfSl1QfFIcfNb3E6-BmMufqOVpxah4laY9QNYKXWCr_dic2ZoykrrIIyhBYgKQ",
+    "auth": "lza6z0miGjeJotaWqz2U7Q"
+   },
+   "added": "2026-11-29T22:12:39.966Z"
+  }
+ ]
 }
