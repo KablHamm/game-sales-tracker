@@ -83,6 +83,9 @@ dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--p
 dialog::backdrop { background: rgba(0,0,0,.5); }
 dialog ol { padding-left: 20px; margin: 8px 0 14px; display: flex; flex-direction: column; gap: 6px; }
 code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
+.problem { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.problem h2 { color: var(--bad); }
+.problem ol { padding-left: 20px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
 </style>
 </head>
 <body>
@@ -100,6 +103,19 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
     <h2>Connect to GitHub</h2>
     <p class="small muted" style="margin:0 0 10px">You can look at your list now. To turn on notifications and change games, connect this phone once.</p>
     <button class="primary" id="connectBtn">Connect</button>
+  </div>
+
+  <div class="panel problem" id="keyProblem" hidden role="alert">
+    <h2>Your GitHub key needs one more setting</h2>
+    <p class="small" id="keyProblemWhy" style="margin:0 0 8px"></p>
+    <ol class="small">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener"><b>your fine-grained tokens</b></a> on GitHub and tap <b>Wishlist phone</b>, then <b>Edit</b>.</li>
+      <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <code class="repoName"></code>.
+        (The default, "Public repositories", is read-only, so it can't save anything.)</li>
+      <li>Under <b>Permissions</b>, open <b>Repository permissions</b>. Set <b>Contents</b> to <b>Read and write</b> and <b>Actions</b> to <b>Read and write</b>.</li>
+      <li>Tap <b>Update</b>. You don't need a new key, because the one on this phone keeps working.</li>
+    </ol>
+    <button class="primary" id="keyRetry">I've updated it, try again</button>
   </div>
 
   <div class="panel" id="notifPanel" hidden>
@@ -144,7 +160,8 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
   <ol class="small">
     <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>New fine-grained token</b></a> on GitHub and sign in.</li>
     <li><b>Token name:</b> <code>Wishlist phone</code>. Set <b>Expiration</b> to whatever you like (for example 1 year).</li>
-    <li><b>Repository access:</b> choose <b>Only select repositories</b> and pick <code id="repoName"></code>.</li>
+    <li><b>Repository access:</b> choose <b>Only select repositories</b> and pick <code id="repoName"></code>.
+      Don't leave it on the default, "Public repositories", because that's read-only.</li>
     <li><b>Permissions</b>, then <b>Repository permissions</b>: set <b>Contents</b> to <b>Read and write</b> and <b>Actions</b> to <b>Read and write</b>.</li>
     <li>Tap <b>Generate token</b>, copy it, and paste it below.</li>
   </ol>
@@ -177,7 +194,8 @@ function toast(msg, err) {
 }
 async function busy(btn, fn) {
   const label = btn.textContent; btn.disabled = true; btn.textContent = "Working…";
-  try { return await fn(); } catch (e) { toast(e.message || String(e), true); }
+  try { return await fn(); }
+  catch (e) { if (e.keyProblem) showKeyProblem(e.message); else toast(e.message || String(e), true); }
   finally { btn.disabled = false; if (btn.textContent === "Working…") btn.textContent = label; }
 }
 
@@ -189,9 +207,13 @@ async function gh(method, path, body, accept) {
   const r = await fetch(API + path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store"});
   if (!r.ok) {
     let m = ""; try { m = (await r.json()).message; } catch {}
+    // A key that can read but not write gets 403 (or 404) on any change: explain how to fix it.
+    const keyProblem = !!token && method !== "GET" && (r.status === 403 || r.status === 404);
+    const area = path.includes("/actions/") ? "Actions" : "Contents";
     const e = new Error(r.status === 401 ? "GitHub didn't accept the key. Connect again with a new one." :
-                        r.status === 403 || r.status === 404 && token ? `GitHub refused (${m || r.status}). Check the key's permissions.` : `GitHub ${r.status}: ${m}`);
-    e.status = r.status; throw e;
+                        keyProblem ? `GitHub said "${m || r.status}" when this phone tried to save. The key on this phone isn't allowed to change ${CFG.repo.split("/")[1]} (it needs ${area}: Read and write).`
+                                   : `GitHub ${r.status}: ${m}`);
+    e.status = r.status; e.keyProblem = keyProblem; throw e;
   }
   return r.status === 204 ? null : accept && accept.includes("raw") ? r.text() : r.json();
 }
@@ -216,6 +238,7 @@ async function mutate(path, change, message) {
     try {
       await gh("PUT", `/repos/${CFG.repo}/contents/${path}`, {message, branch: BRANCH,
         content: b64encode(JSON.stringify(data, null, 1) + "\n"), ...(sha ? {sha} : {})});
+      $("keyProblem").hidden = true;  // a save worked, so the key is fine
       return data;
     } catch (e) { if (![409, 422].includes(e.status) || attempt === 3) throw e; await new Promise(r => setTimeout(r, 1200)); }
   }
@@ -329,6 +352,17 @@ async function turnOff() {
 }
 
 // ---------------------------------------------------------------- connect
+function showKeyProblem(why) {
+  $("keyProblemWhy").textContent = why;
+  for (const c of document.querySelectorAll(".repoName")) c.textContent = CFG.repo.split("/")[1];
+  $("keyProblem").hidden = false;
+  $("keyProblem").scrollIntoView({behavior: "smooth", block: "start"});
+}
+$("keyRetry").onclick = e => busy(e.target, async () => {
+  await gh("POST", `/repos/${CFG.repo}/git/blobs`, {content: "Wishlist key check", encoding: "utf-8"});
+  $("keyProblem").hidden = true;
+  toast("The key works now. Tap Turn on notifications again.");
+});
 function openConnect() { $("repoName").textContent = CFG.repo.split("/")[1]; $("connectDlg").showModal(); $("tokenInput").focus(); }
 $("connectBtn").onclick = openConnect;
 $("cancelConnect").onclick = () => $("connectDlg").close();
@@ -338,9 +372,14 @@ $("connectForm").addEventListener("submit", e => {
     token = $("tokenInput").value.trim();
     try {
       const info = await gh("GET", `/repos/${CFG.repo}`);
-      if (!info.permissions || !info.permissions.push) throw new Error("That key can't change the repository. Give it Contents: Read and write.");
       BRANCH = info.default_branch || BRANCH;
-    } catch (err) { token = null; throw err; }
+      // Prove the key can save: store a tiny unreferenced blob (needs Contents: write; GitHub discards it later)
+      await gh("POST", `/repos/${CFG.repo}/git/blobs`, {content: "Wishlist key check", encoding: "utf-8"});
+    } catch (err) {
+      if (err.keyProblem) { store.set("wl_token", token); $("connectDlg").close(); render(); }  // keep it: fixable on GitHub
+      else token = null;
+      throw err;
+    }
     store.set("wl_token", token);
     $("tokenInput").value = ""; $("connectDlg").close();
     await load(); toast("Connected! Now turn on notifications.");
