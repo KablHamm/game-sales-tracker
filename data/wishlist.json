@@ -4,5 +4,17 @@
   "check_hours": 4,
   "steam_profile": ""
  },
- "games": []
+ "games": [
+  {
+   "key": "pending:test1",
+   "store": "steam",
+   "store_id": "",
+   "title": "Hollow Knight",
+   "image": null,
+   "url": "https://store.steampowered.com/app/367520/Hollow_Knight/",
+   "target": 5,
+   "added": "2026-11-29T21:30:00Z",
+   "pending": "https://store.steampowered.com/app/367520/Hollow_Knight/"
+  }
+ ]
 }
