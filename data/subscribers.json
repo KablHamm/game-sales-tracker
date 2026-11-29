@@ -1,3 +1,12 @@
 {
- "subscriptions": []
+ "subscriptions": [
+  {
+   "endpoint": "https://httpbin.org/post?wl-test-283de5444d77e1720b39",
+   "keys": {
+    "p256dh": "BMoZkKdzfdgtWknKXVjarhOhhUJ2skTRiBszHDGL00X48SdRFuycQcHjxm5xSrxMDCeB8YWBRDwlT9iEjsUsIss",
+    "auth": "v9bzVCskKwPIIL9RaIAgSA"
+   },
+   "added": "test"
+  }
+ ]
 }
