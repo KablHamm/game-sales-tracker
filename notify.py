@@ -1,6 +1,7 @@
 """Notifications: Windows toasts (driven through PowerShell) and phone push via ntfy (https://ntfy.sh)."""
 import base64
 import json
+import pathlib
 import secrets
 import subprocess
 import urllib.request
@@ -15,10 +16,12 @@ def toast(title, body, url=None):
     launch = f" activationType=\"protocol\" launch={quoteattr(url)}" if url else ""
     actions = (f"<actions><action content=\"Open store page\" activationType=\"protocol\" "
                f"arguments={quoteattr(url)}/></actions>") if url else ""
+    icon = pathlib.Path(__file__).resolve().parent / "web" / "icon.png"
+    logo = f"<image placement=\"appLogoOverride\" src={quoteattr(icon.as_uri())}/>" if icon.exists() else ""
     # "reminder" keeps the toast on screen until dismissed; it needs a button, so only with a url
     scenario = " scenario=\"reminder\"" if url else ""
     xml = (f"<toast{launch}{scenario}><visual><binding template=\"ToastGeneric\">"
-           f"<text>{escape(title)}</text><text>{escape(body)}</text>"
+           f"<text>{escape(title)}</text><text>{escape(body)}</text>{logo}"
            f"<text placement=\"attribution\">Game Sales Tracker</text>"
            f"</binding></visual>{actions}<audio src=\"ms-winsoundevent:Notification.Default\"/></toast>")
     xml_b64 = base64.b64encode(xml.encode("utf-8")).decode("ascii")

@@ -114,6 +114,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ("/", "/index.html"):
             with open(WEB, "rb") as f:
                 return self._send(200, f.read(), "text/html; charset=utf-8")
+        if self.path in ("/icon.png", "/favicon.ico"):
+            with open(os.path.join(os.path.dirname(WEB), "icon.png"), "rb") as f:
+                return self._send(200, f.read(), "image/png")
         if self.path == "/api/state":
             return self._send(200, state())
         if self.path == "/api/ping":

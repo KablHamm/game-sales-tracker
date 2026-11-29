@@ -21,7 +21,7 @@ API = "https://api.github.com"
 BASE = os.path.dirname(os.path.abspath(__file__))
 WORKFLOW = ".github/workflows/price-check.yml"
 CODE_FILES = ["app.py", "stores.py", "tracker.py", "notify.py", "scheduler.py", "github_sync.py",
-              "web/index.html", "README.md", "Game Sales Tracker.bat", ".gitignore"]
+              "web/index.html", "web/icon.png", "icon.ico", "README.md", "Game Sales Tracker.bat", ".gitignore"]
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 class _Flag:
