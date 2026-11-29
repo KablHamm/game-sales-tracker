@@ -1,12 +1,3 @@
 {
- "subscriptions": [
-  {
-   "endpoint": "https://ntfy.sh/wl-test-3e99c701524975ad2e93",
-   "keys": {
-    "p256dh": "BBduHJgaeb9jmrX2Yg21MC27u7kXDxt0Atjqy8AASgMuF9Gq9Y4giWVJstcCVXHEwOkaSmYuysIfoT1OMtPzYsk",
-    "auth": "Gm0Hp3AhgAHVtE-09mtDJQ"
-   },
-   "added": "test"
-  }
- ]
+ "subscriptions": []
 }
