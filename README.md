@@ -32,21 +32,38 @@ Clicking a notification opens the game's store page, on your PC or your phone.
 Each game notifies you **once** per deal. You get another alert only if the price drops further, or if it goes
 back above your target and drops again.
 
+## Phone web app (no extra app needed)
+
+Open **https://kablhamm.github.io/game-sales-tracker/** in Chrome on your phone (or scan the QR code in the PC app's GitHub section).
+
+1. Tap **⋮** > **Add to Home screen** (or **Install app**) so it opens like an app.
+2. Tap **Connect** and follow the steps to make a GitHub key that can only change this one repository.
+   The key stays on your phone.
+3. Tap **Turn on notifications**, then **Send a test**.
+
+From the phone you can see prices, change targets, remove games, and add games by pasting a Steam, GOG or Xbox
+store link. The full name search and Steam wishlist import are on the PC app.
+Notifications are sent by the GitHub price check, so they arrive even when your PC is off.
+
+The repository is **public** (free GitHub Pages needs that), so anyone could see which games you're watching and your targets.
+No passwords, keys or personal details are stored in it.
+
 ## Running on GitHub (alerts when your PC is off)
 
-This copy is set up to run in the private repository **KablHamm/game-sales-tracker**.
-GitHub Actions checks prices on schedule and sends the alerts to your phone through ntfy.
+This copy runs in the repository **KablHamm/game-sales-tracker**.
+GitHub Actions checks prices on schedule and sends notifications to phones that turned them on in the web app.
 
 - **Changes upload automatically.** Edit games and targets in the app as usual, and they're uploaded to GitHub straight away.
   Opening the app downloads the latest prices the cloud found.
-- **Cloud alerts only go to your phone.** GitHub can't show Windows pop-ups, and the Windows background task
+- **Cloud alerts go to your phone.** GitHub can't show Windows pop-ups, and the Windows background task
   was removed so you don't get duplicate checks.
-  For pop-ups on this PC too, open https://ntfy.sh/app in your browser and subscribe to the same topic.
+  For alerts on this PC too, open the web app in Chrome or Edge here and turn on notifications.
 - **Run cloud check now** in the app (or the *Actions* tab on GitHub) starts a check straight away.
-- **Your ntfy topic** is stored as an encrypted repository secret named `NTFY_TOPIC`. It isn't in any file in the repo.
+- **The key that signs notifications** is an encrypted repository secret named `VAPID_PRIVATE_KEY`.
+  (Optional ntfy alerts use a secret named `NTFY_TOPIC`, which is off.)
 - **If you change the app's code**, click *Upload code changes* (or run `python app.py --publish`).
 - **To stop cloud checks**, go to the repo on GitHub, then *Actions* > *Price check* > *Disable workflow*, or delete the repository.
-- **Cost:** it's free. Each check uses about 1 of the 2,000 free Actions minutes a month for private repos.
+- **Cost:** it's free. Actions minutes are unlimited for public repositories.
 - **Setting it up again elsewhere:** `python app.py --cloud-setup <repo-name>` (needs the GitHub CLI, signed in with `gh auth login`).
 
 ## Details

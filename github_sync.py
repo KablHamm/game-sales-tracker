@@ -255,7 +255,7 @@ def status(repo):
     """Latest cloud run (cached for a minute)."""
     global _status_cache
     if time.time() - _status_cache[0] < 60 and _status_cache[1] and _status_cache[1]["repo"] == repo:
-        return _status_cache[1]
+        return {**_status_cache[1], "pending_upload": _pending.is_set()}  # upload state is always live
     out = {"repo": repo, "url": f"https://github.com/{repo}", "pending_upload": _pending.is_set()}
     if os.path.exists(os.path.join(BASE, "docs", "config.json")):
         out["web_app"] = web_app_url(repo)
@@ -379,7 +379,14 @@ def enable_web_app(repo, hours):
     info = api("GET", f"/repos/{repo}")
     if info.get("private"):
         api("PATCH", f"/repos/{repo}", {"private": False})  # free GitHub Pages needs a public repo
-    publish_code(repo, hours, message="Add the Wishlist web app")
+    for attempt in range(6):  # GitHub can briefly answer 404 just after a visibility change
+        try:
+            publish_code(repo, hours, message="Add the Wishlist web app")
+            break
+        except GitHubError as e:
+            if getattr(e, "code", None) != 404 or attempt == 5:
+                raise
+            time.sleep(5)
     source = {"source": {"branch": info["default_branch"], "path": "/docs"}}
     try:
         api("POST", f"/repos/{repo}/pages", source)
