@@ -1,18 +1,19 @@
-# Game Sales Tracker
+# Wishlist
 
-Tracks your wishlist games on **Steam, GOG and Xbox / Microsoft Store**. It shows a **Windows notification**
+Wishlist tracks your games on **Steam, GOG and Xbox / Microsoft Store**. It shows a **Windows notification**
 when a game drops to the price you set or below.
 
 ## Using it
 
-1. Double-click **`Game Sales Tracker.bat`**. The tracker opens in your browser at http://localhost:8765.
+1. Open **Wishlist** from your desktop or Start menu (or double-click **`Wishlist.bat`**).
+   It opens in your browser at http://localhost:8765. Click **Quit** on the page to close it.
 2. **Steam:** paste your profile link under *Import your Steam wishlist*. Your profile's *Game details*
    must be set to Public. Run the import again any time to pick up newly wishlisted games.
 3. **GOG / Xbox:** these stores only show wishlists when you're signed in, so add those games with the search box.
    Type a name or paste the game's store link.
 4. Enter a target price on each game ("Alert me at or below"). Games with no target never alert.
 5. Leave **Background checks** on. Windows then checks prices every few hours (and a few minutes after you log in),
-   even when the tracker page is closed.
+   even when the Wishlist page is closed.
 
 ### Phone notifications
 
@@ -53,7 +54,7 @@ GitHub Actions checks prices on schedule and sends the alerts to your phone thro
 - Prices use the region set at the top of the page (UK / £ by default).
 - Xbox prices are the normal purchase price. Game Pass member discounts aren't included.
 - Your list is saved in `data/wishlist.json`, and every background check is logged to `data/check.log`.
-- The background check is a Windows scheduled task called **"Game Sales Tracker - price check"**.
+- The background check is a Windows scheduled task called **"Wishlist - price check"**.
   To remove it, click **Turn off** in the app.
   If you move this folder, turn background checks off and on again so the task points to the new location.
 - Command line: `python app.py --check` runs a check now, and `python app.py --test-toast` shows a sample notification.

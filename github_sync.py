@@ -13,6 +13,7 @@ import subprocess
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import tracker
@@ -21,7 +22,9 @@ API = "https://api.github.com"
 BASE = os.path.dirname(os.path.abspath(__file__))
 WORKFLOW = ".github/workflows/price-check.yml"
 CODE_FILES = ["app.py", "stores.py", "tracker.py", "notify.py", "scheduler.py", "github_sync.py",
-              "web/index.html", "web/icon.png", "icon.ico", "README.md", "Game Sales Tracker.bat", ".gitignore"]
+              "web/index.html", "web/icon.png", "icon.ico", "README.md", "Wishlist.bat", ".gitignore"]
+# files from older versions to delete from the repo when publishing
+REMOVED_FILES = ["Game Sales Tracker.bat"]
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 class _Flag:
@@ -98,7 +101,7 @@ def api(method, path, body=None):
 def get_file(repo, path):
     """Returns (bytes, sha), or (None, None) if the file doesn't exist."""
     try:
-        d = api("GET", f"/repos/{repo}/contents/{path}")
+        d = api("GET", f"/repos/{repo}/contents/{urllib.parse.quote(path)}")
     except GitHubError as e:
         if getattr(e, "code", None) == 404:
             return None, None
@@ -113,7 +116,7 @@ def put_file(repo, path, content, message):
         if sha:
             body["sha"] = sha
         try:
-            return api("PUT", f"/repos/{repo}/contents/{path}", body)
+            return api("PUT", f"/repos/{repo}/contents/{urllib.parse.quote(path)}", body)
         except GitHubError as e:
             if getattr(e, "code", None) in (409, 422) and attempt < 3:  # someone else committed; retry
                 time.sleep(1.5)
@@ -253,7 +256,7 @@ def forget_status():
 
 
 # ------------------------------------------------------------------ setup
-def publish_code(repo, hours, include_data=False, message="Update Game Sales Tracker"):
+def publish_code(repo, hours, include_data=False, message="Update Wishlist"):
     """Upload the app's code (and optionally your data) as a single commit."""
     info = api("GET", f"/repos/{repo}")
     branch = info["default_branch"]
@@ -270,6 +273,9 @@ def publish_code(repo, hours, include_data=False, message="Update Game Sales Tra
         blob = api("POST", f"/repos/{repo}/git/blobs",
                    {"content": base64.b64encode(content).decode(), "encoding": "base64"})
         tree.append({"path": path, "mode": "100644", "type": "blob", "sha": blob["sha"]})
+    for path in REMOVED_FILES:
+        if get_file(repo, path)[0] is not None:
+            tree.append({"path": path, "mode": "100644", "type": "blob", "sha": None})  # deletes it
     new_tree = api("POST", f"/repos/{repo}/git/trees", {"base_tree": base_tree, "tree": tree})["sha"]
     commit = api("POST", f"/repos/{repo}/git/commits", {"message": message, "tree": new_tree, "parents": [head]})
     api("PATCH", f"/repos/{repo}/git/refs/heads/{branch}", {"sha": commit["sha"]})
@@ -289,7 +295,7 @@ def setup(name, hours, topic):
         exists = False
     if not exists:
         api("POST", "/user/repos", {"name": name, "private": True, "auto_init": True,
-                                     "description": "Game Sales Tracker: wishlist price alerts"})
+                                     "description": "Wishlist: game price alerts"})
         for _ in range(10):  # the new repo's first commit can take a moment to appear
             try:
                 api("GET", f"/repos/{repo}/git/ref/heads/main")
@@ -300,7 +306,7 @@ def setup(name, hours, topic):
         raise GitHubError(f"{repo} already exists and is public. Pick another name so your wishlist stays private.")
     elif get_file(repo, "github_sync.py")[0] is None:
         raise GitHubError(f"You already have a repository called {repo}. Pick another name.")
-    publish_code(repo, hours, include_data=True, message="Set up Game Sales Tracker")
+    publish_code(repo, hours, include_data=True, message="Set up Wishlist")
     set_topic(repo, topic)
     forget_status()
     return repo

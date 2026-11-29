@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game Sales Tracker</title>
+<title>Wishlist</title>
 <link rel="icon" type="image/png" href="/icon.png">
 <style>
 :root {
@@ -103,7 +103,7 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
 <div class="wrap">
   <header>
     <div>
-      <h1 style="display:flex;align-items:center;gap:10px"><img src="/icon.png" alt="" width="32" height="32"> Game Sales Tracker</h1>
+      <h1 style="display:flex;align-items:center;gap:10px"><img src="/icon.png" alt="" width="32" height="32"> Wishlist</h1>
       <div class="sub" id="lastCheck">Loading…</div>
     </div>
     <div class="spacer"></div>
@@ -154,12 +154,12 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
   <div class="panel">
     <h2>☁️ Run on GitHub, so alerts work when your PC is off</h2>
     <div id="cloudOff">
-      <p class="small muted" style="margin-top:0">Puts the tracker in a <b>private</b> repository on your GitHub account. GitHub Actions then checks
+      <p class="small muted" style="margin-top:0">Puts Wishlist in a <b>private</b> repository on your GitHub account. GitHub Actions then checks
         prices on schedule and sends alerts to your phone, even when this PC is off. This app keeps working as before.
         Changes you make here are uploaded automatically. It's free (private repos get 2,000 Actions minutes a month,
         and each check uses about 1). Requires the GitHub CLI to be signed in.</p>
       <form class="row" id="cloudForm">
-        <label class="row small">Repository name <input type="text" id="repoName" value="game-sales-tracker" style="width:200px"></label>
+        <label class="row small">Repository name <input type="text" id="repoName" value="wishlist" style="width:200px"></label>
         <button class="primary" type="submit">Set up on GitHub</button>
       </form>
     </div>
@@ -438,7 +438,7 @@ $("cloudDisconnect").onclick = () => {
   busy($("cloudDisconnect"), async () => { S = await api("/api/cloud-disconnect", {}); render(); flash("Disconnected. You can turn local background checks back on above."); });
 };
 $("quitBtn").onclick = async () => { await api("/api/quit", {}).catch(() => {}); document.body.innerHTML =
-  `<div class="wrap"><div class="empty">Tracker closed. ${S && S.schedule.installed ? "Background price checks will keep running." : ""} You can close this tab.</div></div>`; };
+  `<div class="wrap"><div class="empty">Wishlist closed. ${S && (S.cloud || S.schedule.installed) ? "Price checks will keep running in the background." : ""} You can close this tab.</div></div>`; };
 
 function syncFilter() { for (const b of $("filter").children) b.setAttribute("aria-pressed", b.dataset.f === filter); }
 $("filter").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f; syncFilter(); renderGrid(); };

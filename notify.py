@@ -22,7 +22,7 @@ def toast(title, body, url=None):
     scenario = " scenario=\"reminder\"" if url else ""
     xml = (f"<toast{launch}{scenario}><visual><binding template=\"ToastGeneric\">"
            f"<text>{escape(title)}</text><text>{escape(body)}</text>{logo}"
-           f"<text placement=\"attribution\">Game Sales Tracker</text>"
+           f"<text placement=\"attribution\">Wishlist</text>"
            f"</binding></visual>{actions}<audio src=\"ms-winsoundevent:Notification.Default\"/></toast>")
     xml_b64 = base64.b64encode(xml.encode("utf-8")).decode("ascii")
     script = f"""

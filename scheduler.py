@@ -3,7 +3,7 @@ import os
 import subprocess
 import sys
 
-TASK_NAME = "Game Sales Tracker - price check"
+TASK_NAME = "Wishlist - price check"
 BASE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(BASE, "app.py")
 

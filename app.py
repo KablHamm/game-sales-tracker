@@ -1,4 +1,4 @@
-"""Game Sales Tracker.
+"""Wishlist: game price alerts.
 
     python app.py              open the wishlist manager in your browser
     python app.py --check      check prices now and notify (what the scheduled task runs)
@@ -292,7 +292,7 @@ def serve(open_browser=True):
             webbrowser.open(url)
         return
     httpd = ThreadingHTTPServer((HOST, PORT), Handler)
-    print(f"Game Sales Tracker running at {url}  (close this window or click Quit in the app to stop)")
+    print(f"Wishlist running at {url}  (close this window or click Quit in the app to stop)")
     if open_browser:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:
