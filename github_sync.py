@@ -24,9 +24,27 @@ CODE_FILES = ["app.py", "stores.py", "tracker.py", "notify.py", "scheduler.py", 
               "web/index.html", "README.md", "Game Sales Tracker.bat", ".gitignore"]
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
+class _Flag:
+    """'Wishlist has changes GitHub doesn't have yet'. Kept on disk so it survives closing the app."""
+    path = os.path.join(BASE, "data", ".unsynced")
+
+    def set(self):
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        open(self.path, "w").close()
+
+    def clear(self):
+        try:
+            os.remove(self.path)
+        except FileNotFoundError:
+            pass
+
+    def is_set(self):
+        return os.path.exists(self.path)
+
+
 _token = None
 _push_lock = threading.Lock()
-_pending = threading.Event()
+_pending = _Flag()
 _last_pull = 0.0
 _status_cache = (0.0, None)
 
@@ -111,18 +129,27 @@ def _local(path):
 def push_wishlist(repo):
     """Upload data/wishlist.json (runs in the background after every change)."""
     with _push_lock:
-        _pending.clear()
         try:
-            put_file(repo, "data/wishlist.json", _local("data/wishlist.json"), "Update wishlist")
+            for _ in range(5):
+                content = _local("data/wishlist.json")
+                put_file(repo, "data/wishlist.json", content, "Update wishlist")
+                if _local("data/wishlist.json") == content:  # no newer edit arrived meanwhile
+                    break
+            _pending.clear()  # only once GitHub has the latest version
             tracker.log("Uploaded wishlist to GitHub")
         except Exception as e:
-            _pending.set()
             tracker.log(f"ERROR uploading wishlist to GitHub: {e}")
 
 
 def push_async(repo):
     _pending.set()
     threading.Thread(target=push_wishlist, args=(repo,), daemon=True).start()
+
+
+def retry_pending(repo):
+    """Re-send an upload that failed earlier (e.g. you were offline)."""
+    if _pending.is_set() and not _push_lock.locked():
+        push_async(repo)
 
 
 def pull(repo, force=False):
@@ -141,7 +168,8 @@ def pull(repo, force=False):
             for key, p in local.get("prices", {}).items():
                 remote.setdefault("prices", {}).setdefault(key, p)
             tracker._write(tracker.PRICES_FILE, remote)
-        if wishlist is not None:
+        # never replace edits made here that haven't reached GitHub yet
+        if wishlist is not None and not _pending.is_set():
             tracker._write(tracker.WISHLIST_FILE, json.loads(wishlist))
 
 

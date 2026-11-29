@@ -31,6 +31,23 @@ Clicking a notification opens the game's store page, on your PC or your phone.
 Each game notifies you **once** per deal. You get another alert only if the price drops further, or if it goes
 back above your target and drops again.
 
+## Running on GitHub (alerts when your PC is off)
+
+This copy is set up to run in the private repository **KablHamm/game-sales-tracker**.
+GitHub Actions checks prices on schedule and sends the alerts to your phone through ntfy.
+
+- **Changes upload automatically.** Edit games and targets in the app as usual, and they're uploaded to GitHub straight away.
+  Opening the app downloads the latest prices the cloud found.
+- **Cloud alerts only go to your phone.** GitHub can't show Windows pop-ups, and the Windows background task
+  was removed so you don't get duplicate checks.
+  For pop-ups on this PC too, open https://ntfy.sh/app in your browser and subscribe to the same topic.
+- **Run cloud check now** in the app (or the *Actions* tab on GitHub) starts a check straight away.
+- **Your ntfy topic** is stored as an encrypted repository secret named `NTFY_TOPIC`. It isn't in any file in the repo.
+- **If you change the app's code**, click *Upload code changes* (or run `python app.py --publish`).
+- **To stop cloud checks**, go to the repo on GitHub, then *Actions* > *Price check* > *Disable workflow*, or delete the repository.
+- **Cost:** it's free. Each check uses about 1 of the 2,000 free Actions minutes a month for private repos.
+- **Setting it up again elsewhere:** `python app.py --cloud-setup <repo-name>` (needs the GitHub CLI, signed in with `gh auth login`).
+
 ## Details
 
 - Prices use the region set at the top of the page (UK / £ by default).

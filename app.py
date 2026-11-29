@@ -44,6 +44,7 @@ def state(pull=True):
     cloud = None
     if repo:
         try:
+            github_sync.retry_pending(repo)
             if pull:
                 github_sync.pull(repo)
             cloud = github_sync.status(repo)

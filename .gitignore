@@ -1,6 +1,7 @@
 # this PC only: notification settings and ntfy topic (the cloud check uses a GitHub secret instead)
 data/local.json
 data/.lock
+data/.unsynced
 data/check.log
 data/*.tmp
 __pycache__/
