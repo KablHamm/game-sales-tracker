@@ -11,6 +11,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "WishlistApp/1.0 (personal game price tracker)"}
+last_error = None  # most recent lookup problem, for the check log
 CHEAPSHARK = "https://www.cheapshark.com/api/1.0"
 LOWS_PER_RUN = 40          # games looked up per check
 LOWS_REFRESH_DAYS = 7
@@ -75,12 +76,15 @@ def all_time_lows(games):
         due.append(g)
     due = due[:LOWS_PER_RUN]
     out, ids = {}, {}
+    global last_error
+    last_error = None
     for g in due:
         cs = g.get("cs_id")
         if cs is None:
             try:
                 cs = _cheapshark_id(g)
-            except Exception:
+            except Exception as e:
+                last_error = f"{type(e).__name__}: {e}"
                 continue  # CheapShark busy: try again next run
         out[g["key"]] = {"cs_id": cs, "low_checked": now.isoformat(timespec="seconds")}
         if cs:

@@ -56,6 +56,8 @@ on_wishlist_saved = None
 
 
 def log(msg):
+    if IN_CLOUD:
+        print(msg, flush=True)  # shows in the GitHub Actions run log (the log file isn't kept there)
     os.makedirs(DATA_DIR, exist_ok=True)
     line = f"{datetime.now():%Y-%m-%d %H:%M:%S}  {msg}\n"
     try:
@@ -543,6 +545,8 @@ def gather_extras(snapshot, country):
         log(f"Game Pass lists unavailable: {e!r}")
     try:
         out["lows"] = extras.all_time_lows(snapshot["games"])
+        log(f"All-time lows: looked up {len(out['lows'])}, found {sum(1 for v in out['lows'].values() if v.get('low'))}"
+            + (f" (last problem: {extras.last_error})" if extras.last_error else ""))
     except Exception as e:
         log(f"All-time lows unavailable: {e!r}")
     try:
