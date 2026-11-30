@@ -6,6 +6,8 @@
 """
 import json
 import re
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -25,6 +27,19 @@ GAMEPASS_LISTS = {"console": "f6f1f99f-9b49-4ccd-b3bf-4d9767a77f5e",
 def _get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
         return json.loads(r.read().decode("utf-8", "replace"))
+
+
+_last_cs = 0.0
+
+
+def _cs_get(url):
+    """CheapShark asks clients to go easy: space requests out (it answers 429 when busy)."""
+    global _last_cs
+    wait = 1.5 - (time.time() - _last_cs)
+    if wait > 0:
+        time.sleep(wait)
+    _last_cs = time.time()
+    return _get(url)
 
 
 # ------------------------------------------------------------------ Game Pass
@@ -56,9 +71,9 @@ def _norm(t):
 
 def _cheapshark_id(g):
     if g.get("store") == "steam" and g.get("store_id"):
-        found = _get(f"{CHEAPSHARK}/games?steamAppID={g['store_id']}")
+        found = _cs_get(f"{CHEAPSHARK}/games?steamAppID={g['store_id']}")
     else:
-        found = _get(f"{CHEAPSHARK}/games?title={urllib.parse.quote(g['title'])}&limit=10")
+        found = _cs_get(f"{CHEAPSHARK}/games?title={urllib.parse.quote(g['title'])}&limit=10")
         found = [x for x in found if _norm(x.get("external")) == _norm(g["title"])]
     return found[0]["gameID"] if found else ""
 
@@ -83,17 +98,23 @@ def all_time_lows(games):
         if cs is None:
             try:
                 cs = _cheapshark_id(g)
+            except urllib.error.HTTPError as e:
+                last_error = f"HTTP {e.code} (retry after {e.headers.get('Retry-After') or '?'}s)"
+                if e.code == 429:
+                    break  # CheapShark says slow down: stop for this run, carry on next time
+                continue
             except Exception as e:
                 last_error = f"{type(e).__name__}: {e}"
-                continue  # CheapShark busy: try again next run
+                continue
         out[g["key"]] = {"cs_id": cs, "low_checked": now.isoformat(timespec="seconds")}
         if cs:
             ids[cs] = g["key"]
     cs_ids = list(ids)
     for i in range(0, len(cs_ids), 25):
         try:
-            info = _get(f"{CHEAPSHARK}/games?ids={','.join(cs_ids[i:i + 25])}")
-        except Exception:
+            info = _cs_get(f"{CHEAPSHARK}/games?ids={','.join(cs_ids[i:i + 25])}")
+        except Exception as e:
+            last_error = f"{type(e).__name__}: {e}"
             for cs in cs_ids[i:i + 25]:
                 out.pop(ids[cs], None)
             continue
