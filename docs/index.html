@@ -74,6 +74,9 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); ou
 .status.hit { color: var(--good); } .status.none { color: var(--warn); }
 .meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .meta button { min-height: 30px; padding: 2px 9px; font-size: 13px; }
+.cheaper { display: block; background: var(--good-bg); color: var(--good); font-weight: 600; font-size: 13px; padding: 5px 8px; border-radius: 7px; text-decoration: none; }
+.others { font-size: 12px; color: var(--muted); }
+.others a { color: inherit; }
 .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
 #toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--panel);
   padding: 11px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; width: max-content; max-width: calc(100% - 32px); z-index: 10; }
@@ -148,6 +151,7 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
     <button data-f="all" aria-pressed="true">All</button>
     <button data-f="hit" aria-pressed="false">At my price</button>
     <button data-f="none" aria-pressed="false">No target</button>
+    <button data-f="cheaper" aria-pressed="false">Cheaper elsewhere</button>
   </div>
   <div class="list" id="list"><div class="empty">Loading your wishlist…</div></div>
 
@@ -262,17 +266,33 @@ async function load() {
   lastCheck = pr.last_check;
   render();
 }
+const STORE_LABEL = {steam: "Steam", gog: "GOG", xbox: "Xbox"};
+const bestP = g => g.best ? g.best.price : g.price;                       // lowest price on any store
+const elsewhere = g => g.best && g.best.store !== g.store ? g.best : null;  // a cheaper store, if any
+function otherStores(g) {
+  const parts = Object.entries(g.alts || {}).filter(([, a]) => a).map(([s, a]) =>
+    `<a href="${esc(a.url)}" target="_blank" rel="noopener">${STORE_LABEL[s]}${s === "xbox" && a.pc === false ? " (console)" : ""} ${
+      a.price == null ? "—" : a.price === 0 ? "Free" : money(a.price, a.currency || g.currency)}</a>`);
+  if (!parts.length) return g.alts_checked ? `<div class="others">Not on the other stores</div>` : "";
+  return `<div class="others">Also on ${parts.join(" · ")}</div>`;
+}
+function cheaperLine(g) {
+  const b = elsewhere(g); if (!b) return "";
+  const save = g.price != null ? ` · save ${money(g.price - b.price, g.currency)}` : "";
+  return `<a class="cheaper" href="${esc(b.url)}" target="_blank" rel="noopener">💡 Cheaper on ${STORE_LABEL[b.store]}: ${money(b.price, g.currency)}${save}</a>`;
+}
 function statusOf(g) {
+  const p = bestP(g), b = elsewhere(g);
   if (g.pending) return g.error ? {cls: "none", text: g.error} : {cls: "none", text: "Looking up this game…"};
-  if (g.error) return {cls: "none", text: g.error};
-  if (g.price == null) return {cls: "none", text: "No price yet"};
+  if (g.error && p == null) return {cls: "none", text: g.error};
+  if (p == null) return {cls: "none", text: "No price yet"};
   if (g.target == null) return {cls: "none", text: "Set a target to get alerts"};
-  if (g.price <= g.target) return {cls: "hit", text: "✓ At or below your price!"};
-  return {cls: "", text: `${money(g.price - g.target, g.currency)} above your price`};
+  if (p <= g.target) return {cls: "hit", text: `✓ At or below your price${b ? " on " + STORE_LABEL[b.store] : ""}!`};
+  return {cls: "", text: `${money(p - g.target, g.currency)} above your price`};
 }
 function rank(g) {
-  const s = statusOf(g).cls;
-  return s === "hit" ? -1 : g.target == null || g.price == null ? 1e9 : (g.price - g.target) / Math.max(g.target, 1);
+  const s = statusOf(g).cls, p = bestP(g);
+  return s === "hit" ? -1 : g.target == null || p == null ? 1e9 : (p - g.target) / Math.max(g.target, 1);
 }
 function render() {
   $("sub").textContent = `${games.length} game${games.length === 1 ? "" : "s"} · checked ${when(lastCheck)}`;
@@ -281,7 +301,8 @@ function render() {
   $("addPanel").hidden = $("checkBtn").hidden = $("disconnectBtn").hidden = !editable;
   renderNotif();
   renderImport();
-  const list = games.filter(g => filter === "all" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && g.target == null))
+  const list = games.filter(g => filter === "all" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && g.target == null) ||
+                                 (filter === "cheaper" && elsewhere(g)))
                     .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
   if (!games.length) { $("list").innerHTML = `<div class="empty">Your wishlist is empty.${editable ? " Paste a store link above to add a game." : ""}</div>`; return; }
   if (!list.length) { $("list").innerHTML = `<div class="empty">No games match.</div>`; return; }
@@ -296,7 +317,9 @@ function render() {
           ${g.discount ? `<span class="was">${money(g.base_price, g.currency)}</span><span class="off">-${g.discount}%</span>` : ""}</div>`}
         <label class="target">Alert at or below
           <input type="number" min="0" step="0.01" inputmode="decimal" value="${g.target ?? ""}" placeholder="e.g. 10" data-key="${esc(g.key)}" ${editable ? "" : "disabled"}></label>
+        ${cheaperLine(g)}
         <div class="status ${st.cls}">${esc(st.text)}</div>
+        ${otherStores(g)}
         <div class="meta"><span>${g.lowest != null ? `Lowest ${money(g.lowest, g.currency)}` : ""}</span>
           ${editable ? `<button data-rm="${esc(g.key)}">Remove</button>` : ""}</div>
       </div></div>`;

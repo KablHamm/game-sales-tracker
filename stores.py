@@ -185,7 +185,7 @@ class GOG:
                 "currency": fm.get("currency") or currency}
 
     @classmethod
-    def search(cls, term, country):
+    def search(cls, term, country, limit=12):
         cur = region(country)["currency"]
         m = re.search(r"gog\.com/(?:[a-z]{2}/)?game/([a-z0-9_]+)", term)
         if m:  # a pasted store link: read the product id from the page, then look it up
@@ -207,7 +207,12 @@ class GOG:
             price = cls.prices([pid], country).get(pid) or _no_price(cur)
             return [{"store": "gog", "store_id": pid, "title": title,
                      "image": img_m.group(1) if img_m else None, "url": cls.url(slug), **price}]
-        return [cls._from_catalog(p, cur) for p in cls._catalog(term, country)]
+        try:
+            return [cls._from_catalog(p, cur) for p in cls._catalog(term, country, limit)]
+        except urllib.error.HTTPError as e:
+            if e.code == 400:  # GOG's search rejects some word combinations; treat as "nothing found"
+                return []
+            raise
 
     @staticmethod
     def wishlist(profile, country):
@@ -316,6 +321,16 @@ class Xbox:
                     return ("https:" + uri if uri.startswith("//") else uri) + "?w=460"
         return None
 
+    @staticmethod
+    def _platforms(p):
+        names = set()
+        for s in p.get("DisplaySkuAvailabilities", []):
+            for pkg in ((s.get("Sku") or {}).get("Properties") or {}).get("Packages") or []:
+                for dep in pkg.get("PlatformDependencies") or []:
+                    names.add(dep.get("PlatformName"))
+        # Windows.Desktop = playable on PC; Windows.Xbox = console
+        return {"pc": "Windows.Desktop" in names or "Windows.Universal" in names, "console": "Windows.Xbox" in names}
+
     @classmethod
     def details(cls, ids, country):
         cur = region(country)["currency"]
@@ -323,7 +338,7 @@ class Xbox:
         for pid, p in cls._products(ids, country).items():
             title = (p.get("LocalizedProperties") or [{}])[0].get("ProductTitle") or pid
             out[pid] = {"store": "xbox", "store_id": pid, "title": title, "image": cls._image(p),
-                        "url": cls.url(pid, country, title), **cls._parse(p, cur)}
+                        "url": cls.url(pid, country, title), **cls._platforms(p), **cls._parse(p, cur)}
         return out
 
     @classmethod

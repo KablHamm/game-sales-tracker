@@ -87,6 +87,10 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accen
 .status.hit { color: var(--good); }
 .status.none { color: var(--warn); }
 .meta { font-size: 12px; color: var(--muted); margin-top: auto; }
+.cheaper { display: block; background: var(--good-bg); color: var(--good); font-weight: 600; font-size: 13px; padding: 5px 8px; border-radius: 6px; text-decoration: none; }
+.cheaper:hover { text-decoration: underline; }
+.others { font-size: 12px; color: var(--muted); }
+.others a { color: inherit; }
 .empty { text-align: center; padding: 40px 10px; color: var(--muted); }
 #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: calc(100% - 32px); }
 #toast.show { opacity: 1; }
@@ -218,6 +222,7 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
       <button data-f="all" aria-pressed="true">All</button>
       <button data-f="hit" aria-pressed="false">At my price</button>
       <button data-f="none" aria-pressed="false">No target yet</button>
+      <button data-f="cheaper" aria-pressed="false">Cheaper elsewhere</button>
     </div>
     <select id="sort">
       <option value="closest">Closest to my price</option>
@@ -329,24 +334,41 @@ function renderTabs() {
     gog: "Search GOG, or paste a gog.com/game/… link", xbox: "Search Xbox, or paste an xbox.com/…/store/… link"}[store];
 }
 
+const STORE_LABEL = {steam: "Steam", gog: "GOG", xbox: "Xbox"};
+const bestP = g => g.best ? g.best.price : g.price;                       // lowest price on any store
+const elsewhere = g => g.best && g.best.store !== g.store ? g.best : null;  // a cheaper store, if any
+function otherStores(g) {
+  const parts = Object.entries(g.alts || {}).filter(([, a]) => a).map(([s, a]) =>
+    `<a href="${esc(a.url)}" target="_blank" rel="noopener">${STORE_LABEL[s]}${s === "xbox" && a.pc === false ? " (console)" : ""} ${
+      a.price == null ? "—" : a.price === 0 ? "Free" : money(a.price, a.currency || g.currency)}</a>`);
+  if (!parts.length) return g.alts_checked ? `<div class="others">Not found on the other stores</div>` : "";
+  return `<div class="others">Also on ${parts.join(" · ")}</div>`;
+}
+function cheaperLine(g) {
+  const b = elsewhere(g); if (!b) return "";
+  const save = g.price != null ? ` (save ${money(g.price - b.price, g.currency)})` : "";
+  return `<a class="cheaper" href="${esc(b.url)}" target="_blank" rel="noopener">💡 Cheaper on ${STORE_LABEL[b.store]}: ${money(b.price, g.currency)}${save}</a>`;
+}
 function statusOf(g) {
-  if (g.error) return {cls: "none", text: g.error, rank: 3};
-  if (g.price == null) return {cls: "none", text: "No price available (unreleased?)", rank: 3};
+  const p = bestP(g), b = elsewhere(g);
+  if (g.error && p == null) return {cls: "none", text: g.error, rank: 3};
+  if (p == null) return {cls: "none", text: "No price available (unreleased?)", rank: 3};
   if (g.target == null) return {cls: "none", text: "Set a target price to get alerts", rank: 2};
-  if (g.price <= g.target) return {cls: "hit", text: "✓ At or below your price!", rank: 0};
-  return {cls: "", text: `${money(g.price - g.target, g.currency)} above your price`, rank: 1};
+  if (p <= g.target) return {cls: "hit", text: `✓ At or below your price${b ? " on " + STORE_LABEL[b.store] : ""}!`, rank: 0};
+  return {cls: "", text: `${money(p - g.target, g.currency)} above your price`, rank: 1};
 }
 
 function renderGrid() {
   const q = $("q").value.trim().toLowerCase(), sf = $("storeFilter").value, sort = $("sort").value;
   let list = S.games.filter(g =>
-    (filter === "all" || (filter === "hit" && g.target != null && g.price != null && g.price <= g.target) || (filter === "none" && g.target == null)) &&
+    (filter === "all" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && g.target == null) ||
+     (filter === "cheaper" && elsewhere(g))) &&
     (!sf || g.store === sf) && (!q || g.title.toLowerCase().includes(q)));
-  const gap = g => g.price == null ? 1e9 : g.target == null ? 1e8 : (g.price - g.target) / Math.max(g.target, 1);
+  const gap = g => bestP(g) == null ? 1e9 : g.target == null ? 1e8 : (bestP(g) - g.target) / Math.max(g.target, 1);
   const cmp = {
     closest: (a, b) => statusOf(a).rank - statusOf(b).rank || gap(a) - gap(b),
     discount: (a, b) => (b.discount || 0) - (a.discount || 0),
-    price: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9),
+    price: (a, b) => (bestP(a) ?? 1e9) - (bestP(b) ?? 1e9),
     name: (a, b) => a.title.localeCompare(b.title),
     added: (a, b) => (b.added || "").localeCompare(a.added || ""),
   }[sort];
@@ -368,7 +390,9 @@ function renderGrid() {
           ${g.discount ? `<span class="was">${money(g.base_price, g.currency)}</span><span class="off">-${g.discount}%</span>` : ""}</div>
         <label class="target">Alert me at or below
           <input type="number" min="0" step="0.01" inputmode="decimal" value="${g.target ?? ""}" placeholder="e.g. 10" data-key="${esc(g.key)}"></label>
+        ${cheaperLine(g)}
         <div class="status ${st.cls}">${esc(st.text)}</div>
+        ${otherStores(g)}
         <div class="meta">${g.lowest != null ? `Lowest seen ${money(g.lowest, g.currency)} · ` : ""}checked ${when(g.checked)}</div>
       </div></div>`;
   }).join("");

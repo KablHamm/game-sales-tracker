@@ -9,6 +9,7 @@ Data lives in three files so the PC app and the GitHub cloud check never overwri
 import contextlib
 import json
 import os
+import re
 import time
 from datetime import datetime
 
@@ -219,19 +220,117 @@ def add_games(entries, target=None):
     return added
 
 
+def best_price(g):
+    """Lowest current price across the game's own store and its matches on other stores."""
+    best = g.get("best")
+    return best["price"] if best else g.get("price")
+
+
 def is_hit(g):
-    return g.get("target") is not None and g.get("price") is not None and g["price"] <= g["target"]
+    p = best_price(g)
+    return g.get("target") is not None and p is not None and p <= g["target"]
 
 
-def fetch_all(games, country):
-    """Fetch prices for all games, grouped by store. Returns {key: price|None} plus store errors."""
+# ------------------------------------------------------------------ other-store matching
+MATCH_PER_RUN = 40          # games looked up on other stores per check (keeps each run short and polite)
+REMATCH_DAYS = 30           # look again for games that weren't found everywhere
+
+
+def norm_title(t):
+    """Strict comparison key: same words, ignoring ™/®, punctuation and 'Standard Edition' / 'for Windows' noise."""
+    t = (t or "").lower().replace("&", " and ")
+    t = re.sub(r"[™®©]", "", t)
+    t = re.sub(r"\((?:pc|windows[^)]*|[^)]*standard edition)\)", "", t)
+    t = re.sub(r"[^a-z0-9]+", " ", t).strip()
+    for suffix in (" standard edition", " for windows 10", " for windows", " windows 10", " windows edition", " pc"):
+        if t.endswith(suffix):
+            t = t[: -len(suffix)].strip()
+    return t
+
+
+def _counts(g, store, alt):
+    """Whether another store's offer should count as 'cheaper': Xbox console-only versions don't count
+    for games you're buying on PC stores, and a £0 listing for a paid game is never a real offer."""
+    if not alt or alt.get("price") is None:
+        return False
+    if store == "xbox" and g["store"] in ("steam", "gog") and alt.get("pc") is False:
+        return False
+    if alt["price"] == 0 and (g.get("price") or alt.get("base_price") or 0) > 0:
+        return False
+    return True
+
+
+def best_offer(g):
+    offers = []
+    if g.get("price") is not None:
+        offers.append((g["price"], g["store"], g.get("url"), g.get("discount") or 0, g.get("base_price")))
+    for store, alt in (g.get("alts") or {}).items():
+        if _counts(g, store, alt):
+            offers.append((alt["price"], store, alt.get("url"), alt.get("discount") or 0, alt.get("base_price")))
+    if not offers:
+        return None
+    price, store, url, disc, base = min(offers, key=lambda o: (o[0], o[1] != g["store"]))  # ties: own store
+    own = g.get("price")
+    if store != g["store"] and own is not None and own - price < max(0.5, own * 0.03):
+        # only a real saving counts (at least 50p or 3%), not a 1p rounding difference
+        return {"store": g["store"], "price": own, "url": g.get("url"), "discount": g.get("discount") or 0,
+                "base_price": g.get("base_price")}
+    return {"store": store, "price": price, "url": url, "discount": disc, "base_price": base}
+
+
+def find_alternatives(games, country, limit=None):
+    """Look up games on the other stores by exact (normalised) title. Returns {key: {"alts", "alts_checked"}}."""
+    limit = limit or MATCH_PER_RUN
+    today = datetime.now().astimezone()
+    due = []
+    for g in games:
+        if g.get("pending") or not g.get("store_id") or not g.get("title"):
+            continue
+        checked = g.get("alts_checked")
+        if checked:
+            age = (today - datetime.fromisoformat(checked)).days
+            if age < REMATCH_DAYS or all((g.get("alts") or {}).get(s) for s in STORES if s != g["store"]):
+                continue
+        due.append(g)
+    found, failed = {}, set()
+    for g in due[:limit]:
+        want = norm_title(g["title"])
+        term = re.sub(r"[™®©]", "", g["title"]).strip()
+        alts, ok = dict(g.get("alts") or {}), True
+        for store in STORES:
+            if store == g["store"] or store in failed or alts.get(store):
+                continue
+            try:
+                results = STORES[store].search(term, country, 48) if store == "gog" else STORES[store].search(term, country)
+            except Exception as e:  # store busy or blocking: try this game again next run
+                log(f"Matching paused for {store}: {e!r}")
+                failed.add(store)
+                ok = False
+                continue
+            m = next((r for r in results if norm_title(r["title"]) == want), None)
+            alts[store] = None if not m else {k: m.get(k) for k in ("store_id", "title", "url", "pc", "console")
+                                               if m.get(k) is not None}
+            if m:
+                alts[store].update({k: m.get(k) for k in ("price", "base_price", "discount", "currency")})
+        if ok:
+            found[g["key"]] = {"alts": alts, "alts_checked": now_iso()}
+        elif any(alts.values()):
+            found[g["key"]] = {"alts": alts}
+    if found:
+        log(f"Looked up {len(found)} game(s) on other stores")
+    return found
+
+
+def fetch_all(games, country, extra=None):
+    """Fetch prices for all games (and extra {store: ids}), grouped by store. Returns {key: price|None} plus errors."""
     results, errors = {}, []
-    by_store = {}
+    by_store = {s: list(ids) for s, ids in (extra or {}).items()}
     for g in games:
         if g.get("pending") or not g.get("store_id"):
             continue
         by_store.setdefault(g["store"], []).append(g["store_id"])
     for store, ids in by_store.items():
+        ids = list(dict.fromkeys(ids))
         try:
             prices = STORES[store].prices(ids, country)
             for i in ids:
@@ -281,8 +380,9 @@ def resolve_pending():
         data["games"] = list(by_key.values())
 
 
-def check(send_notifications=True):
-    """Fetch current prices, save them, and notify about games at/below target.
+def check(send_notifications=True, match=True):
+    """Fetch current prices (including the same game on other stores), save them, and notify
+    about games whose best price is at/below target.
 
     A game only notifies once per price: again only if it drops further, or after it
     has gone back above your target and returned.
@@ -290,22 +390,37 @@ def check(send_notifications=True):
     resolve_pending()
     snapshot = load()
     country = snapshot["settings"]["country"]
-    results, errors = fetch_all(snapshot["games"], country)
+    matched = find_alternatives(snapshot["games"], country) if match else {}
+    extra = {}
+    for g in snapshot["games"]:
+        alts = matched[g["key"]]["alts"] if g["key"] in matched else (g.get("alts") or {})
+        for store, alt in alts.items():
+            if alt and alt.get("store_id"):
+                extra.setdefault(store, []).append(alt["store_id"])
+    results, errors = fetch_all(snapshot["games"], country, extra)
 
-    hits = []
+    hits, checked = [], 0
     with editing() as data:
         for g in data["games"]:
-            if g["key"] not in results:
-                continue
-            apply_price(g, results[g["key"]])
+            if g["key"] in matched:
+                g.update(matched[g["key"]])
+            if g["key"] in results:
+                apply_price(g, results[g["key"]])
+                checked += 1
+            for store, alt in (g.get("alts") or {}).items():
+                p = results.get(game_key(store, alt["store_id"])) if alt else None
+                if p:
+                    alt.update({k: p[k] for k in ("price", "base_price", "discount", "currency")})
+            g["best"] = best_offer(g)
             if is_hit(g):
                 last = g.get("notified_price")
-                if send_notifications and (last is None or g["price"] < last):
+                if send_notifications and (last is None or best_price(g) < last):
                     hits.append(dict(g))
-                    g["notified_price"] = g["price"]
-            elif g.get("price") is not None:
+                    g["notified_price"] = best_price(g)
+            elif best_price(g) is not None:
                 g["notified_price"] = None  # back above target: re-arm the alert
         data["last_check"] = now_iso()
+    results = {k: v for k, v in results.items() if k in {g["key"] for g in snapshot["games"]}}
 
     log(f"Checked {len(results)} game(s); {len(hits)} new deal(s)" + (f"; errors: {errors}" if errors else ""))
     if send_notifications and hits:
@@ -319,12 +434,20 @@ def fmt_money(amount, currency):
 
 
 def deal_text(g):
+    """Title, body and link for an alert, using whichever store is cheapest."""
     cur = g.get("currency", "GBP")
-    body = f"Now {fmt_money(g['price'], cur)} on {STORES[g['store']].name}"
-    if g.get("discount"):
-        body += f" ({g['discount']}% off {fmt_money(g['base_price'], cur)})"
+    best = g.get("best") or {"store": g["store"], "price": g["price"], "url": g.get("url"),
+                             "discount": g.get("discount"), "base_price": g.get("base_price")}
+    store = STORES[best["store"]].name
+    body = f"Now {fmt_money(best['price'], cur)} on {store}"
+    if best.get("discount"):
+        body += f" ({best['discount']}% off {fmt_money(best['base_price'], cur)})"
+    elsewhere = best["store"] != g["store"]
+    if elsewhere and g.get("price") is not None:
+        body += f". On {STORES[g['store']].name} it's {fmt_money(g['price'], cur)}"
     body += f". Your target: {fmt_money(g['target'], cur)}"
-    return f"🎮 {g['title']} hit your price!", body
+    title = f"🎮 {g['title']} hit your price" + (f" on {store}!" if elsewhere else "!")
+    return title, body, best.get("url") or g.get("url")
 
 
 def send(title, body, url, settings):
@@ -369,8 +492,8 @@ def send_web_push(title, body, url):
 def notify_hits(hits, settings):
     errors = []
     for g in hits[:4]:
-        title, body = deal_text(g)
-        errors += send(title, body, g.get("url"), settings)
+        title, body, url = deal_text(g)
+        errors += send(title, body, url, settings)
     if len(hits) > 4:
         errors += send(f"🎮 {len(hits) - 4} more games hit your price",
                        ", ".join(g["title"] for g in hits[4:9]), None, settings)

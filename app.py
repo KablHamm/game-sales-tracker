@@ -222,7 +222,7 @@ class Handler(BaseHTTPRequestHandler):
                 # GitHub sends the alerts; here we only refresh what's on screen
                 github_sync.trigger_check(repo)
                 github_sync.forget_status()
-                res = tracker.check(send_notifications=False)
+                res = tracker.check(send_notifications=False, match=False)  # store matching happens in the cloud
             else:
                 res = tracker.check(send_notifications=True)
             hits = [g["title"] for g in tracker.load()["games"] if tracker.is_hit(g)] if repo else \
