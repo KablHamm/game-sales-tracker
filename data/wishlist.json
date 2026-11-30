@@ -1631,6 +1631,17 @@
    "target": null,
    "added": "2026-11-30T19:13:05+00:00",
    "pending": null
+  },
+  {
+   "key": "gog:1988049753",
+   "store": "gog",
+   "store_id": "1988049753",
+   "title": "HORSES",
+   "image": "https://images.gog-statics.com/540dbdeee74da597cd7a76f12b6a12634c3799c94e065231192e616a4f5c2f5c.png",
+   "url": "https://www.gog.com/en/game/horses",
+   "target": null,
+   "added": "2026-11-30T19:14:53+00:00",
+   "pending": null
   }
  ]
 }
