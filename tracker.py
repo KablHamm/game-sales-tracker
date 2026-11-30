@@ -11,6 +11,7 @@ import json
 import os
 import re
 import time
+import urllib.error
 from datetime import datetime
 
 try:
@@ -468,7 +469,7 @@ def check(send_notifications=True, match=True):
     for g in snapshot["games"]:
         alts = matched[g["key"]]["alts"] if g["key"] in matched else (g.get("alts") or {})
         for store, alt in alts.items():
-            if alt and alt.get("store_id"):
+            if alt and alt.get("store_id") and store in STORES and alt.get("via") != "itad":
                 extra.setdefault(store, []).append(alt["store_id"])
     results, errors = fetch_all(snapshot["games"], country, extra)
     ext = gather_extras(snapshot, country) if match else {}
@@ -487,13 +488,20 @@ def check(send_notifications=True, match=True):
                 elif p and g.pop("unreleased", None) and send_notifications and not g.get("bought"):
                     released.append(dict(g))        # just came out / opened for pre-order
             for store, alt in (g.get("alts") or {}).items():
-                p = results.get(game_key(store, alt["store_id"])) if alt else None
+                p = results.get(game_key(store, alt["store_id"])) if alt and store in STORES else None
                 if p:
                     alt.update({k: p[k] for k in ("price", "base_price", "discount", "currency")})
+            it = ext.get("itad", {}).get(g["key"], {})
+            if "itad_id" in it:
+                g["itad_id"] = it["itad_id"]
+            if it.get("alts"):  # Fanatical / Humble / Green Man Gaming (UK prices via IsThereAnyDeal)
+                g.setdefault("alts", {}).update(it["alts"])
             g["best"] = best_offer(g)
             if ext.get("gamepass") is not None:
                 g["gamepass"] = extras.gamepass_for(g, ext["gamepass"])
             g.update(ext.get("lows", {}).get(g["key"], {}))
+            if it.get("low_gb"):  # IsThereAnyDeal's UK all-time low is better than the US-based estimate
+                g["low"] = {**it["low_gb"], "date": None, "uk": True}
             if is_hit(g):
                 last = g.get("notified_price")
                 if send_notifications and (last is None or best_price(g) < last):
@@ -549,6 +557,15 @@ def gather_extras(snapshot, country):
             + (f" (last problem: {extras.last_error})" if extras.last_error else ""))
     except Exception as e:
         log(f"All-time lows unavailable: {e!r}")
+    itad_key = os.environ.get("ITAD_API_KEY", "").strip()
+    if itad_key:
+        try:
+            out["itad"] = extras.itad_prices(snapshot["games"], itad_key, country)
+            log(f"IsThereAnyDeal: {extras.itad_note}")
+        except urllib.error.HTTPError as e:
+            log(f"IsThereAnyDeal unavailable: HTTP {e.code} {e.reason} ({extras.itad_note or 'no details'})")
+        except Exception as e:
+            log(f"IsThereAnyDeal unavailable: {type(e).__name__}: {e}")
     try:
         out["giveaways"] = extras.giveaways()
     except Exception as e:
@@ -594,12 +611,19 @@ def digest_text(data):
     if at_target:
         names = ", ".join(g["title"] for g in at_target[:3]) + ("…" if len(at_target) > 3 else "")
         parts.append(f"{len(at_target)} at your price: {names}.")
-    parts.append(f"Biggest: {top['title']} {best.get('discount') or 0}% off ({fmt_money(best['price'], cur)} on {STORES[best['store']].name}).")
+    parts.append(f"Biggest: {top['title']} {best.get('discount') or 0}% off ({fmt_money(best['price'], cur)} on {store_name(best['store'])}).")
     gp = [g for g in on_sale if g.get("gamepass")]
     if gp:
         parts.append(f"{len(gp)} of them are on Game Pass.")
     title = f"🎮 {len(on_sale)} of your games are on sale"
     return title, " ".join(parts), None
+
+
+EXTRA_STORE_NAMES = {"fanatical": "Fanatical", "humble": "Humble Store", "gmg": "Green Man Gaming"}
+
+
+def store_name(s):
+    return STORES[s].name if s in STORES else EXTRA_STORE_NAMES.get(s, s)
 
 
 def fmt_money(amount, currency):
@@ -612,7 +636,7 @@ def deal_text(g):
     cur = g.get("currency", "GBP")
     best = g.get("best") or {"store": g["store"], "price": g["price"], "url": g.get("url"),
                              "discount": g.get("discount"), "base_price": g.get("base_price")}
-    store = STORES[best["store"]].name
+    store = store_name(best["store"])
     body = f"Now {fmt_money(best['price'], cur)} on {store}"
     if best.get("discount"):
         body += f" ({best['discount']}% off {fmt_money(best['base_price'], cur)})"

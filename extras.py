@@ -131,6 +131,108 @@ def all_time_lows(games):
     return out
 
 
+# ------------------------------------------------------------------ IsThereAnyDeal (official API, free key)
+# Adds UK prices from Fanatical, Humble Store and Green Man Gaming, plus each game's lowest UK price ever.
+# The key comes from the ITAD_API_KEY GitHub secret and is only ever sent to api.isthereanydeal.com.
+ITAD = "https://api.isthereanydeal.com"
+ITAD_SHOPS = {"fanatical": ("fanatical",), "humble": ("humble",), "gmg": ("green", "man")}
+ITAD_LOOKUPS_PER_RUN = 60
+itad_note = ""  # one-line summary for the check log (never includes the key)
+
+
+def _itad(path, key, params=None, body=None):
+    q = urllib.parse.urlencode({**(params or {}), "key": key})
+    req = urllib.request.Request(f"{ITAD}{path}?{q}", headers={**UA, "Content-Type": "application/json"},
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 method="POST" if body is not None else "GET")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def _itad_shop_ids(key, country):
+    shops = _itad("/service/shops/v1", key, {"country": country})
+    out = {}
+    for s in shops if isinstance(shops, list) else []:
+        name = (s.get("title") or s.get("name") or "").lower()
+        for ours, words in ITAD_SHOPS.items():
+            if all(w in name for w in words) and ours not in out:
+                out[ours] = s.get("id")
+    return out
+
+
+def itad_prices(games, key, country="GB"):
+    """{game key: {"itad_id", "alts": {fanatical/humble/gmg: offer|None}, "low"?}} for games ITAD knows."""
+    global itad_note
+    itad_note = ""
+    shops = _itad_shop_ids(key, country)
+    if not shops:
+        itad_note = "couldn't find the shops in ITAD's shop list"
+        return {}
+    out, looked, missing = {}, 0, 0
+    # 1) find each game's ITAD id (remembered in prices.json, so only new games are looked up)
+    for g in games:
+        if g.get("pending") or g.get("bought") or g.get("itad_id") is not None:
+            continue
+        if looked >= ITAD_LOOKUPS_PER_RUN:
+            break
+        looked += 1
+        try:
+            if g.get("store") == "steam" and g.get("store_id"):
+                r = _itad("/games/lookup/v1", key, {"appid": g["store_id"]})
+            else:
+                r = _itad("/games/lookup/v1", key, {"title": g["title"]})
+        except urllib.error.HTTPError as e:
+            itad_note = f"lookup HTTP {e.code}"
+            if e.code in (401, 403, 429):
+                break
+            continue
+        gid = ((r or {}).get("game") or {}).get("id") if (r or {}).get("found") else None
+        if g.get("store") != "steam" and gid and _norm(((r.get("game") or {}).get("title"))) != _norm(g["title"]):
+            gid = None  # title lookups must be an exact match
+        out[g["key"]] = {"itad_id": gid or ""}
+        missing += not gid
+    # 2) current UK prices at the three shops (+ lowest price ever), for every known game
+    ids = {}
+    for g in games:
+        gid = (out.get(g["key"]) or {}).get("itad_id", g.get("itad_id"))
+        if gid and not g.get("bought"):
+            ids[gid] = g["key"]
+    by_shop = {v: k for k, v in shops.items()}
+    priced = 0
+    gid_list = list(ids)
+    for i in range(0, len(gid_list), 100):
+        batch = gid_list[i:i + 100]
+        data = _itad("/games/prices/v3", key, {"country": country, "nondeals": "true", "vouchers": "false",
+                                               "shops": ",".join(str(s) for s in shops.values())}, batch)
+        for item in data if isinstance(data, list) else []:
+            gkey = ids.get(item.get("id"))
+            if not gkey:
+                continue
+            alts = {s: None for s in shops}
+            regular = []
+            for d in item.get("deals") or []:
+                ours = by_shop.get((d.get("shop") or {}).get("id"))
+                price, reg = (d.get("price") or {}).get("amount"), (d.get("regular") or {}).get("amount")
+                if reg:
+                    regular.append(float(reg))
+                if not ours or price is None:
+                    continue
+                offer = {"store_id": item["id"], "title": None, "url": d.get("url"), "via": "itad",
+                         "price": float(price), "base_price": float(reg or price), "discount": int(d.get("cut") or 0),
+                         "currency": (d.get("price") or {}).get("currency", "GBP")}
+                if alts.get(ours) is None or offer["price"] < alts[ours]["price"]:
+                    alts[ours] = offer
+            entry = out.setdefault(gkey, {})
+            entry["alts"] = alts
+            low = ((item.get("historyLow") or {}).get("all") or {}).get("amount")
+            if low is not None and regular:
+                entry["low_gb"] = {"price": float(low), "pct": max(0, round((1 - float(low) / max(regular)) * 100))}
+            priced += 1
+    itad_note = f"shops {sorted(shops)}; looked up {looked} ({missing} not found); priced {priced} games" + \
+                (f"; {itad_note}" if itad_note.startswith(("lookup", "couldn")) else "")
+    return out
+
+
 # ------------------------------------------------------------------ free games
 def giveaways():
     data = _get("https://www.gamerpower.com/api/filter?platform=steam.epic-games-store.gog&type=game")

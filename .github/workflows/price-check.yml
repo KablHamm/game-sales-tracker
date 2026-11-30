@@ -41,6 +41,7 @@ jobs:
           IMPORT_WISHLISTS: ${{ inputs.import_wishlists }}
           STEAM_PROFILE: ${{ secrets.STEAM_PROFILE }}
           GOG_PROFILE: ${{ secrets.GOG_PROFILE }}
+          ITAD_API_KEY: ${{ secrets.ITAD_API_KEY }}
         run: |
           if [ "$TEST_PUSH" = "true" ]; then python app.py --test-push; exit 0; fi
           if [ "$IMPORT_WISHLISTS" = "true" ]; then python app.py --import; fi

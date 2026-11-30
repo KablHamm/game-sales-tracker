@@ -368,7 +368,7 @@ function renderTabs() {
     gog: "Search GOG, or paste a gog.com/game/… link", xbox: "Search Xbox, or paste an xbox.com/…/store/… link"}[store];
 }
 
-const STORE_LABEL = {steam: "Steam", gog: "GOG", xbox: "Xbox"};
+const STORE_LABEL = {steam: "Steam", gog: "GOG", xbox: "Xbox", fanatical: "Fanatical", humble: "Humble", gmg: "Green Man Gaming"};
 const bestP = g => g.best ? g.best.price : g.price;                       // lowest price on any store
 const elsewhere = g => g.best && g.best.store !== g.store ? g.best : null;  // a cheaper store, if any
 function otherStores(g) {
@@ -410,7 +410,7 @@ function badges(g) {
 function lowLine(g) {
   const low = g.low; if (!low || !low.pct || g.bought) return "";
   const base = g.base_price || (g.best || {}).base_price;
-  const est = base ? ` (about ${money(base * (1 - low.pct / 100), g.currency)})` : "";
+  const est = low.price != null ? ` (${money(low.price, g.currency)} in the UK)` : base ? ` (about ${money(base * (1 - low.pct / 100), g.currency)})` : "";
   const date = low.date ? ` in ${new Date(low.date).toLocaleDateString("en-GB", {month: "short", year: "numeric"})}` : "";
   const use = g.target_pct !== low.pct ? ` <button class="link" data-lowpct="${esc(g.key)}">Use as target</button>` : "";
   return `<div class="others">Best ever: ${low.pct}% off${est}${date}.${use}</div>`;
