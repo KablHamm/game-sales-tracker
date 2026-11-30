@@ -99,6 +99,27 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
 .drop > summary .small { flex: 1; min-width: 0; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .drop > :not(summary) { margin-left: 14px; margin-right: 14px; }
 .drop > :last-child { margin-bottom: 14px; }
+/* list tools, badges, history, free games */
+.toolbar { display: flex; gap: 8px; margin: 4px 0 8px; }
+.toolbar input { flex: 1; min-width: 0; }
+.toolbar select, .target select, .set select { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 8px; min-height: 40px; }
+.target { flex-wrap: wrap; }
+.target select { min-height: 36px; padding: 4px 6px; font-size: 14px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--chip); }
+.tag.good { background: var(--good-bg); color: var(--good); }
+.tag.gp { background: #e3f3e3; color: #107c10; }
+@media (prefers-color-scheme: dark) { .tag.gp { background: #173317; color: #6fd46f; } }
+.spark { font-size: 11px; color: var(--muted); }
+.spark svg { width: 100%; height: 34px; display: block; }
+.spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+button.link { border: 0; background: none; padding: 0; min-height: 0; color: var(--accent); text-decoration: underline; font-size: inherit; }
+.card.bought { opacity: .8; }
+.freelist { display: flex; flex-direction: column; gap: 8px; }
+.free { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; text-decoration: none; padding: 6px; border: 1px solid var(--line); border-radius: 10px; }
+.free img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; }
+#ptr { position: fixed; top: 0; left: 50%; transform: translate(-50%, -60px); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; font-size: 13px; z-index: 20; transition: transform .15s; }
 /* settings */
 .icon-btn { position: relative; font-size: 17px; line-height: 1; padding: 6px 10px; }
 .dot { position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); border: 2px solid var(--panel); }
@@ -183,11 +204,30 @@ details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
     </div>
   </details>
 
+  <details class="panel drop" id="freePanel" hidden>
+    <summary><span>🎁 Free games right now</span><span class="pill on" id="freeCount">0</span></summary>
+    <div id="freeList" class="freelist"></div>
+    <p class="small muted" style="margin-top:8px">Giveaways on Steam, Epic and GOG. Tap one to claim it on the store. Turn the alerts on or off in ⚙️ Settings.</p>
+  </details>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="🔍 Find in your list" aria-label="Find in your list" autocomplete="off">
+    <select id="sort" aria-label="Sort">
+      <option value="closest">Closest to target</option>
+      <option value="discount">Biggest discount</option>
+      <option value="price">Cheapest</option>
+      <option value="name">A–Z</option>
+      <option value="added">Recently added</option>
+    </select>
+  </div>
   <div class="filters" id="filters">
-    <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="hit" aria-pressed="false">At my price</button>
-    <button data-f="none" aria-pressed="false">No target</button>
-    <button data-f="cheaper" aria-pressed="false">Cheaper elsewhere</button>
+    <button data-f="all" data-label="All" aria-pressed="true">All</button>
+    <button data-f="hit" data-label="At my price" aria-pressed="false">At my price</button>
+    <button data-f="sale" data-label="On sale" aria-pressed="false">On sale</button>
+    <button data-f="cheaper" data-label="Cheaper elsewhere" aria-pressed="false">Cheaper elsewhere</button>
+    <button data-f="none" data-label="No target" aria-pressed="false">No target</button>
+    <button data-f="gp" data-label="Game Pass" aria-pressed="false">Game Pass</button>
+    <button data-f="bought" data-label="Bought" aria-pressed="false">Bought</button>
   </div>
   <div class="list" id="list"><div class="empty">Loading your wishlist…</div></div>
 </div>
@@ -204,6 +244,27 @@ details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
       <button class="primary" id="notifOn">Turn on notifications</button>
       <button id="notifTest" hidden>Send a test</button>
       <button id="notifOff" hidden>Turn off</button>
+    </div>
+  </section>
+  <section class="set" id="moreNotif">
+    <h3>📬 Other alerts</h3>
+    <label class="row small" style="margin-bottom:8px">Summary of sales
+      <select id="digestSel"><option value="daily">Every morning</option><option value="weekly">Monday mornings</option><option value="off">Off</option></select></label>
+    <label class="row small"><input type="checkbox" id="freeChk"> Tell me about free games (Steam, Epic, GOG)</label>
+    <p class="small muted" style="margin-top:8px">You'll also get an alert when an unreleased game on your list comes out.</p>
+  </section>
+  <section class="set" id="bulkSet">
+    <h3>🎯 Set targets for lots of games</h3>
+    <p class="small muted">Alert when games are discounted by at least this much.</p>
+    <div class="row small" style="margin-bottom:8px">
+      <select id="bulkScope"><option value="none">Games with no target</option><option value="all">All games</option></select>
+      <span>at</span>
+      <input type="number" id="bulkPct" value="50" min="1" max="99" step="1" inputmode="numeric" style="width:70px">
+      <span>% off</span>
+    </div>
+    <div class="row">
+      <button class="primary" id="bulkApply">Apply</button>
+      <button id="bulkLow">Use each game's best-ever discount</button>
     </div>
   </section>
   <section class="set">
@@ -241,6 +302,7 @@ details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
   <p class="small muted" style="margin-bottom:0">The key is stored only on this phone and is only sent to GitHub.</p>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="ptr" aria-hidden="true">↓ Pull to refresh</div>
 
 <script>
 const API = "https://api.github.com";
@@ -317,8 +379,9 @@ async function runCloud(testPush, importWishlists) {
 
 // ---------------------------------------------------------------- data
 async function load() {
-  const [wl, pr, imp] = await Promise.all([readData("data/wishlist.json"), readData("data/prices.json"), readData("data/import.json")]);
-  settings = wl.settings || {}; lastImport = imp;
+  const [wl, pr, imp, free] = await Promise.all([readData("data/wishlist.json"), readData("data/prices.json"),
+                                                 readData("data/import.json"), readData("data/giveaways.json").catch(() => ({}))]);
+  settings = wl.settings || {}; lastImport = imp; freeGames = free.giveaways || [];
   const prices = pr.prices || {};
   games = (wl.games || []).map(g => ({...(prices[g.key] || {}), ...g}));
   lastCheck = pr.last_check;
@@ -339,21 +402,54 @@ function cheaperLine(g) {
   const save = g.price != null ? ` · save ${money(g.price - b.price, g.currency)}` : "";
   return `<a class="cheaper" href="${esc(b.url)}" target="_blank" rel="noopener">💡 Cheaper on ${STORE_LABEL[b.store]}: ${money(b.price, g.currency)}${save}</a>`;
 }
+// target: a price, or "N% off" (target_pct) of the game's normal price
+function effTarget(g) {
+  if (g.target != null) return g.target;
+  const base = g.base_price || (g.best || {}).base_price;
+  return g.target_pct && base ? Math.round(base * (1 - g.target_pct / 100) * 100) / 100 : null;
+}
+const hasTarget = g => g.target != null || !!g.target_pct;
 function statusOf(g) {
-  const p = bestP(g), b = elsewhere(g);
+  const p = bestP(g), b = elsewhere(g), t = effTarget(g);
+  if (g.bought) return {cls: "", text: `Bought ${when(g.bought).split(",")[0]}${g.bought_reason ? " · " + g.bought_reason : ""}`};
   if (g.pending) return g.error ? {cls: "none", text: g.error} : {cls: "none", text: "Looking up this game…"};
   if (g.error && p == null) return {cls: "none", text: g.error};
-  if (p == null) return {cls: "none", text: "No price yet"};
-  if (g.target == null) return {cls: "none", text: "Set a target to get alerts"};
-  if (p <= g.target) return {cls: "hit", text: `✓ At or below your price${b ? " on " + STORE_LABEL[b.store] : ""}!`};
-  return {cls: "", text: `${money(p - g.target, g.currency)} above your price`};
+  if (p == null) return {cls: "none", text: g.unreleased ? "📅 Not out yet. You'll get an alert when it is." : "No price yet"};
+  if (t == null) return {cls: "none", text: "Set a target to get alerts"};
+  if (p <= t) return {cls: "hit", text: `✓ At or below your price${b ? " on " + STORE_LABEL[b.store] : ""}!`};
+  return {cls: "", text: `${money(p - t, g.currency)} above your price`};
 }
 function rank(g) {
-  const s = statusOf(g).cls, p = bestP(g);
-  return s === "hit" ? -1 : g.target == null || p == null ? 1e9 : (p - g.target) / Math.max(g.target, 1);
+  const s = statusOf(g).cls, p = bestP(g), t = effTarget(g);
+  return s === "hit" ? -1 : t == null || p == null ? 1e9 : (p - t) / Math.max(t, 1);
+}
+const bestDisc = g => (g.best && g.best.discount) || g.discount || 0;
+function badges(g) {
+  const out = [], d = bestDisc(g), low = g.low;
+  if (g.gamepass && g.gamepass.length) out.push(`<span class="tag gp">🟩 Game Pass${g.gamepass.includes("console") ? "" : g.gamepass.includes("pc") ? " (PC)" : " (EA Play)"}</span>`);
+  if (low && d && d >= low.pct - 1) out.push(`<span class="tag good">🏆 All-time low</span>`);
+  else if (g.lowest != null && d && bestP(g) <= g.lowest && (g.history || []).length > 1) out.push(`<span class="tag good">📉 Lowest we've seen</span>`);
+  return out.length ? `<div class="tags">${out.join("")}</div>` : "";
+}
+function lowLine(g, editable) {
+  const low = g.low; if (!low || !low.pct || g.bought) return "";
+  const base = g.base_price || (g.best || {}).base_price;
+  const est = base ? ` (about ${money(base * (1 - low.pct / 100), g.currency)})` : "";
+  const date = low.date ? ` in ${new Date(low.date).toLocaleDateString("en-GB", {month: "short", year: "numeric"})}` : "";
+  const use = editable && g.target_pct !== low.pct ? ` <button class="link" data-lowpct="${esc(g.key)}">Use as target</button>` : "";
+  return `<div class="others">Best ever: ${low.pct}% off${est}${date}.${use}</div>`;
+}
+function spark(g) {
+  const h = (g.history || []).filter(x => x[1] != null);
+  if (h.length < 2) return "";
+  const vals = h.map(x => x[1]), lo = Math.min(...vals), hi = Math.max(...vals), W = 300, H = 34;
+  const pts = h.map((x, i) => `${(i / (h.length - 1) * W).toFixed(1)},${(H - 3 - (hi === lo ? (H - 6) / 2 : (x[1] - lo) / (hi - lo) * (H - 6))).toFixed(1)}`).join(" ");
+  return `<div class="spark" title="Price history"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>
+    <span>${money(hi, g.currency)} → ${money(vals[vals.length - 1], g.currency)} since ${new Date(h[0][0]).toLocaleDateString("en-GB", {day: "numeric", month: "short"})}</span></div>`;
 }
 function render() {
-  $("sub").textContent = `${games.length} game${games.length === 1 ? "" : "s"} · checked ${when(lastCheck)}`;
+  const active = games.filter(g => !g.bought);
+  $("sub").textContent = `${active.length} game${active.length === 1 ? "" : "s"} · checked ${when(lastCheck)}`;
   const editable = !!token;
   $("connectPanel").hidden = editable;
   $("addPanel").hidden = $("checkBtn").hidden = $("disconnectBtn").hidden = !editable;
@@ -362,37 +458,73 @@ function render() {
                                      : "Connect this phone to turn on notifications and change your list.";
   renderNotif();
   renderImport();
-  const list = games.filter(g => filter === "all" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && g.target == null) ||
-                                 (filter === "cheaper" && elsewhere(g)))
-                    .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
-  if (!games.length) { $("list").innerHTML = `<div class="empty">Your wishlist is empty.${editable ? " Paste a store link above to add a game." : ""}</div>`; return; }
+  renderFree();
+  const q = ($("q").value || "").trim().toLowerCase(), sort = $("sort").value;
+  const list = games.filter(g => (filter === "bought" ? g.bought : !g.bought) &&
+      (filter === "all" || filter === "bought" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && !hasTarget(g)) ||
+       (filter === "cheaper" && elsewhere(g)) || (filter === "sale" && bestDisc(g) > 0) || (filter === "gp" && g.gamepass && g.gamepass.length)) &&
+      (!q || g.title.toLowerCase().includes(q)))
+    .sort({
+      closest: (a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title),
+      discount: (a, b) => bestDisc(b) - bestDisc(a) || a.title.localeCompare(b.title),
+      price: (a, b) => (bestP(a) ?? 1e9) - (bestP(b) ?? 1e9),
+      name: (a, b) => a.title.localeCompare(b.title),
+      added: (a, b) => (b.added || "").localeCompare(a.added || ""),
+    }[sort] || ((a, b) => rank(a) - rank(b)));
+  for (const b of $("filters").children) {  // counts on the filter chips
+    const f = b.dataset.f, n = f === "all" ? active.length : f === "bought" ? games.length - active.length : active.filter(g =>
+      (f === "hit" && statusOf(g).cls === "hit") || (f === "none" && !hasTarget(g)) || (f === "cheaper" && elsewhere(g)) ||
+      (f === "sale" && bestDisc(g) > 0) || (f === "gp" && g.gamepass && g.gamepass.length)).length;
+    b.textContent = `${b.dataset.label} (${n})`;
+  }
+  if (!games.length) { $("list").innerHTML = `<div class="empty">Your wishlist is empty.${editable ? " Add a game above." : ""}</div>`; return; }
   if (!list.length) { $("list").innerHTML = `<div class="empty">No games match.</div>`; return; }
   $("list").innerHTML = list.map(g => {
-    const st = statusOf(g);
-    return `<div class="card${st.cls === "hit" ? " hit" : ""}">
+    const st = statusOf(g), pctMode = g.target == null && !!g.target_pct;
+    return `<div class="card${st.cls === "hit" ? " hit" : ""}${g.bought ? " bought" : ""}">
       <div class="img"><span class="badge ${esc(g.store)}">${esc({steam: "STEAM", gog: "GOG", xbox: "XBOX"}[g.store] || "")}</span>
         ${g.image ? `<img class="fill" src="${esc(g.image)}" alt="" aria-hidden="true" loading="lazy" onerror="this.remove()">
                      <img class="art" src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}</div>
       <div class="body">
         <a class="title" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>
+        ${badges(g)}
         ${g.pending ? "" : `<div class="price"><span class="now">${g.price === 0 ? "Free" : money(g.price, g.currency)}</span>
           ${g.discount ? `<span class="was">${money(g.base_price, g.currency)}</span><span class="off">-${g.discount}%</span>` : ""}</div>`}
-        <label class="target">Alert at or below
-          <input type="number" min="0" step="0.01" inputmode="decimal" value="${g.target ?? ""}" placeholder="e.g. 10" data-key="${esc(g.key)}" ${editable ? "" : "disabled"}></label>
-        ${cheaperLine(g)}
+        ${g.bought ? "" : `<div class="target">Alert at
+          <input type="number" min="0" step="${pctMode ? 1 : 0.01}" inputmode="decimal" value="${pctMode ? g.target_pct : g.target ?? ""}"
+                 placeholder="${pctMode ? "e.g. 60" : "e.g. 10"}" data-key="${esc(g.key)}" aria-label="Target" ${editable ? "" : "disabled"}>
+          <select data-mode="${esc(g.key)}" aria-label="Target type" ${editable ? "" : "disabled"}>
+            <option value="price"${pctMode ? "" : " selected"}>£ or less</option><option value="pct"${pctMode ? " selected" : ""}>% off or more</option></select>
+          ${pctMode && effTarget(g) != null ? `<span class="muted small">= ${money(effTarget(g), g.currency)}</span>` : ""}</div>`}
+        ${g.bought ? "" : cheaperLine(g)}
         <div class="status ${st.cls}">${esc(st.text)}</div>
-        ${otherStores(g)}
-        <div class="meta"><span>${g.lowest != null ? `Lowest ${money(g.lowest, g.currency)}` : ""}</span>
-          ${editable ? `<button data-rm="${esc(g.key)}">Remove</button>` : ""}</div>
+        ${g.bought ? "" : otherStores(g)}
+        ${lowLine(g, editable)}
+        ${spark(g)}
+        <div class="meta"><span>${g.lowest != null && !g.bought ? `Lowest we've seen ${money(g.lowest, g.currency)}` : ""}</span>
+          ${editable ? `<span class="row" style="gap:6px">${g.bought ? `<button data-unbuy="${esc(g.key)}">Move back</button>`
+                                                                   : `<button data-buy="${esc(g.key)}">✓ Bought</button>`}
+            <button data-rm="${esc(g.key)}">Remove</button></span>` : ""}</div>
       </div></div>`;
   }).join("");
+}
+
+// ---------------------------------------------------------------- free games (GamerPower giveaways, saved by the cloud check)
+let freeGames = [];
+function renderFree() {
+  $("freePanel").hidden = !freeGames.length;
+  $("freeCount").textContent = freeGames.length;
+  $("freeList").innerHTML = freeGames.map(x => `<a class="free" href="${esc(x.url)}" target="_blank" rel="noopener">
+      ${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : ""}
+      <span><b>${esc(x.title)}</b><br><span class="muted small">${esc(x.platforms || "PC")}${x.worth && x.worth !== "N/A" ? ` · normally ${esc(x.worth)}` : ""}${
+        x.end_date && x.end_date !== "N/A" ? ` · until ${esc(new Date(x.end_date.replace(" ", "T")).toLocaleDateString("en-GB", {day: "numeric", month: "short"}))}` : ""}</span></span></a>`).join("");
 }
 
 // ---------------------------------------------------------------- import (runs on GitHub: Steam and GOG block web pages)
 const STORE_NAMES = {steam: "Steam", gog: "GOG"};
 function importSummary(r) {
   return ["steam", "gog"].filter(s => r && r[s]).map(s => r[s].error ? `${STORE_NAMES[s]}: ${r[s].error}`
-    : `${STORE_NAMES[s]}: ${r[s].added} new of ${r[s].wishlist_size}`).join(" · ");
+    : `${STORE_NAMES[s]}: ${r[s].added} new of ${r[s].wishlist_size}${r[s].bought ? `, ${r[s].bought} moved to Bought` : ""}`).join(" · ");
 }
 function renderImport() {
   const ready = (settings.cloud_imports || []).filter(s => STORE_NAMES[s]);
@@ -529,7 +661,13 @@ $("notifOff").onclick = e => busy(e.target, turnOff);
 $("notifTest").onclick = e => busy(e.target, async () => { await runCloud(true); toast("Sending… it should arrive in about 30 seconds."); });
 $("refreshBtn").onclick = e => busy(e.target, load);
 $("checkBtn").onclick = e => busy(e.target, async () => { await runCloud(false); $("settingsDlg").close(); toast("Checking prices… this page updates in about a minute."); pollForUpdates(); });
-$("settingsBtn").onclick = () => { renderNotif(); $("settingsDlg").showModal(); };
+$("settingsBtn").onclick = () => {
+  renderNotif();
+  $("digestSel").value = settings.digest || "daily";
+  $("freeChk").checked = settings.free_games !== false;
+  for (const id of ["digestSel", "freeChk", "bulkApply", "bulkLow", "bulkScope", "bulkPct"]) $(id).disabled = !token;
+  $("settingsDlg").showModal();
+};
 $("settingsClose").onclick = () => $("settingsDlg").close();
 $("settingsDlg").addEventListener("click", e => { if (e.target === $("settingsDlg")) $("settingsDlg").close(); });  // tap outside to close
 $("settingsConnect").onclick = () => { $("settingsDlg").close(); openConnect(); };
@@ -681,21 +819,50 @@ $("addForm").addEventListener("submit", e => {
     toast("Added! Looking it up, which takes about a minute.");
   });
 });
+// Save a game's target: a price ("price") or N% off ("pct")
+async function saveTarget(key, mode, raw) {
+  const v = raw === "" || raw == null ? null : mode === "pct" ? Math.round(parseFloat(raw)) : Math.round(parseFloat(raw) * 100) / 100;
+  if (v != null && (isNaN(v) || v < 0 || (mode === "pct" && (v < 1 || v > 99)))) { toast(mode === "pct" ? "Enter a percentage from 1 to 99" : "Enter a price like 9.99", true); return; }
+  await mutate("data/wishlist.json", d => { for (const g of d.games || []) if (g.key === key) {
+    if (mode === "pct") { g.target_pct = v; g.target = null; } else { g.target = v; g.target_pct = null; } } },
+    "Change a target from the phone");
+  const g = games.find(x => x.key === key);
+  if (g) { if (mode === "pct") { g.target_pct = v; g.target = null; } else { g.target = v; g.target_pct = null; } }
+  render();
+  toast(v == null ? "Target cleared" : mode === "pct" ? `Alert at ${v}% off or more` : `Alert at ${money(v, g && g.currency)} or less`);
+}
 $("list").addEventListener("change", async e => {
+  const sel = e.target.closest("select[data-mode]");
+  if (sel) {  // switched between "£ or less" and "% off or more": keep the alert, converted to the new kind
+    const g = games.find(x => x.key === sel.dataset.mode), t = effTarget(g);
+    const base = g && (g.base_price || (g.best || {}).base_price);
+    const val = sel.value === "pct" ? (t != null && base ? Math.round((1 - t / base) * 100) : 50) : (t != null ? t : "");
+    try { await saveTarget(sel.dataset.mode, sel.value, val); } catch (err) { toast(err.message, true); }
+    return;
+  }
   const i = e.target.closest("input[data-key]"); if (!i) return;
-  const v = i.value === "" ? null : Math.round(parseFloat(i.value) * 100) / 100;
-  if (v != null && (isNaN(v) || v < 0)) { toast("Enter a price like 9.99", true); return; }
+  const mode = i.parentElement.querySelector("select[data-mode]").value;
   i.disabled = true;
-  try {
-    await mutate("data/wishlist.json", d => { for (const g of d.games || []) if (g.key === i.dataset.key) g.target = v; },
-                 "Change a target price from the phone");
-    const g = games.find(x => x.key === i.dataset.key); if (g) g.target = v;
-    render(); toast(v == null ? "Target cleared" : `Target saved: ${money(v, g && g.currency)}`);
-  } catch (err) { toast(err.message, true); i.disabled = false; }
+  try { await saveTarget(i.dataset.key, mode, i.value); } catch (err) { toast(err.message, true); } finally { i.disabled = false; }
 });
 $("list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input[data-key]")) e.target.blur(); });
 $("list").addEventListener("click", e => {
-  const b = e.target.closest("[data-rm]"); if (!b) return;
+  const b = e.target.closest("[data-rm],[data-buy],[data-unbuy],[data-lowpct]"); if (!b) return;
+  if (b.dataset.lowpct) {
+    const g = games.find(x => x.key === b.dataset.lowpct);
+    busy(b, () => saveTarget(g.key, "pct", g.low.pct));
+    return;
+  }
+  if (b.dataset.buy || b.dataset.unbuy) {
+    const key = b.dataset.buy || b.dataset.unbuy, bought = b.dataset.buy ? new Date().toISOString() : null;
+    busy(b, async () => {
+      await mutate("data/wishlist.json", d => { for (const g of d.games || []) if (g.key === key) { g.bought = bought; g.bought_reason = null; } },
+                   bought ? "Mark a game bought from the phone" : "Move a game back from Bought");
+      const g = games.find(x => x.key === key); if (g) { g.bought = bought; g.bought_reason = null; }
+      render(); toast(bought ? `Moved ${g.title} to Bought 🎉` : `${g.title} is back on your list`);
+    });
+    return;
+  }
   const g = games.find(x => x.key === b.dataset.rm);
   if (!confirm(`Stop tracking ${g ? g.title : "this game"}?`)) return;
   busy(b, async () => {
@@ -704,11 +871,63 @@ $("list").addEventListener("click", e => {
   });
 });
 
+// ---------------------------------------------------------------- bulk targets & alert settings (in ⚙️ Settings)
+async function bulkTargets(useLow) {
+  const scope = $("bulkScope").value, pct = Math.round(parseFloat($("bulkPct").value));
+  if (!useLow && (isNaN(pct) || pct < 1 || pct > 99)) throw new Error("Enter a percentage from 1 to 99");
+  const lows = Object.fromEntries(games.filter(g => g.low && g.low.pct).map(g => [g.key, g.low.pct]));
+  let n = 0;
+  await mutate("data/wishlist.json", d => {
+    n = 0;
+    for (const g of d.games || []) {
+      if (g.bought || g.pending || (scope === "none" && (g.target != null || g.target_pct))) continue;
+      const p = useLow ? lows[g.key] : pct;
+      if (!p) continue;
+      g.target_pct = p; g.target = null; n++;
+    }
+  }, useLow ? "Set targets to each game's best-ever discount" : `Set targets to ${pct}% off`);
+  await load();
+  $("settingsDlg").close();
+  toast(n ? `Set targets on ${n} game${n === 1 ? "" : "s"}` + (useLow ? " (each at its best-ever discount)" : ` (${pct}% off)`) : "No games needed a target",
+        false);
+}
+$("bulkApply").onclick = e => busy(e.target, () => bulkTargets(false));
+$("bulkLow").onclick = e => busy(e.target, () => bulkTargets(true));
+async function saveSetting(k, v) {
+  await mutate("data/wishlist.json", d => { d.settings = d.settings || {}; d.settings[k] = v; }, "Change a setting from the phone");
+  settings[k] = v;
+  toast("Saved");
+}
+$("digestSel").onchange = e => saveSetting("digest", e.target.value).catch(err => toast(err.message, true));
+$("freeChk").onchange = e => saveSetting("free_games", e.target.checked).catch(err => toast(err.message, true));
+
+// ---------------------------------------------------------------- list search, sort, pull to refresh
+$("q").oninput = () => render();
+$("sort").onchange = () => { store.set("wl_sort", $("sort").value); render(); };
+(() => {
+  let startY = null, pulled = false;
+  const ptr = $("ptr");
+  addEventListener("touchstart", e => { startY = scrollY <= 0 && !document.querySelector("dialog[open]") ? e.touches[0].clientY : null; pulled = false; }, {passive: true});
+  addEventListener("touchmove", e => {
+    if (startY == null) return;
+    const dy = e.touches[0].clientY - startY;
+    pulled = dy > 80;
+    ptr.textContent = pulled ? "↻ Release to refresh" : "↓ Pull to refresh";
+    ptr.style.transform = `translate(-50%, ${Math.min(Math.max(dy - 60, -60), 20)}px)`;
+  }, {passive: true});
+  addEventListener("touchend", () => {
+    if (startY == null) return;
+    startY = null; ptr.style.transform = "";
+    if (pulled) { ptr.textContent = "Refreshing…"; load().then(() => toast("Up to date")).catch(err => toast(err.message, true)); }
+  });
+})();
+
 // ---------------------------------------------------------------- start
 (async () => {
   try {
     CFG = await fetch("config.json", {cache: "no-store"}).then(r => r.json());
     token = store.get("wl_token");
+    $("sort").value = store.get("wl_sort") || "closest";
     if (pushSupported()) swReg = await navigator.serviceWorker.register("sw.js").catch(() => null);
     if (token) {
       try { BRANCH = (await gh("GET", `/repos/${CFG.repo}`)).default_branch || BRANCH; }

@@ -19,6 +19,7 @@ except ImportError:  # Linux (GitHub Actions)
     msvcrt = None
     import fcntl
 
+import extras
 import notify
 from stores import STORES
 
@@ -36,11 +37,17 @@ IMPORT_FILE = os.path.join(DATA_DIR, "import.json")  # result of the last wishli
 
 # Shared settings go to GitHub (the repo is public, so nothing personal here).
 # cloud_imports lists which stores the cloud can import ("steam", "gog"); the profiles themselves are secrets.
-SHARED_SETTINGS = {"country": "GB", "check_hours": 4, "cloud_imports": []}
+SHARED_SETTINGS = {"country": "GB", "check_hours": 4, "cloud_imports": [],
+                   "digest": "daily",     # summary notification: "daily", "weekly" or "off"
+                   "free_games": True}    # notify about free games on Steam / Epic / GOG
+GIVEAWAYS_FILE = os.path.join(DATA_DIR, "giveaways.json")  # current free-game giveaways (from GamerPower)
 LOCAL_SETTINGS = {"desktop_enabled": True, "phone_enabled": False, "ntfy_topic": "",
                   "ntfy_server": "https://ntfy.sh", "github_repo": "", "steam_profile": "", "gog_profile": ""}
 # "pending" holds a store link added from the phone web app; the next price check fills in the details
-GAME_FIELDS = ("key", "store", "store_id", "title", "image", "url", "target", "added", "pending")
+# target: price target; target_pct: alternative "alert at N% off"; bought: date you marked it bought
+# (or it left an imported wishlist); source: which wishlist import it came from
+GAME_FIELDS = ("key", "store", "store_id", "title", "image", "url", "target", "target_pct", "added", "pending",
+               "bought", "bought_reason", "source")
 HISTORY_LIMIT = 120
 IN_CLOUD = bool(os.environ.get("GITHUB_ACTIONS"))
 
@@ -145,14 +152,15 @@ def load():
     games = []
     for g in wl.get("games", []):
         games.append({**{k: v for k, v in prices.get(g["key"], {}).items()}, **g})
-    return {"settings": settings, "games": games, "last_check": pr.get("last_check")}
+    # meta: check bookkeeping (last summary sent, giveaways already announced)
+    return {"settings": settings, "games": games, "last_check": pr.get("last_check"), "meta": pr.get("meta", {})}
 
 
 def save(data):
     s = data["settings"]
     wishlist = {"settings": {k: s.get(k, v) for k, v in SHARED_SETTINGS.items()},
                 "games": [{k: g.get(k) for k in GAME_FIELDS} for g in data["games"]]}
-    prices = {"last_check": data.get("last_check"),
+    prices = {"last_check": data.get("last_check"), "meta": data.get("meta") or {},
               "prices": {g["key"]: {k: v for k, v in g.items() if k not in GAME_FIELDS} for g in data["games"]}}
     changed = _write(WISHLIST_FILE, wishlist)
     _write(PRICES_FILE, prices)
@@ -226,9 +234,51 @@ def best_price(g):
     return best["price"] if best else g.get("price")
 
 
+def sync_wishlist_source(store, source, on_list_keys):
+    """After a wishlist import: tag games that are on that wishlist, and move ones that have left it
+    (usually because you bought them) to Bought. Games you added yourself are never moved."""
+    left, back = [], []
+    with editing() as data:
+        for g in data["games"]:
+            if g["store"] != store or g.get("pending"):
+                continue
+            if g["key"] in on_list_keys:
+                g["source"] = source
+                if g.get("bought") and g.get("bought_reason"):  # moved automatically, but it's back
+                    g["bought"] = g["bought_reason"] = None
+                    back.append(g["title"])
+            elif g.get("source") == source and not g.get("bought"):
+                g["bought"] = now_iso()
+                g["bought_reason"] = f"Left your {STORES[store].name} wishlist"
+                left.append(g["title"])
+    if left:
+        log(f"Moved to Bought (left the {store} wishlist): {', '.join(left)}")
+    return left, back
+
+
+def effective_target(g):
+    """The price that triggers an alert: a fixed price target, or N% off the game's normal price."""
+    if g.get("target") is not None:
+        return g["target"]
+    pct = g.get("target_pct")
+    if pct:
+        base = g.get("base_price") or (g.get("best") or {}).get("base_price")
+        if base:
+            return round(base * (1 - pct / 100), 2)
+    return None
+
+
 def is_hit(g):
-    p = best_price(g)
-    return g.get("target") is not None and p is not None and p <= g["target"]
+    p, t = best_price(g), effective_target(g)
+    return not g.get("bought") and t is not None and p is not None and p <= t
+
+
+def target_text(g):
+    cur = g.get("currency", "GBP")
+    t = effective_target(g)
+    if g.get("target") is None and g.get("target_pct"):
+        return f"{g['target_pct']:g}% off" + (f" ({fmt_money(t, cur)})" if t is not None else "")
+    return fmt_money(t, cur) if t is not None else "none"
 
 
 # ------------------------------------------------------------------ other-store matching
@@ -293,7 +343,7 @@ def find_alternatives(games, country, limit=None):
     today = datetime.now().astimezone()
     due = []
     for g in games:
-        if g.get("pending") or not g.get("store_id") or not g.get("title"):
+        if g.get("pending") or g.get("bought") or not g.get("store_id") or not g.get("title"):
             continue
         checked = g.get("alts_checked")
         if checked and g.get("alts_version") == MATCH_VERSION:
@@ -340,7 +390,7 @@ def fetch_all(games, country, extra=None):
     results, errors = {}, []
     by_store = {s: list(ids) for s, ids in (extra or {}).items()}
     for g in games:
-        if g.get("pending") or not g.get("store_id"):
+        if g.get("pending") or g.get("bought") or not g.get("store_id"):
             continue
         by_store.setdefault(g["store"], []).append(g["store_id"])
     for store, ids in by_store.items():
@@ -419,20 +469,29 @@ def check(send_notifications=True, match=True):
             if alt and alt.get("store_id"):
                 extra.setdefault(store, []).append(alt["store_id"])
     results, errors = fetch_all(snapshot["games"], country, extra)
+    ext = gather_extras(snapshot, country) if match else {}
 
-    hits, checked = [], 0
+    hits, released, checked = [], [], 0
     with editing() as data:
         for g in data["games"]:
             if g["key"] in matched:
                 g.update(matched[g["key"]])
             if g["key"] in results:
-                apply_price(g, results[g["key"]])
+                p = results[g["key"]]
+                apply_price(g, p)
                 checked += 1
+                if p and p.get("price") is None:
+                    g["unreleased"] = True          # on the store but not on sale yet
+                elif p and g.pop("unreleased", None) and send_notifications and not g.get("bought"):
+                    released.append(dict(g))        # just came out / opened for pre-order
             for store, alt in (g.get("alts") or {}).items():
                 p = results.get(game_key(store, alt["store_id"])) if alt else None
                 if p:
                     alt.update({k: p[k] for k in ("price", "base_price", "discount", "currency")})
             g["best"] = best_offer(g)
+            if ext.get("gamepass") is not None:
+                g["gamepass"] = extras.gamepass_for(g, ext["gamepass"])
+            g.update(ext.get("lows", {}).get(g["key"], {}))
             if is_hit(g):
                 last = g.get("notified_price")
                 if send_notifications and (last is None or best_price(g) < last):
@@ -441,12 +500,102 @@ def check(send_notifications=True, match=True):
             elif best_price(g) is not None:
                 g["notified_price"] = None  # back above target: re-arm the alert
         data["last_check"] = now_iso()
+        meta = data.setdefault("meta", {})
+        new_free = []
+        if ext.get("giveaways") is not None:
+            seen = set(meta.get("giveaways_seen") or [])
+            new_free = [x for x in ext["giveaways"] if x["id"] not in seen] if "giveaways_seen" in meta else []
+            meta["giveaways_seen"] = sorted(seen | {x["id"] for x in ext["giveaways"]})[-300:]
+            _write(GIVEAWAYS_FILE, {"updated": now_iso(), "giveaways": ext["giveaways"]})
+        digest = digest_text(data) if send_notifications and digest_due(data) else None
+        if digest:
+            meta["last_digest"] = now_iso()
+        settings = dict(data["settings"])
     results = {k: v for k, v in results.items() if k in {g["key"] for g in snapshot["games"]}}
 
     log(f"Checked {len(results)} game(s); {len(hits)} new deal(s)" + (f"; errors: {errors}" if errors else ""))
-    if send_notifications and hits:
-        errors += notify_hits(hits, data["settings"])
+    if send_notifications:
+        if hits:
+            errors += notify_hits(hits, settings)
+        for g in released[:3]:
+            cur = g.get("currency", "GBP")
+            errors += send(f"📅 {g['title']} is out!",
+                           f"Now available on {STORES[g['store']].name} for {fmt_money(g['price'], cur)}"
+                           + (f" ({g['discount']}% off)" if g.get("discount") else "") + ".", g.get("url"), settings)
+        if settings.get("free_games", True):
+            for x in new_free[:3]:
+                errors += send(f"🎁 Free game: {x['title']}",
+                               f"Free on {x.get('platforms') or 'PC'}" + (f" (normally {x['worth']})" if x.get("worth") not in (None, "N/A") else "")
+                               + (f" until {x['end_date'][:10]}" if x.get("end_date") not in (None, "N/A") else "") + ".",
+                               x.get("url"), settings)
+        if digest:
+            errors += send(*digest, settings)
     return {"checked": len(results), "hits": hits, "errors": errors}
+
+
+def gather_extras(snapshot, country):
+    """Game Pass lists, all-time lows and free-game giveaways. Each part is optional: if a source is
+    down, that part is skipped and the previous values are kept."""
+    out = {}
+    try:
+        out["gamepass"] = extras.gamepass_catalog(country)
+    except Exception as e:
+        log(f"Game Pass lists unavailable: {e!r}")
+    try:
+        out["lows"] = extras.all_time_lows(snapshot["games"])
+    except Exception as e:
+        log(f"All-time lows unavailable: {e!r}")
+    try:
+        out["giveaways"] = extras.giveaways()
+    except Exception as e:
+        log(f"Giveaways unavailable: {e!r}")
+    return out
+
+
+def _uk_now():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/London"))
+    except Exception:
+        return datetime.now()
+
+
+def digest_due(data):
+    """Daily: first check after 8am each day. Weekly: first check after 8am on Monday."""
+    mode = data["settings"].get("digest", "daily")
+    if mode not in ("daily", "weekly"):
+        return False
+    now = _uk_now()
+    if now.hour < 8 or (mode == "weekly" and now.weekday() != 0):
+        return False
+    last = (data.get("meta") or {}).get("last_digest")
+    if last:
+        last_day = datetime.fromisoformat(last).astimezone(now.tzinfo).date() if now.tzinfo else datetime.fromisoformat(last).date()
+        if last_day == now.date():
+            return False
+    return True
+
+
+def digest_text(data):
+    """'12 games on sale' summary, or None if nothing is on sale."""
+    live = [g for g in data["games"] if not g.get("bought") and not g.get("pending")]
+    on_sale = [g for g in live if (g.get("best") or {}).get("discount") or g.get("discount")]
+    if not on_sale:
+        return None
+    at_target = [g for g in live if is_hit(g)]
+    top = max(on_sale, key=lambda g: (g.get("best") or {}).get("discount") or g.get("discount") or 0)
+    best = top.get("best") or {"discount": top.get("discount"), "price": top.get("price"), "store": top["store"]}
+    cur = top.get("currency", "GBP")
+    parts = []
+    if at_target:
+        names = ", ".join(g["title"] for g in at_target[:3]) + ("…" if len(at_target) > 3 else "")
+        parts.append(f"{len(at_target)} at your price: {names}.")
+    parts.append(f"Biggest: {top['title']} {best.get('discount') or 0}% off ({fmt_money(best['price'], cur)} on {STORES[best['store']].name}).")
+    gp = [g for g in on_sale if g.get("gamepass")]
+    if gp:
+        parts.append(f"{len(gp)} of them are on Game Pass.")
+    title = f"🎮 {len(on_sale)} of your games are on sale"
+    return title, " ".join(parts), None
 
 
 def fmt_money(amount, currency):
@@ -466,7 +615,9 @@ def deal_text(g):
     elsewhere = best["store"] != g["store"]
     if elsewhere and g.get("price") is not None:
         body += f". On {STORES[g['store']].name} it's {fmt_money(g['price'], cur)}"
-    body += f". Your target: {fmt_money(g['target'], cur)}"
+    body += f". Your target: {target_text(g)}"
+    if g.get("gamepass"):
+        body += ". It's also on Game Pass"
     title = f"🎮 {g['title']} hit your price" + (f" on {store}!" if elsewhere else "!")
     return title, body, best.get("url") or g.get("url")
 

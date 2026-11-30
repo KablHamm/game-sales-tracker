@@ -51,6 +51,7 @@ def state(pull=True):
         except Exception as e:
             cloud = {"repo": repo, "url": f"https://github.com/{repo}", "error": str(e)}
     data = tracker.load()
+    data["giveaways"] = tracker._read(tracker.GIVEAWAYS_FILE).get("giveaways", [])
     return {**data, "regions": {k: v["name"] for k, v in REGIONS.items()},
             "stores": {k: s.name for k, s in STORES.items()}, "schedule": scheduler.status(), "cloud": cloud}
 
@@ -83,9 +84,10 @@ def import_steam(profile):
     new_ids = [a for a in appids if tracker.game_key("steam", a) not in have]
     details = Steam.details(new_ids, data["settings"]["country"]) if new_ids else {}
     added = tracker.add_games([details[a] for a in new_ids if a in details])
+    left, _ = tracker.sync_wishlist_source("steam", "steam-wishlist", {tracker.game_key("steam", a) for a in appids})
     with tracker.editing() as d:
         d["settings"]["steam_profile"] = profile.strip()
-    return {"wishlist_size": len(appids), "added": added, "already": len(appids) - len(new_ids)}
+    return {"wishlist_size": len(appids), "added": added, "already": len(appids) - len(new_ids), "bought": len(left)}
 
 
 def import_gog(profile):
@@ -94,9 +96,12 @@ def import_gog(profile):
     have = {g["key"] for g in tracker.load()["games"]}
     new = [g for g in found if tracker.game_key("gog", g["store_id"]) not in have]
     added = tracker.add_games(new)
+    left = []
+    if len(found) >= total:  # only when the whole list was read, so nothing is moved by mistake
+        left, _ = tracker.sync_wishlist_source("gog", "gog-wishlist", {tracker.game_key("gog", g["store_id"]) for g in found})
     with tracker.editing() as d:
         d["settings"]["gog_profile"] = profile.strip()
-    return {"wishlist_size": total, "added": added, "already": len(found) - len(new)}
+    return {"wishlist_size": total, "added": added, "already": len(found) - len(new), "bought": len(left)}
 
 
 def sync_import_profiles():
@@ -124,7 +129,7 @@ def cloud_import():
             continue
         try:
             r = fn(profile)
-            result[store] = {k: r[k] for k in ("wishlist_size", "added", "already")}
+            result[store] = {k: r[k] for k in ("wishlist_size", "added", "already", "bought")}
         except Exception as e:
             msg = str(e)
             for part in re.split(r"[/:?#=&]+", profile):
@@ -207,8 +212,42 @@ class Handler(BaseHTTPRequestHandler):
             with tracker.editing() as d:
                 for g in d["games"]:
                     if g["key"] == b["key"]:
-                        g["target"] = _money(b.get("target"))
+                        if "target_pct" in b:   # "alert at N% off"
+                            g["target_pct"], g["target"] = _pct(b.get("target_pct")), None
+                        else:
+                            g["target"], g["target_pct"] = _money(b.get("target")), None
                         g["notified_price"] = None  # new target: allow a fresh alert
+            return state()
+
+        if path == "/api/bulk-target":
+            # scope: "none" (games without a target), "all", or a list of keys; pct: number or "low" (best-ever discount)
+            scope, pct, changed = b.get("scope", "none"), b.get("pct"), 0
+            keys = set(b.get("keys") or [])
+            with tracker.editing() as d:
+                for g in d["games"]:
+                    if g.get("bought") or g.get("pending"):
+                        continue
+                    if scope == "none" and (g.get("target") is not None or g.get("target_pct")):
+                        continue
+                    if scope == "keys" and g["key"] not in keys:
+                        continue
+                    if pct == "low":
+                        low = (g.get("low") or {}).get("pct")
+                        if not low:
+                            continue
+                        g["target_pct"] = low
+                    else:
+                        g["target_pct"] = _pct(pct)
+                    g["target"], g["notified_price"] = None, None
+                    changed += 1
+            return {**state(pull=False), "result": {"changed": changed}}
+
+        if path == "/api/bought":
+            with tracker.editing() as d:
+                for g in d["games"]:
+                    if g["key"] == b["key"]:
+                        g["bought"] = tracker.now_iso() if b.get("bought") else None
+                        g["bought_reason"] = None
             return state()
 
         if path == "/api/remove":
@@ -263,9 +302,11 @@ class Handler(BaseHTTPRequestHandler):
                     d["settings"]["country"] = b["country"]
                 if b.get("check_hours"):
                     d["settings"]["check_hours"] = max(1, min(24, int(b["check_hours"])))
-                for k in ("phone_enabled", "desktop_enabled"):
+                for k in ("phone_enabled", "desktop_enabled", "free_games"):
                     if k in b:
                         d["settings"][k] = bool(b[k])
+                if b.get("digest") in ("daily", "weekly", "off"):
+                    d["settings"]["digest"] = b["digest"]
                 if b.get("new_topic") or (d["settings"]["phone_enabled"] and not d["settings"]["ntfy_topic"]):
                     d["settings"]["ntfy_topic"] = notify.new_topic()
                 if b.get("ntfy_topic"):
@@ -318,6 +359,15 @@ class Handler(BaseHTTPRequestHandler):
             return {"ok": True}
 
         raise KeyError(f"unknown endpoint {path}")
+
+
+def _pct(v):
+    if v in (None, ""):
+        return None
+    v = round(float(str(v).rstrip("%")), 1)
+    if not 0 < v < 100:
+        raise ValueError("Percent off must be between 1 and 99")
+    return v
 
 
 def _money(v):

@@ -90,6 +90,18 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accen
 .cheaper { display: block; background: var(--good-bg); color: var(--good); font-weight: 600; font-size: 13px; padding: 5px 8px; border-radius: 6px; text-decoration: none; }
 .cheaper:hover { text-decoration: underline; }
 .others { font-size: 12px; color: var(--muted); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--chip); }
+.tag.good { background: var(--good-bg); color: var(--good); }
+.tag.gp { background: #e3f3e3; color: #107c10; }
+@media (prefers-color-scheme: dark) { .tag.gp { background: #173317; color: #6fd46f; } }
+.spark { font-size: 11px; color: var(--muted); }
+.spark svg { width: 100%; height: 34px; display: block; }
+.spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+button.link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; font-size: inherit; }
+.target { flex-wrap: wrap; }
+.target select { padding: 4px 6px; font-size: 13px; }
+.card.bought { opacity: .8; }
 .others a { color: inherit; }
 .empty { text-align: center; padding: 40px 10px; color: var(--muted); }
 #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: calc(100% - 32px); }
@@ -134,6 +146,18 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
       <button id="testBtn">Test on this PC</button>
       <label title="Optional: alerts through the ntfy app. The phone web app (GitHub section) doesn't need it."><input type="checkbox" id="phoneOn"> Phone via ntfy app (optional)</label>
       <button id="testPhoneBtn" hidden>Test on my phone</button>
+    </div>
+    <div class="settings" style="margin-top:12px">
+      <label>Summary of sales <select id="digestSel"><option value="daily">Every morning</option><option value="weekly">Monday mornings</option><option value="off">Off</option></select></label>
+      <label><input type="checkbox" id="freeChk"> Free game alerts (Steam, Epic, GOG)</label>
+      <span class="small muted">You'll also get an alert when an unreleased game on your list comes out.</span>
+    </div>
+    <div class="settings" style="margin-top:12px">
+      <strong>🎯 Set targets for lots of games:</strong>
+      <select id="bulkScope"><option value="none">Games with no target</option><option value="all">All games</option></select>
+      <label>at <input type="number" id="bulkPct" value="50" min="1" max="99" style="width:64px"> % off</label>
+      <button class="primary" id="bulkApply">Apply</button>
+      <button id="bulkLow">Use each game's best-ever discount</button>
     </div>
     <div id="phoneSetup" class="phone" hidden>
       <div id="qr" class="qr" aria-label="QR code for your phone alert channel"></div>
@@ -216,13 +240,21 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
     </div>
   </div>
 
+  <div class="panel" id="freePanel" hidden>
+    <h2>🎁 Free games right now</h2>
+    <div class="results" id="freeList" style="max-height:none"></div>
+  </div>
+
   <div class="toolbar">
     <h2>Your wishlist</h2>
     <div class="seg" id="filter">
-      <button data-f="all" aria-pressed="true">All</button>
-      <button data-f="hit" aria-pressed="false">At my price</button>
-      <button data-f="none" aria-pressed="false">No target yet</button>
-      <button data-f="cheaper" aria-pressed="false">Cheaper elsewhere</button>
+      <button data-f="all" data-label="All" aria-pressed="true">All</button>
+      <button data-f="hit" data-label="At my price" aria-pressed="false">At my price</button>
+      <button data-f="sale" data-label="On sale" aria-pressed="false">On sale</button>
+      <button data-f="cheaper" data-label="Cheaper elsewhere" aria-pressed="false">Cheaper elsewhere</button>
+      <button data-f="none" data-label="No target" aria-pressed="false">No target</button>
+      <button data-f="gp" data-label="Game Pass" aria-pressed="false">Game Pass</button>
+      <button data-f="bought" data-label="Bought" aria-pressed="false">Bought</button>
     </div>
     <select id="sort">
       <option value="closest">Closest to my price</option>
@@ -268,6 +300,8 @@ function renderSettings() {
   if (!c.options.length) for (const [k, v] of Object.entries(S.regions)) c.add(new Option(v, k));
   c.value = S.settings.country;
   $("hours").value = String(S.settings.check_hours);
+  $("digestSel").value = S.settings.digest || "daily";
+  $("freeChk").checked = S.settings.free_games !== false;
   const sc = S.schedule, cl = S.cloud;
   $("schedPill").textContent = cl ? "On GitHub" : sc.installed ? "On" : "Off";
   $("schedPill").className = "pill " + (cl || sc.installed ? "on" : "off");
@@ -349,68 +383,150 @@ function cheaperLine(g) {
   const save = g.price != null ? ` (save ${money(g.price - b.price, g.currency)})` : "";
   return `<a class="cheaper" href="${esc(b.url)}" target="_blank" rel="noopener">💡 Cheaper on ${STORE_LABEL[b.store]}: ${money(b.price, g.currency)}${save}</a>`;
 }
+function effTarget(g) {  // a price target, or N% off the normal price
+  if (g.target != null) return g.target;
+  const base = g.base_price || (g.best || {}).base_price;
+  return g.target_pct && base ? Math.round(base * (1 - g.target_pct / 100) * 100) / 100 : null;
+}
+const hasTarget = g => g.target != null || !!g.target_pct;
+const bestDisc = g => (g.best && g.best.discount) || g.discount || 0;
 function statusOf(g) {
-  const p = bestP(g), b = elsewhere(g);
+  const p = bestP(g), b = elsewhere(g), t = effTarget(g);
+  if (g.bought) return {cls: "", text: `Bought ${when(g.bought)}${g.bought_reason ? " · " + g.bought_reason : ""}`, rank: 4};
+  if (g.pending) return {cls: "none", text: g.error || "Looking up this game…", rank: 3};
   if (g.error && p == null) return {cls: "none", text: g.error, rank: 3};
-  if (p == null) return {cls: "none", text: "No price available (unreleased?)", rank: 3};
-  if (g.target == null) return {cls: "none", text: "Set a target price to get alerts", rank: 2};
-  if (p <= g.target) return {cls: "hit", text: `✓ At or below your price${b ? " on " + STORE_LABEL[b.store] : ""}!`, rank: 0};
-  return {cls: "", text: `${money(p - g.target, g.currency)} above your price`, rank: 1};
+  if (p == null) return {cls: "none", text: g.unreleased ? "📅 Not out yet. You'll get an alert when it is." : "No price available", rank: 3};
+  if (t == null) return {cls: "none", text: "Set a target to get alerts", rank: 2};
+  if (p <= t) return {cls: "hit", text: `✓ At or below your price${b ? " on " + STORE_LABEL[b.store] : ""}!`, rank: 0};
+  return {cls: "", text: `${money(p - t, g.currency)} above your price`, rank: 1};
+}
+function badges(g) {
+  const out = [], d = bestDisc(g), low = g.low;
+  if (g.gamepass && g.gamepass.length) out.push(`<span class="tag gp">🟩 Game Pass${g.gamepass.includes("console") ? "" : g.gamepass.includes("pc") ? " (PC)" : " (EA Play)"}</span>`);
+  if (low && d && d >= low.pct - 1) out.push(`<span class="tag good">🏆 All-time low</span>`);
+  else if (g.lowest != null && d && bestP(g) <= g.lowest && (g.history || []).length > 1) out.push(`<span class="tag good">📉 Lowest we've seen</span>`);
+  return out.length ? `<div class="tags">${out.join("")}</div>` : "";
+}
+function lowLine(g) {
+  const low = g.low; if (!low || !low.pct || g.bought) return "";
+  const base = g.base_price || (g.best || {}).base_price;
+  const est = base ? ` (about ${money(base * (1 - low.pct / 100), g.currency)})` : "";
+  const date = low.date ? ` in ${new Date(low.date).toLocaleDateString("en-GB", {month: "short", year: "numeric"})}` : "";
+  const use = g.target_pct !== low.pct ? ` <button class="link" data-lowpct="${esc(g.key)}">Use as target</button>` : "";
+  return `<div class="others">Best ever: ${low.pct}% off${est}${date}.${use}</div>`;
+}
+function spark(g) {
+  const h = (g.history || []).filter(x => x[1] != null);
+  if (h.length < 2) return "";
+  const vals = h.map(x => x[1]), lo = Math.min(...vals), hi = Math.max(...vals), W = 300, H = 34;
+  const pts = h.map((x, i) => `${(i / (h.length - 1) * W).toFixed(1)},${(H - 3 - (hi === lo ? (H - 6) / 2 : (x[1] - lo) / (hi - lo) * (H - 6))).toFixed(1)}`).join(" ");
+  return `<div class="spark" title="Price history"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>
+    <span>${money(hi, g.currency)} → ${money(vals[vals.length - 1], g.currency)} since ${new Date(h[0][0]).toLocaleDateString("en-GB", {day: "numeric", month: "short"})}</span></div>`;
+}
+function renderFree() {
+  const free = S.giveaways || [];
+  $("freePanel").hidden = !free.length;
+  $("freeList").innerHTML = free.map(x => `<a class="res" href="${esc(x.url)}" target="_blank" rel="noopener" style="text-decoration:none">
+      ${x.image ? `<img src="${esc(x.image)}" alt="" loading="lazy">` : "<span></span>"}
+      <div><div class="t">${esc(x.title)}</div><div class="small muted">${esc(x.platforms || "PC")}${x.worth && x.worth !== "N/A" ? ` · normally ${esc(x.worth)}` : ""}${
+        x.end_date && x.end_date !== "N/A" ? ` · until ${esc(x.end_date.slice(0, 10))}` : ""}</div></div><span class="small muted">Claim ↗</span></a>`).join("");
 }
 
 function renderGrid() {
   const q = $("q").value.trim().toLowerCase(), sf = $("storeFilter").value, sort = $("sort").value;
-  let list = S.games.filter(g =>
-    (filter === "all" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && g.target == null) ||
-     (filter === "cheaper" && elsewhere(g))) &&
+  const active = S.games.filter(g => !g.bought);
+  const match = (g, f) => f === "all" || f === "bought" || (f === "hit" && statusOf(g).cls === "hit") || (f === "none" && !hasTarget(g)) ||
+    (f === "cheaper" && elsewhere(g)) || (f === "sale" && bestDisc(g) > 0) || (f === "gp" && g.gamepass && g.gamepass.length);
+  let list = S.games.filter(g => (filter === "bought" ? g.bought : !g.bought) && match(g, filter) &&
     (!sf || g.store === sf) && (!q || g.title.toLowerCase().includes(q)));
-  const gap = g => bestP(g) == null ? 1e9 : g.target == null ? 1e8 : (bestP(g) - g.target) / Math.max(g.target, 1);
+  for (const b of $("filter").children) {
+    const f = b.dataset.f;
+    b.textContent = `${b.dataset.label} (${f === "bought" ? S.games.length - active.length : active.filter(g => match(g, f)).length})`;
+  }
+  renderFree();
+  const gap = g => bestP(g) == null ? 1e9 : effTarget(g) == null ? 1e8 : (bestP(g) - effTarget(g)) / Math.max(effTarget(g), 1);
   const cmp = {
     closest: (a, b) => statusOf(a).rank - statusOf(b).rank || gap(a) - gap(b),
-    discount: (a, b) => (b.discount || 0) - (a.discount || 0),
+    discount: (a, b) => bestDisc(b) - bestDisc(a),
     price: (a, b) => (bestP(a) ?? 1e9) - (bestP(b) ?? 1e9),
     name: (a, b) => a.title.localeCompare(b.title),
     added: (a, b) => (b.added || "").localeCompare(a.added || ""),
   }[sort];
   list.sort(cmp);
-  $("count").textContent = list.length !== S.games.length ? `${list.length} of ${S.games.length}` : "";
+  $("count").textContent = (q || sf) ? `${list.length} shown` : "";
   const grid = $("grid");
   if (!S.games.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">Nothing tracked yet. Import your Steam or GOG wishlist, or search for a game above.</div>`; return; }
   if (!list.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No games match.</div>`; return; }
   grid.innerHTML = list.map(g => {
-    const st = statusOf(g), hit = st.cls === "hit";
+    const st = statusOf(g), hit = st.cls === "hit", pctMode = g.target == null && !!g.target_pct;
     const label = {steam: "STEAM", gog: "GOG", xbox: "XBOX"}[g.store];
-    return `<div class="card${hit ? " hit" : ""}">
+    return `<div class="card${hit ? " hit" : ""}${g.bought ? " bought" : ""}">
       <div class="img">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
         <span class="badge ${g.store}">${label}</span>
         <button class="x" data-rm="${esc(g.key)}" title="Stop tracking" aria-label="Stop tracking ${esc(g.title)}">✕</button></div>
       <div class="body">
         <a class="title" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a>
-        <div class="price"><span class="now">${g.price === 0 ? "Free" : money(g.price, g.currency)}</span>
+        ${badges(g)}
+        <div class="price"><span class="now">${g.price == null ? "—" : g.price === 0 ? "Free" : money(g.price, g.currency)}</span>
           ${g.discount ? `<span class="was">${money(g.base_price, g.currency)}</span><span class="off">-${g.discount}%</span>` : ""}</div>
-        <label class="target">Alert me at or below
-          <input type="number" min="0" step="0.01" inputmode="decimal" value="${g.target ?? ""}" placeholder="e.g. 10" data-key="${esc(g.key)}"></label>
-        ${cheaperLine(g)}
+        ${g.bought ? "" : `<div class="target">Alert at
+          <input type="number" min="0" step="${pctMode ? 1 : 0.01}" inputmode="decimal" value="${pctMode ? g.target_pct : g.target ?? ""}"
+                 placeholder="${pctMode ? "e.g. 60" : "e.g. 10"}" data-key="${esc(g.key)}" aria-label="Target">
+          <select data-mode="${esc(g.key)}" aria-label="Target type"><option value="price"${pctMode ? "" : " selected"}>£ or less</option>
+            <option value="pct"${pctMode ? " selected" : ""}>% off or more</option></select>
+          ${pctMode && effTarget(g) != null ? `<span class="muted">= ${money(effTarget(g), g.currency)}</span>` : ""}</div>`}
+        ${g.bought ? "" : cheaperLine(g)}
         <div class="status ${st.cls}">${esc(st.text)}</div>
-        ${otherStores(g)}
-        <div class="meta">${g.lowest != null ? `Lowest seen ${money(g.lowest, g.currency)} · ` : ""}checked ${when(g.checked)}</div>
+        ${g.bought ? "" : otherStores(g)}
+        ${lowLine(g)}
+        ${spark(g)}
+        <div class="meta row" style="justify-content:space-between">
+          <span>${g.lowest != null && !g.bought ? `Lowest seen ${money(g.lowest, g.currency)} · ` : ""}checked ${when(g.checked)}</span>
+          ${g.bought ? `<button class="icon" data-unbuy="${esc(g.key)}">Move back</button>` : `<button class="icon" data-buy="${esc(g.key)}">✓ Bought</button>`}</div>
       </div></div>`;
   }).join("");
 }
 function render() { renderSettings(); renderGrid(); }
 
+async function saveTarget(key, mode, value) {
+  S = await api("/api/update", mode === "pct" ? {key, target_pct: value} : {key, target: value});
+  render();
+  flash(value === "" || value == null ? "Target cleared" : mode === "pct" ? `Alert at ${value}% off or more` : "Target saved");
+}
 $("grid").addEventListener("change", async e => {
-  const i = e.target.closest("input[data-key]"); if (!i) return;
-  try { S = await api("/api/update", {key: i.dataset.key, target: i.value}); render(); flash(i.value ? "Target saved" : "Target cleared"); }
-  catch (err) { flash(err.message, true); }
+  try {
+    const sel = e.target.closest("select[data-mode]");
+    if (sel) {  // switched £ <-> %: convert the current target
+      const g = S.games.find(x => x.key === sel.dataset.mode), t = effTarget(g), base = g.base_price || (g.best || {}).base_price;
+      return await saveTarget(g.key, sel.value, sel.value === "pct" ? (t != null && base ? Math.max(1, Math.round((1 - t / base) * 100)) : 50) : (t ?? ""));
+    }
+    const i = e.target.closest("input[data-key]"); if (!i) return;
+    await saveTarget(i.dataset.key, i.parentElement.querySelector("select[data-mode]").value, i.value);
+  } catch (err) { flash(err.message, true); }
 });
 $("grid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input[data-key]")) e.target.blur(); });
 $("grid").addEventListener("click", async e => {
-  const b = e.target.closest("[data-rm]"); if (!b) return;
-  const g = S.games.find(x => x.key === b.dataset.rm);
-  if (!confirm(`Stop tracking ${g ? g.title : "this game"}?`)) return;
-  S = await api("/api/remove", {key: b.dataset.rm}); render();
+  const b = e.target.closest("[data-rm],[data-buy],[data-unbuy],[data-lowpct]"); if (!b) return;
+  try {
+    if (b.dataset.lowpct) { const g = S.games.find(x => x.key === b.dataset.lowpct); return await saveTarget(g.key, "pct", g.low.pct); }
+    if (b.dataset.buy || b.dataset.unbuy) {
+      S = await api("/api/bought", {key: b.dataset.buy || b.dataset.unbuy, bought: !!b.dataset.buy}); render();
+      return flash(b.dataset.buy ? "Moved to Bought 🎉" : "Moved back to your list");
+    }
+    const g = S.games.find(x => x.key === b.dataset.rm);
+    if (!confirm(`Stop tracking ${g ? g.title : "this game"}?`)) return;
+    S = await api("/api/remove", {key: b.dataset.rm}); render();
+  } catch (err) { flash(err.message, true); }
 });
+async function bulk(pct) {
+  const r = await api("/api/bulk-target", {scope: $("bulkScope").value, pct});
+  S = r; render();
+  flash(r.result.changed ? `Set targets on ${r.result.changed} game${r.result.changed === 1 ? "" : "s"}` : "No games needed a target");
+}
+$("bulkApply").onclick = e => busy(e.target, () => bulk($("bulkPct").value));
+$("bulkLow").onclick = e => busy(e.target, () => bulk("low"));
+$("digestSel").onchange = e => setting({digest: e.target.value}, "Summary setting saved");
+$("freeChk").onchange = e => setting({free_games: e.target.checked}, e.target.checked ? "Free game alerts on" : "Free game alerts off");
 
 let lastResults = [];
 $("searchForm").addEventListener("submit", async e => {

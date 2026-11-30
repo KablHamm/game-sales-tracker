@@ -21,7 +21,7 @@ import tracker
 API = "https://api.github.com"
 BASE = os.path.dirname(os.path.abspath(__file__))
 WORKFLOW = ".github/workflows/price-check.yml"
-CODE_FILES = ["app.py", "stores.py", "tracker.py", "notify.py", "scheduler.py", "github_sync.py",
+CODE_FILES = ["app.py", "stores.py", "tracker.py", "notify.py", "scheduler.py", "github_sync.py", "extras.py",
               "web/index.html", "web/icon.png", "icon.ico", "README.md", "Wishlist.bat", ".gitignore",
               # the phone web app, served by GitHub Pages from /docs
               "docs/index.html", "docs/sw.js", "docs/manifest.webmanifest", "docs/config.json",
@@ -177,6 +177,12 @@ def pull(repo, force=False):
         # never replace edits made here that haven't reached GitHub yet
         if wishlist is not None and not _pending.is_set():
             tracker._write(tracker.WISHLIST_FILE, json.loads(wishlist))
+    try:
+        free, _ = get_file(repo, "data/giveaways.json")
+        if free is not None:
+            tracker._write(tracker.GIVEAWAYS_FILE, json.loads(free))
+    except Exception:
+        pass
 
 
 # ------------------------------------------------------------------ workflow
