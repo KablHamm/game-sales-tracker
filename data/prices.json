@@ -1,5 +1,5 @@
 {
- "last_check": "2026-11-30T21:06:19+00:00",
+ "last_check": "2026-11-30T21:08:44+00:00",
  "meta": {
   "giveaways_seen": [
    3716,
@@ -10,7 +10,7 @@
  },
  "prices": {
   "steam:209100": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -45,7 +45,7 @@
    "low_checked": "2026-11-30T21:04:34+00:00"
   },
   "steam:221040": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.98,
    "base_price": 15.98,
    "discount": 0,
@@ -81,10 +81,16 @@
     "base_price": 15.98
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "94146",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 75,
+    "date": "2024-02-29"
+   }
   },
   "steam:227380": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.5,
    "base_price": 8.5,
    "discount": 0,
@@ -120,10 +126,16 @@
     "base_price": 6.75
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "87440",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 75,
+    "date": "2014-10-30"
+   }
   },
   "steam:252490": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 34.99,
    "base_price": 34.99,
    "discount": 0,
@@ -159,10 +171,16 @@
     "base_price": 39.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "104006",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 78,
+    "date": "2018-06-21"
+   }
   },
   "steam:268910": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 10.49,
    "base_price": 14.99,
    "discount": 30,
@@ -206,10 +224,16 @@
     "base_price": 14.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "172548",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 69,
+    "date": "2019-12-26"
+   }
   },
   "steam:288470": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.09,
    "base_price": 26.99,
    "discount": 70,
@@ -247,10 +271,16 @@
    "alts_version": 2,
    "gamepass": [
     "console"
-   ]
+   ],
+   "cs_id": "121788",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 85,
+    "date": "2016-06-23"
+   }
   },
   "steam:304240": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.98,
    "base_price": 15.98,
    "discount": 0,
@@ -284,10 +314,16 @@
     "base_price": 7.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "223364",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 77,
+    "date": "2026-02-02"
+   }
   },
   "steam:332800": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 5.79,
    "base_price": 5.79,
    "discount": 0,
@@ -323,10 +359,16 @@
     "base_price": 5.79
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "136945",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 75,
+    "date": "2017-10-26"
+   }
   },
   "steam:339340": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.98,
    "base_price": 15.98,
    "discount": 0,
@@ -370,10 +412,16 @@
     "base_price": 15.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "189632",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 81,
+    "date": "2024-08-20"
+   }
   },
   "steam:354140": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 5.79,
    "base_price": 5.79,
    "discount": 0,
@@ -409,10 +457,16 @@
     "base_price": 5.79
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "142455",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 75,
+    "date": "2017-10-26"
+   }
   },
   "steam:388090": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 5.79,
    "base_price": 5.79,
    "discount": 0,
@@ -448,10 +502,16 @@
     "base_price": 5.79
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "145047",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 75,
+    "date": "2017-10-26"
+   }
   },
   "steam:405640": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 4.29,
    "base_price": 4.29,
    "discount": 0,
@@ -477,10 +537,16 @@
     "base_price": 4.29
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "147767",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 85,
+    "date": "2023-12-04"
+   }
   },
   "steam:418370": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.98,
    "base_price": 15.98,
    "discount": 0,
@@ -518,10 +584,16 @@
    "alts_version": 2,
    "gamepass": [
     "console"
-   ]
+   ],
+   "cs_id": "158074",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 72,
+    "date": "2021-05-21"
+   }
   },
   "steam:433100": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 13.99,
    "base_price": 13.99,
    "discount": 0,
@@ -565,10 +637,16 @@
     "base_price": 13.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "149287",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 90,
+    "date": "2022-10-11"
+   }
   },
   "steam:506610": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 5.79,
    "base_price": 5.79,
    "discount": 0,
@@ -604,10 +682,16 @@
     "base_price": 5.79
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "159899",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 75,
+    "date": "2017-10-26"
+   }
   },
   "steam:598730": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 14.99,
    "base_price": 14.99,
    "discount": 0,
@@ -633,10 +717,16 @@
     "base_price": 14.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "201225",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 85,
+    "date": "2024-08-26"
+   }
   },
   "steam:638990": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.49,
    "base_price": 15.49,
    "discount": 0,
@@ -662,10 +752,16 @@
     "base_price": 15.49
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "288145",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 76,
+    "date": "2026-11-02"
+   }
   },
   "steam:643620": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 10.99,
    "base_price": 10.99,
    "discount": 0,
@@ -691,10 +787,16 @@
     "base_price": 10.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "172013",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 80,
+    "date": "2020-06-26"
+   }
   },
   "steam:653530": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -738,10 +840,16 @@
     "base_price": 16.75
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "193410",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 64,
+    "date": "2019-12-26"
+   }
   },
   "steam:720620": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 19.49,
    "base_price": 19.49,
    "discount": 0,
@@ -767,10 +875,16 @@
     "base_price": 19.49
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "228564",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 25,
+    "date": "2021-10-21"
+   }
   },
   "steam:742300": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.98,
    "base_price": 24.98,
    "discount": 0,
@@ -806,10 +920,16 @@
     "base_price": 24.98
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "189443",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 88,
+    "date": "2025-12-23"
+   }
   },
   "steam:750130": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 34.7,
    "base_price": 34.7,
    "discount": 0,
@@ -853,10 +973,16 @@
     "base_price": 34.79
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "302961",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 88,
+    "date": "2026-07-31"
+   }
   },
   "steam:763890": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 19.49,
    "base_price": 19.49,
    "discount": 0,
@@ -900,10 +1026,16 @@
     "base_price": 19.74
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "207162",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 49,
+    "date": "2022-10-24"
+   }
   },
   "steam:813230": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 20.99,
    "base_price": 20.99,
    "discount": 0,
@@ -939,10 +1071,16 @@
     "base_price": 20.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "285949",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 33,
+    "date": "2026-05-07"
+   }
   },
   "steam:846470": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.37,
    "base_price": 16.75,
    "discount": 50,
@@ -968,10 +1106,16 @@
     "base_price": 16.75
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "323894",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 58,
+    "date": "2026-10-09"
+   }
   },
   "steam:921570": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 14.99,
    "base_price": 49.99,
    "discount": 70,
@@ -1015,10 +1159,16 @@
     "base_price": 49.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "201620",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 70,
+    "date": "2026-04-23"
+   }
   },
   "steam:1147860": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 20.99,
    "base_price": 20.99,
    "discount": 0,
@@ -1044,10 +1194,16 @@
     "base_price": 20.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "291523",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 30,
+    "date": "2026-06-25"
+   }
   },
   "steam:1170570": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -1081,10 +1237,16 @@
     "base_price": 16.75
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "305862",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 25,
+    "date": "2026-11-02"
+   }
   },
   "steam:1245560": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 21.99,
    "base_price": 21.99,
    "discount": 0,
@@ -1120,10 +1282,16 @@
     "base_price": 20.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "259994",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 50,
+    "date": "2025-04-22"
+   }
   },
   "steam:1262560": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 3.59,
    "base_price": 17.99,
    "discount": 80,
@@ -1149,10 +1317,16 @@
     "base_price": 17.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "92576",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 90,
+    "date": "2020-11-25"
+   }
   },
   "steam:1299460": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 9.74,
    "base_price": 19.49,
    "discount": 50,
@@ -1188,10 +1362,16 @@
     "base_price": 19.49
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "298931",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 61,
+    "date": "2026-11-20"
+   }
   },
   "steam:1326470": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -1217,10 +1397,16 @@
     "base_price": 24.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "257621",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 72,
+    "date": "2026-10-26"
+   }
   },
   "steam:1382070": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 19.99,
    "base_price": 19.99,
    "discount": 0,
@@ -1264,10 +1450,16 @@
     "base_price": 19.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "267824",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 100,
+    "date": "2025-12-29"
+   }
   },
   "steam:1386750": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 17.99,
    "base_price": 17.99,
    "discount": 0,
@@ -1301,10 +1493,16 @@
     "base_price": 17.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "310093",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 50,
+    "date": "2026-10-14"
+   }
   },
   "steam:1395520": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -1343,10 +1541,16 @@
    "gamepass": [
     "console",
     "pc"
-   ]
+   ],
+   "cs_id": "310768",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 51,
+    "date": "2026-11-19"
+   }
   },
   "steam:1478500": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -1372,10 +1576,16 @@
     "base_price": 15.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "328308",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 25,
+    "date": "2026-08-04"
+   }
   },
   "steam:1559720": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -1388,10 +1598,12 @@
    "best": null,
    "alts_version": 2,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "",
+   "low_checked": "2026-11-30T21:07:42+00:00"
   },
   "steam:1569580": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -1430,10 +1642,16 @@
    "gamepass": [
     "console",
     "pc"
-   ]
+   ],
+   "cs_id": "300317",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 51,
+    "date": "2026-11-02"
+   }
   },
   "steam:1574310": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -1459,10 +1677,16 @@
     "base_price": 16.75
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "267304",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 90,
+    "date": "2024-10-28"
+   }
   },
   "steam:1593030": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 20.99,
    "base_price": 20.99,
    "discount": 0,
@@ -1496,10 +1720,16 @@
     "base_price": 20.99
    },
    "alts_version": 2,
-   "gamepass": []
+   "gamepass": [],
+   "cs_id": "257467",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 75,
+    "date": "2026-09-24"
+   }
   },
   "steam:1620730": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 13.49,
    "base_price": 44.99,
    "discount": 70,
@@ -1546,10 +1776,16 @@
    "gamepass": [
     "console",
     "pc"
-   ]
+   ],
+   "cs_id": "297951",
+   "low_checked": "2026-11-30T21:07:42+00:00",
+   "low": {
+    "pct": 76,
+    "date": "2026-11-30"
+   }
   },
   "steam:1641660": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 10.79,
    "base_price": 26.99,
    "discount": 60,
@@ -1588,7 +1824,7 @@
    "gamepass": []
   },
   "steam:1663850": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.25,
    "base_price": 21.76,
    "discount": 25,
@@ -1638,7 +1874,7 @@
    ]
   },
   "steam:1670870": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 29.99,
    "base_price": 29.99,
    "discount": 0,
@@ -1685,7 +1921,7 @@
    "gamepass": []
   },
   "steam:1709880": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -1722,7 +1958,7 @@
    "gamepass": []
   },
   "steam:1715590": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 6.7,
    "base_price": 16.75,
    "discount": 60,
@@ -1769,7 +2005,7 @@
    "gamepass": []
   },
   "steam:1718460": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -1808,7 +2044,7 @@
    "gamepass": []
   },
   "steam:1721060": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 34.99,
    "base_price": 34.99,
    "discount": 0,
@@ -1855,7 +2091,7 @@
    "gamepass": []
   },
   "steam:1729740": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -1894,7 +2130,7 @@
    "gamepass": []
   },
   "steam:1750030": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 5.75,
    "base_price": 12.79,
    "discount": 55,
@@ -1933,7 +2169,7 @@
    "gamepass": []
   },
   "steam:1757350": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -1959,7 +2195,7 @@
    "gamepass": []
   },
   "steam:1771110": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 17.47,
    "base_price": 34.86,
    "discount": 50,
@@ -1988,7 +2224,7 @@
    "gamepass": []
   },
   "steam:1805570": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 4.29,
    "base_price": 4.29,
    "discount": 0,
@@ -2017,7 +2253,7 @@
    "gamepass": []
   },
   "steam:1867240": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 36.99,
    "base_price": 36.99,
    "discount": 0,
@@ -2056,7 +2292,7 @@
    "gamepass": []
   },
   "steam:1875580": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 17.75,
    "base_price": 17.75,
    "discount": 0,
@@ -2103,7 +2339,7 @@
    "gamepass": []
   },
   "steam:1888930": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 49.99,
    "discount": 50,
@@ -2132,7 +2368,7 @@
    "gamepass": []
   },
   "steam:1902960": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 35.89,
    "base_price": 35.89,
    "discount": 0,
@@ -2182,7 +2418,7 @@
    ]
   },
   "steam:1904480": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 20.99,
    "base_price": 20.99,
    "discount": 0,
@@ -2224,7 +2460,7 @@
    ]
   },
   "steam:1959280": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -2240,7 +2476,7 @@
    "gamepass": []
   },
   "steam:2008920": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 19.99,
    "base_price": 19.99,
    "discount": 0,
@@ -2269,7 +2505,7 @@
    "gamepass": []
   },
   "steam:2017940": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -2285,7 +2521,7 @@
    "gamepass": []
   },
   "steam:2054970": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 34.99,
    "base_price": 34.99,
    "discount": 0,
@@ -2324,7 +2560,7 @@
    "gamepass": []
   },
   "steam:2059670": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.37,
    "base_price": 16.75,
    "discount": 50,
@@ -2353,7 +2589,7 @@
    "gamepass": []
   },
   "steam:2067820": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.99,
    "base_price": 16.99,
    "discount": 0,
@@ -2392,7 +2628,7 @@
    "gamepass": []
   },
   "steam:2092840": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -2439,7 +2675,7 @@
    "gamepass": []
   },
   "steam:2093920": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 10.38,
    "base_price": 16.75,
    "discount": 38,
@@ -2468,7 +2704,7 @@
    "gamepass": []
   },
   "steam:2109300": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 7.99,
    "base_price": 7.99,
    "discount": 0,
@@ -2507,7 +2743,7 @@
    "gamepass": []
   },
   "steam:2123640": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 14.29,
    "base_price": 14.29,
    "discount": 0,
@@ -2554,7 +2790,7 @@
    "gamepass": []
   },
   "steam:2157210": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.09,
    "base_price": 13.49,
    "discount": 40,
@@ -2601,7 +2837,7 @@
    "gamepass": []
   },
   "steam:2170190": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 11.99,
    "base_price": 11.99,
    "discount": 0,
@@ -2640,7 +2876,7 @@
    "gamepass": []
   },
   "steam:2193600": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -2656,7 +2892,7 @@
    "gamepass": []
   },
   "steam:2235430": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -2690,7 +2926,7 @@
    "gamepass": []
   },
   "steam:2254950": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -2724,7 +2960,7 @@
    "gamepass": []
   },
   "steam:2255370": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 39.99,
    "base_price": 39.99,
    "discount": 0,
@@ -2763,7 +2999,7 @@
    "gamepass": []
   },
   "steam:2286600": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -2810,7 +3046,7 @@
    "gamepass": []
   },
   "steam:2296380": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 19.99,
    "base_price": 19.99,
    "discount": 0,
@@ -2839,7 +3075,7 @@
    "gamepass": []
   },
   "steam:2308630": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 12.79,
    "base_price": 12.79,
    "discount": 0,
@@ -2868,7 +3104,7 @@
    "gamepass": []
   },
   "steam:2333000": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 21.99,
    "base_price": 21.99,
    "discount": 0,
@@ -2907,7 +3143,7 @@
    "gamepass": []
   },
   "steam:2366980": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 7.99,
    "base_price": 15.99,
    "discount": 50,
@@ -2946,7 +3182,7 @@
    "gamepass": []
   },
   "steam:2381520": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -2962,7 +3198,7 @@
    "gamepass": []
   },
   "steam:2406770": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 29.5,
    "base_price": 29.5,
    "discount": 0,
@@ -2991,7 +3227,7 @@
    "alts_version": 2
   },
   "steam:2414270": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 11.24,
    "base_price": 44.99,
    "discount": 75,
@@ -3030,7 +3266,7 @@
    "alts_version": 2
   },
   "steam:2416450": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -3077,7 +3313,7 @@
    "alts_version": 2
   },
   "steam:2448570": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.99,
    "base_price": 8.99,
    "discount": 0,
@@ -3114,7 +3350,7 @@
    "alts_version": 2
   },
   "steam:2464280": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -3161,7 +3397,7 @@
    "alts_version": 2
   },
   "steam:2524850": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -3203,7 +3439,7 @@
    "alts_version": 2
   },
   "steam:2582320": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -3245,7 +3481,7 @@
    "alts_version": 2
   },
   "steam:2592160": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 19.99,
    "base_price": 24.99,
    "discount": 20,
@@ -3284,7 +3520,7 @@
    "alts_version": 2
   },
   "steam:2600920": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -3318,7 +3554,7 @@
    "alts_version": 2
   },
   "steam:2604490": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 26.49,
    "base_price": 26.49,
    "discount": 0,
@@ -3365,7 +3601,7 @@
    "alts_version": 2
   },
   "steam:2624870": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 22.74,
    "base_price": 34.99,
    "discount": 35,
@@ -3404,7 +3640,7 @@
    "alts_version": 2
   },
   "steam:2653790": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 3.39,
    "base_price": 3.39,
    "discount": 0,
@@ -3443,7 +3679,7 @@
    "alts_version": 2
   },
   "steam:2660530": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 4.59,
    "base_price": 4.59,
    "discount": 0,
@@ -3472,7 +3708,7 @@
    "alts_version": 2
   },
   "steam:2701800": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 12.79,
    "base_price": 12.79,
    "discount": 0,
@@ -3509,7 +3745,7 @@
    "alts_version": 2
   },
   "steam:2737300": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 7.99,
    "base_price": 7.99,
    "discount": 0,
@@ -3538,7 +3774,7 @@
    "alts_version": 2
   },
   "steam:2825880": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -3588,7 +3824,7 @@
    "alts_version": 2
   },
   "steam:2833010": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -3627,7 +3863,7 @@
    "alts_version": 2
   },
   "steam:2863640": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -3664,7 +3900,7 @@
    "alts_version": 2
   },
   "steam:2924520": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -3698,7 +3934,7 @@
    "alts_version": 2
   },
   "steam:2924540": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -3724,7 +3960,7 @@
    "alts_version": 2
   },
   "steam:2929250": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 22.49,
    "base_price": 22.49,
    "discount": 0,
@@ -3771,7 +4007,7 @@
    "alts_version": 2
   },
   "steam:2947440": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.39,
    "base_price": 54.98,
    "discount": 72,
@@ -3818,7 +4054,7 @@
    "alts_version": 2
   },
   "steam:2968040": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 22.99,
    "base_price": 22.99,
    "discount": 0,
@@ -3857,7 +4093,7 @@
    "alts_version": 2
   },
   "steam:3035120": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.99,
    "base_price": 8.99,
    "discount": 0,
@@ -3894,7 +4130,7 @@
    "alts_version": 2
   },
   "steam:3050900": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 41.99,
    "base_price": 41.99,
    "discount": 0,
@@ -3933,7 +4169,7 @@
    "alts_version": 2
   },
   "steam:3110760": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 22.49,
    "base_price": 22.49,
    "discount": 0,
@@ -3962,7 +4198,7 @@
    "alts_version": 2
   },
   "steam:3130400": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -4001,7 +4237,7 @@
    "alts_version": 2
   },
   "steam:3195440": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -4030,7 +4266,7 @@
    "alts_version": 2
   },
   "steam:3264170": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 4.25,
    "base_price": 8.5,
    "discount": 50,
@@ -4059,7 +4295,7 @@
    "alts_version": 2
   },
   "steam:3265700": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.99,
    "base_price": 8.99,
    "discount": 0,
@@ -4101,7 +4337,7 @@
    "alts_version": 2
   },
   "steam:3266110": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -4117,7 +4353,7 @@
    "alts_version": 2
   },
   "steam:3280350": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 46.89,
    "base_price": 69.99,
    "discount": 33,
@@ -4146,7 +4382,7 @@
    "alts_version": 2
   },
   "steam:3311740": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 2.49,
    "base_price": 2.49,
    "discount": 0,
@@ -4185,7 +4421,7 @@
    "alts_version": 2
   },
   "steam:3321460": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 54.99,
    "base_price": 54.99,
    "discount": 0,
@@ -4224,7 +4460,7 @@
    "alts_version": 2
   },
   "steam:3357650": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 49.99,
    "base_price": 49.99,
    "discount": 0,
@@ -4263,7 +4499,7 @@
    "alts_version": 2
   },
   "steam:3392380": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 4.29,
    "base_price": 4.29,
    "discount": 0,
@@ -4292,7 +4528,7 @@
    "alts_version": 2
   },
   "steam:3414580": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 14.49,
    "base_price": 14.49,
    "discount": 0,
@@ -4329,7 +4565,7 @@
    "alts_version": 2
   },
   "steam:3419520": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 11.04,
    "base_price": 16.99,
    "discount": 35,
@@ -4371,7 +4607,7 @@
    "alts_version": 2
   },
   "steam:3462190": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -4387,7 +4623,7 @@
    "alts_version": 2
   },
   "steam:3526710": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 6.99,
    "base_price": 6.99,
    "discount": 0,
@@ -4416,7 +4652,7 @@
    "alts_version": 2
   },
   "steam:3558670": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 49.99,
    "base_price": 49.99,
    "discount": 0,
@@ -4436,10 +4672,26 @@
     "discount": 0,
     "base_price": 49.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": {
+     "store_id": "9P82C3N2TLSV",
+     "title": "Tomb Raider: Legacy of Atlantis",
+     "url": "https://www.xbox.com/en-GB/games/store/tomb-raider-legacy-of-atlantis/9P82C3N2TLSV",
+     "pc": false,
+     "console": true,
+     "price": null,
+     "base_price": null,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:22+00:00",
+   "alts_version": 2
   },
   "steam:3636770": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 7.99,
    "base_price": 7.99,
    "discount": 0,
@@ -4453,16 +4705,30 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "steam",
-    "price": 7.99,
-    "url": "https://store.steampowered.com/app/3636770/",
-    "discount": 0,
+    "store": "gog",
+    "price": 5.19,
+    "url": "https://www.gog.com/en/game/servant_of_the_lake",
+    "discount": 35,
     "base_price": 7.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": {
+     "store_id": "2142293863",
+     "title": "Servant of the Lake",
+     "url": "https://www.gog.com/en/game/servant_of_the_lake",
+     "price": 5.19,
+     "base_price": 7.99,
+     "discount": 35,
+     "currency": "GBP"
+    },
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:22+00:00",
+   "alts_version": 2
   },
   "steam:3669870": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 47.99,
    "base_price": 59.99,
    "discount": 20,
@@ -4476,16 +4742,40 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "steam",
-    "price": 47.99,
-    "url": "https://store.steampowered.com/app/3669870/",
+    "store": "gog",
+    "price": 39.99,
+    "url": "https://www.gog.com/en/game/control_resonant",
     "discount": 20,
-    "base_price": 59.99
+    "base_price": 49.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": {
+     "store_id": "1627372090",
+     "title": "CONTROL Resonant",
+     "url": "https://www.gog.com/en/game/control_resonant",
+     "price": 39.99,
+     "base_price": 49.99,
+     "discount": 20,
+     "currency": "GBP"
+    },
+    "xbox": {
+     "store_id": "9P092299FSGW",
+     "title": "CONTROL Resonant",
+     "url": "https://www.xbox.com/en-GB/games/store/control-resonant/9P092299FSGW",
+     "pc": true,
+     "console": true,
+     "price": 0.0,
+     "base_price": 0.0,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:23+00:00",
+   "alts_version": 2
   },
   "steam:3712080": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 10.25,
    "base_price": 10.25,
    "discount": 0,
@@ -4505,20 +4795,32 @@
     "discount": 0,
     "base_price": 10.25
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:23+00:00",
+   "alts_version": 2
   },
   "steam:3749580": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
    "currency": "GBP",
    "best": null,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:24+00:00",
+   "alts_version": 2
   },
   "steam:3751260": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 47.99,
    "base_price": 59.99,
    "discount": 20,
@@ -4538,10 +4840,34 @@
     "discount": 20,
     "base_price": 59.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": {
+     "store_id": "1889754300",
+     "title": "The Blood of Dawnwalker",
+     "url": "https://www.gog.com/en/game/the_blood_of_dawnwalker",
+     "price": 47.99,
+     "base_price": 59.99,
+     "discount": 20,
+     "currency": "GBP"
+    },
+    "xbox": {
+     "store_id": "9MVWT39J9R2C",
+     "title": "The Blood of Dawnwalker",
+     "url": "https://www.xbox.com/en-GB/games/store/the-blood-of-dawnwalker/9MVWT39J9R2C",
+     "pc": true,
+     "console": true,
+     "price": 47.99,
+     "base_price": 59.99,
+     "discount": 20,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:24+00:00",
+   "alts_version": 2
   },
   "steam:3768760": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 29.99,
    "base_price": 59.99,
    "discount": 50,
@@ -4561,10 +4887,26 @@
     "discount": 50,
     "base_price": 59.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": {
+     "store_id": "9PN198B459VB",
+     "title": "007 First Light",
+     "url": "https://www.xbox.com/en-GB/games/store/007-first-light/9PN198B459VB",
+     "pc": true,
+     "console": true,
+     "price": null,
+     "base_price": null,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:25+00:00",
+   "alts_version": 2
   },
   "steam:3784030": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.39,
    "base_price": 11.99,
    "discount": 30,
@@ -4584,10 +4926,16 @@
     "discount": 30,
     "base_price": 11.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:25+00:00",
+   "alts_version": 2
   },
   "steam:3812600": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 14.99,
    "base_price": 14.99,
    "discount": 0,
@@ -4607,10 +4955,16 @@
     "discount": 0,
     "base_price": 14.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:26+00:00",
+   "alts_version": 2
   },
   "steam:3816030": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 22.49,
    "base_price": 22.49,
    "discount": 0,
@@ -4624,16 +4978,32 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "steam",
-    "price": 22.49,
-    "url": "https://store.steampowered.com/app/3816030/",
+    "store": "xbox",
+    "price": 20.99,
+    "url": "https://www.xbox.com/en-GB/games/store/dayz-badlands/9P71B9KDT99S",
     "discount": 0,
-    "base_price": 22.49
+    "base_price": 20.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": {
+     "store_id": "9P71B9KDT99S",
+     "title": "DayZ Badlands",
+     "url": "https://www.xbox.com/en-GB/games/store/dayz-badlands/9P71B9KDT99S",
+     "pc": true,
+     "console": true,
+     "price": 20.99,
+     "base_price": 20.99,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:26+00:00",
+   "alts_version": 2
   },
   "steam:3840050": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 14.99,
    "base_price": 14.99,
    "discount": 0,
@@ -4647,16 +5017,32 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "steam",
-    "price": 14.99,
-    "url": "https://store.steampowered.com/app/3840050/",
+    "store": "xbox",
+    "price": 14.24,
+    "url": "https://www.xbox.com/en-GB/games/store/cult-of-the-lamb-woolhaven/9NCH2JX4B9QM",
     "discount": 0,
-    "base_price": 14.99
+    "base_price": 14.24
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": {
+     "store_id": "9NCH2JX4B9QM",
+     "title": "Cult of the Lamb - Woolhaven",
+     "url": "https://www.xbox.com/en-GB/games/store/cult-of-the-lamb-woolhaven/9NCH2JX4B9QM",
+     "pc": false,
+     "console": true,
+     "price": 14.24,
+     "base_price": 14.24,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:27+00:00",
+   "alts_version": 2
   },
   "steam:3856460": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 10.23,
    "base_price": 12.79,
    "discount": 20,
@@ -4676,20 +5062,42 @@
     "discount": 20,
     "base_price": 12.79
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:28+00:00",
+   "alts_version": 2
   },
   "steam:3895110": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
    "currency": "GBP",
    "best": null,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": {
+     "store_id": "9P40542LMBWP",
+     "title": "The Road of Dust and Sorrow",
+     "url": "https://www.xbox.com/en-GB/games/store/the-road-of-dust-and-sorrow/9P40542LMBWP",
+     "pc": false,
+     "console": false,
+     "price": null,
+     "base_price": null,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:28+00:00",
+   "alts_version": 2
   },
   "steam:3934250": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 49.99,
    "base_price": 49.99,
    "discount": 0,
@@ -4709,10 +5117,16 @@
     "discount": 0,
     "base_price": 49.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:29+00:00",
+   "alts_version": 2
   },
   "steam:3966890": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -4732,20 +5146,32 @@
     "discount": 0,
     "base_price": 16.75
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:29+00:00",
+   "alts_version": 2
   },
   "steam:4025980": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
    "currency": "GBP",
    "best": null,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:30+00:00",
+   "alts_version": 2
   },
   "steam:4080030": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 8.5,
    "base_price": 8.5,
    "discount": 0,
@@ -4765,10 +5191,16 @@
     "discount": 0,
     "base_price": 8.5
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:31+00:00",
+   "alts_version": 2
   },
   "steam:4137920": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 6.69,
    "base_price": 6.69,
    "discount": 0,
@@ -4788,10 +5220,16 @@
     "discount": 0,
     "base_price": 6.69
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:31+00:00",
+   "alts_version": 2
   },
   "steam:4165870": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 85.0,
    "base_price": 85.0,
    "discount": 0,
@@ -4811,10 +5249,16 @@
     "discount": 0,
     "base_price": 85.0
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:31+00:00",
+   "alts_version": 2
   },
   "steam:4165890": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 889.0,
    "base_price": 889.0,
    "discount": 0,
@@ -4834,10 +5278,16 @@
     "discount": 0,
     "base_price": 889.0
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:32+00:00",
+   "alts_version": 2
   },
   "steam:4165910": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 879.0,
    "base_price": 879.0,
    "discount": 0,
@@ -4857,10 +5307,16 @@
     "discount": 0,
     "base_price": 879.0
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:32+00:00",
+   "alts_version": 2
   },
   "steam:4231820": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 24.98,
    "base_price": 24.98,
    "discount": 0,
@@ -4880,40 +5336,94 @@
     "discount": 0,
     "base_price": 24.98
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": {
+     "store_id": "9NH6N2DNQ0H0",
+     "title": "Castlevania: Belmont's Curse",
+     "url": "https://www.xbox.com/en-GB/games/store/castlevania-belmont-s-curse/9NH6N2DNQ0H0",
+     "pc": true,
+     "console": true,
+     "price": 24.98,
+     "base_price": 24.98,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:33+00:00",
+   "alts_version": 2
   },
   "steam:4554250": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
    "currency": "GBP",
    "best": null,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:33+00:00",
+   "alts_version": 2
   },
   "steam:4687500": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
    "currency": "GBP",
    "best": null,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": {
+     "store_id": "9NFKQG54W9ZK",
+     "title": "Crossfire",
+     "url": "https://www.xbox.com/en-GB/games/store/crossfire/9NFKQG54W9ZK",
+     "pc": false,
+     "console": true,
+     "price": null,
+     "base_price": null,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:34+00:00",
+   "alts_version": 2
   },
   "steam:4824610": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
    "currency": "GBP",
    "best": null,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": {
+     "store_id": "9PJJK03LKJKB",
+     "title": "Resident Evil Veronica",
+     "url": "https://www.xbox.com/en-GB/games/store/resident-evil-veronica/9PJJK03LKJKB",
+     "pc": false,
+     "console": true,
+     "price": null,
+     "base_price": null,
+     "discount": 0,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:35+00:00",
+   "alts_version": 2
   },
   "steam:5067360": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 1.14,
    "base_price": 4.59,
    "discount": 75,
@@ -4933,30 +5443,56 @@
     "discount": 75,
     "base_price": 4.59
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": {
+     "store_id": "1235237947",
+     "title": "Thank You Bus Driver",
+     "url": "https://www.gog.com/en/game/thank_you_bus_driver",
+     "price": 4.59,
+     "base_price": 4.59,
+     "discount": 0,
+     "currency": "GBP"
+    },
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:35+00:00",
+   "alts_version": 2
   },
   "steam:5217270": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
    "currency": "GBP",
    "best": null,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:35+00:00",
+   "alts_version": 2
   },
   "steam:5359820": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
    "currency": "GBP",
    "best": null,
    "unreleased": true,
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "gog": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:36+00:00",
+   "alts_version": 2
   },
   "gog:1988049753": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 2.79,
    "base_price": 3.99,
    "discount": 30,
@@ -4976,10 +5512,16 @@
     "discount": 30,
     "base_price": 3.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "steam": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:37+00:00",
+   "alts_version": 2
   },
   "gog:1451150270": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 13.19,
    "base_price": 39.99,
    "discount": 67,
@@ -4999,10 +5541,24 @@
     "discount": 67,
     "base_price": 39.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "steam": {
+     "store_id": "1659420",
+     "title": "UNCHARTED™: Legacy of Thieves Collection",
+     "url": "https://store.steampowered.com/app/1659420/",
+     "price": 13.19,
+     "base_price": 39.99,
+     "discount": 67,
+     "currency": "GBP"
+    },
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:37+00:00",
+   "alts_version": 2
   },
   "xbox:C0N22P73QZ60": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 25.79,
    "base_price": 25.79,
    "discount": 0,
@@ -5016,18 +5572,32 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "xbox",
-    "price": 25.79,
-    "url": "https://www.xbox.com/en-GB/games/store/dead-by-daylight/C0N22P73QZ60",
+    "store": "steam",
+    "price": 13.24,
+    "url": "https://store.steampowered.com/app/381210/",
     "discount": 0,
-    "base_price": 25.79
+    "base_price": 13.24
    },
    "gamepass": [
     "console"
-   ]
+   ],
+   "alts": {
+    "steam": {
+     "store_id": "381210",
+     "title": "Dead by Daylight",
+     "url": "https://store.steampowered.com/app/381210/",
+     "price": 13.24,
+     "base_price": 13.24,
+     "discount": 0,
+     "currency": "GBP"
+    },
+    "gog": null
+   },
+   "alts_checked": "2026-11-30T21:07:38+00:00",
+   "alts_version": 2
   },
   "xbox:9N8FQ28Z6QX3": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 41.99,
    "base_price": 69.99,
    "discount": 40,
@@ -5041,19 +5611,41 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "xbox",
-    "price": 41.99,
-    "url": "https://www.xbox.com/en-GB/games/store/indiana-jones-and-the-great-circle/9N8FQ28Z6QX3",
+    "store": "gog",
+    "price": 35.99,
+    "url": "https://www.gog.com/en/game/indiana_jones_and_the_great_circle",
     "discount": 40,
-    "base_price": 69.99
+    "base_price": 59.99
    },
    "gamepass": [
     "console",
     "pc"
-   ]
+   ],
+   "alts": {
+    "steam": {
+     "store_id": "2677660",
+     "title": "Indiana Jones and the Great Circle",
+     "url": "https://store.steampowered.com/app/2677660/",
+     "price": 59.99,
+     "base_price": 59.99,
+     "discount": 0,
+     "currency": "GBP"
+    },
+    "gog": {
+     "store_id": "1953447949",
+     "title": "Indiana Jones and the Great Circle",
+     "url": "https://www.gog.com/en/game/indiana_jones_and_the_great_circle",
+     "price": 35.99,
+     "base_price": 59.99,
+     "discount": 40,
+     "currency": "GBP"
+    }
+   },
+   "alts_checked": "2026-11-30T21:07:39+00:00",
+   "alts_version": 2
   },
   "xbox:BSRKCPSS0QTD": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 9.99,
    "base_price": 9.99,
    "discount": 0,
@@ -5073,10 +5665,16 @@
     "discount": 0,
     "base_price": 9.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "steam": null,
+    "gog": null
+   },
+   "alts_checked": "2026-11-30T21:07:39+00:00",
+   "alts_version": 2
   },
   "gog:1923260625": {
-   "checked": "2026-11-30T21:06:19+00:00",
+   "checked": "2026-11-30T21:08:44+00:00",
    "price": 9.99,
    "base_price": 19.99,
    "discount": 50,
@@ -5096,7 +5694,13 @@
     "discount": 50,
     "base_price": 19.99
    },
-   "gamepass": []
+   "gamepass": [],
+   "alts": {
+    "steam": null,
+    "xbox": null
+   },
+   "alts_checked": "2026-11-30T21:07:39+00:00",
+   "alts_version": 2
   }
  }
 }
