@@ -1664,6 +1664,17 @@
    "target": null,
    "added": "2026-11-30T19:15:27+00:00",
    "pending": null
+  },
+  {
+   "key": "xbox:C0N22P73QZ60",
+   "store": "xbox",
+   "store_id": "C0N22P73QZ60",
+   "title": "Dead by Daylight",
+   "image": "https://store-images.s-microsoft.com/image/apps.30455.64366672042187759.cbefda5a-be6e-404b-9026-557d1b27e814.647226cb-e84a-4d24-b9aa-bdf186d41479?w=460",
+   "url": "https://www.xbox.com/en-GB/games/store/dead-by-daylight/C0N22P73QZ60",
+   "target": null,
+   "added": "2026-11-30T19:16:07+00:00",
+   "pending": null
   }
  ]
 }
