@@ -135,17 +135,15 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
     <button class="primary" id="keyRetry">I've updated it, try again</button>
   </div>
 
-  <div class="panel" id="notifPanel" hidden>
-    <div class="row" style="justify-content:space-between">
-      <h2 style="margin:0">Notifications on this phone <span class="pill off" id="notifPill">Off</span></h2>
-    </div>
-    <p class="small muted" id="notifText" style="margin:8px 0 10px"></p>
+  <details class="panel drop" id="notifPanel" hidden>
+    <summary><span>🔔 Notifications</span><span class="pill off" id="notifPill">Off</span></summary>
+    <p class="small muted" id="notifText" style="margin-top:0;margin-bottom:10px"></p>
     <div class="row">
       <button class="primary" id="notifOn">Turn on notifications</button>
       <button id="notifTest" hidden>Send a test</button>
       <button id="notifOff" hidden>Turn off</button>
     </div>
-  </div>
+  </details>
 
   <details class="panel drop" id="addPanel" hidden>
     <summary><span>➕ Add a game</span><span class="small muted">Paste a link or import wishlists</span></summary>
