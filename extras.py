@@ -182,7 +182,11 @@ def itad_prices(games, key, country="GB"):
             else:
                 r = _itad("/games/lookup/v1", key, {"title": g["title"]})
         except urllib.error.HTTPError as e:
-            itad_note = f"lookup HTTP {e.code}"
+            try:
+                why = re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:200]
+            except Exception:
+                why = ""
+            itad_note = f"lookup HTTP {e.code}: {why}".replace(key, "***")
             if e.code in (401, 403, 429):
                 break
             continue
