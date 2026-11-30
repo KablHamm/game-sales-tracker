@@ -89,6 +89,15 @@ dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--p
 dialog::backdrop { background: rgba(0,0,0,.5); }
 dialog ol { padding-left: 20px; margin: 8px 0 14px; display: flex; flex-direction: column; gap: 6px; }
 code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
+/* collapsible "Add a game" */
+.drop { padding: 0; }
+.drop summary { list-style: none; cursor: pointer; padding: 13px 14px; display: flex; align-items: baseline; gap: 10px; font-weight: 600; min-height: 48px; }
+.drop summary::-webkit-details-marker { display: none; }
+.drop summary::after { content: "▾"; margin-left: auto; color: var(--muted); transition: transform .15s; }
+.drop[open] summary::after { transform: rotate(180deg); }
+.drop summary .small { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop > :not(summary) { margin-left: 14px; margin-right: 14px; }
+.drop > :last-child { margin-bottom: 14px; }
 .problem { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
 .problem h2 { color: var(--bad); }
 .problem ol { padding-left: 20px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -136,9 +145,9 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
     </div>
   </div>
 
-  <div class="panel" id="addPanel" hidden>
-    <h2>Add a game</h2>
-    <form class="add" id="addForm">
+  <details class="panel drop" id="addPanel" hidden>
+    <summary><span>➕ Add a game</span><span class="small muted">Paste a link or import wishlists</span></summary>
+    <form class="add" id="addForm" style="margin-top:12px">
       <input type="url" id="link" placeholder="Paste a Steam, GOG or Xbox store link" required inputmode="url" autocomplete="off">
       <input type="number" id="addTarget" placeholder="£ target" min="0" step="0.01" inputmode="decimal" aria-label="Target price">
       <button class="primary" type="submit">Add</button>
@@ -148,7 +157,7 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
       <button id="importBtn" style="width:100%">⬇ Import Steam &amp; GOG wishlists</button>
       <p class="small muted" id="importNote" style="margin:8px 0 0"></p>
     </div>
-  </div>
+  </details>
 
   <div class="filters" id="filters">
     <button data-f="all" aria-pressed="true">All</button>
