@@ -1,7 +1,11 @@
 {
  "settings": {
   "country": "GB",
-  "check_hours": 4
+  "check_hours": 4,
+  "cloud_imports": [
+   "steam",
+   "gog"
+  ]
  },
  "games": [
   {
