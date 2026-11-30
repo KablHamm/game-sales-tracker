@@ -1675,6 +1675,17 @@
    "target": null,
    "added": "2026-11-30T19:16:07+00:00",
    "pending": null
+  },
+  {
+   "key": "xbox:9N8FQ28Z6QX3",
+   "store": "xbox",
+   "store_id": "9N8FQ28Z6QX3",
+   "title": "Indiana Jones and the Great Circle",
+   "image": "https://store-images.s-microsoft.com/image/apps.22318.14050533476382116.9ce9be62-6690-4c40-8e76-7e5af2a256fb.4c40db28-b452-4915-9214-9c3e5fc44ddd?w=460",
+   "url": "https://www.xbox.com/en-GB/games/store/indiana-jones-and-the-great-circle/9N8FQ28Z6QX3",
+   "target": null,
+   "added": "2026-11-30T19:16:25+00:00",
+   "pending": null
   }
  ]
 }
