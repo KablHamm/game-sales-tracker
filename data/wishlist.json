@@ -1642,6 +1642,17 @@
    "target": null,
    "added": "2026-11-30T19:14:53+00:00",
    "pending": null
+  },
+  {
+   "key": "gog:1451150270",
+   "store": "gog",
+   "store_id": "1451150270",
+   "title": "UNCHARTED™: Legacy of Thieves Collection",
+   "image": "https://images.gog-statics.com/294b4e04dc1be317d3f7ad22712097340e25a4ab6fc69c93b267b8676c3f72d6.png",
+   "url": "https://www.gog.com/en/game/uncharted_legacy_of_thieves_collection",
+   "target": null,
+   "added": "2026-11-30T19:15:10+00:00",
+   "pending": null
   }
  ]
 }
