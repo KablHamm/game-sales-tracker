@@ -1686,6 +1686,17 @@
    "target": null,
    "added": "2026-11-30T19:16:34+00:00",
    "pending": null
+  },
+  {
+   "key": "gog:1923260625",
+   "store": "gog",
+   "store_id": "1923260625",
+   "title": "Resident Evil Bundle",
+   "image": "https://images-3.gog-statics.com/6e992352907dfb05db1043887aece0a441c66ea1cb7ac88349911208e16f0038_product_tile_398.jpg",
+   "url": "https://www.gog.com/en/game/resident_evil_bundle",
+   "target": null,
+   "added": "2026-11-30T19:24:14+00:00",
+   "pending": null
   }
  ]
 }
