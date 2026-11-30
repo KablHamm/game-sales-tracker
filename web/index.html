@@ -339,7 +339,7 @@ const bestP = g => g.best ? g.best.price : g.price;                       // low
 const elsewhere = g => g.best && g.best.store !== g.store ? g.best : null;  // a cheaper store, if any
 function otherStores(g) {
   const parts = Object.entries(g.alts || {}).filter(([, a]) => a).map(([s, a]) =>
-    `<a href="${esc(a.url)}" target="_blank" rel="noopener">${STORE_LABEL[s]}${s === "xbox" && a.pc === false ? " (console)" : ""} ${
+    `<a href="${esc(a.url)}" target="_blank" rel="noopener">${STORE_LABEL[s]}${s === "xbox" && a.console === false ? " (PC only)" : ""} ${
       a.price == null ? "—" : a.price === 0 ? "Free" : money(a.price, a.currency || g.currency)}</a>`);
   if (!parts.length) return g.alts_checked ? `<div class="others">Not found on the other stores</div>` : "";
   return `<div class="others">Also on ${parts.join(" · ")}</div>`;
@@ -423,7 +423,8 @@ $("searchForm").addEventListener("submit", async e => {
     $("results").innerHTML = results.length ? results.map((r, i) => `
       <div class="res">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : "<span></span>"}
         <div><div class="t">${esc(r.title)}</div><div class="small muted">${r.price === 0 ? "Free" : money(r.price, r.currency)}
-          ${r.discount ? ` · <span style="color:var(--good)">-${r.discount}%</span> from ${money(r.base_price, r.currency)}` : ""}</div></div>
+          ${r.discount ? ` · <span style="color:var(--good)">-${r.discount}%</span> from ${money(r.base_price, r.currency)}` : ""}
+          ${r.store === "xbox" && (r.console != null || r.pc != null) ? ` · ${r.console && r.pc ? "Console &amp; PC" : r.console ? "Console" : "PC only"}` : ""}</div></div>
         <div class="act">${r.tracked ? `<span class="small muted">Tracking</span>` :
           `<input type="number" min="0" step="0.01" placeholder="Target" data-i="${i}" aria-label="Target price for ${esc(r.title)}">
            <button data-add="${i}">Track</button>`}</div></div>`).join("")

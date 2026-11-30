@@ -234,26 +234,35 @@ def is_hit(g):
 # ------------------------------------------------------------------ other-store matching
 MATCH_PER_RUN = 40          # games looked up on other stores per check (keeps each run short and polite)
 REMATCH_DAYS = 30           # look again for games that weren't found everywhere
+MATCH_VERSION = 2           # bump to redo matches after changing the rules (2: Xbox = console version)
+
+# Platform noise in store titles, e.g. "Rust Console Edition X|S", "Cuphead (PC)", "... for Xbox One"
+_TITLE_NOISE = (" standard edition", " console edition x s", " console edition", " xbox series x s", " xbox one series x s",
+                " for xbox one", " for xbox series x s", " xbox one edition", " xbox edition", " xbox one",
+                " for windows 10", " for windows", " windows 10", " windows edition", " pc")
 
 
 def norm_title(t):
-    """Strict comparison key: same words, ignoring ™/®, punctuation and 'Standard Edition' / 'for Windows' noise."""
+    """Strict comparison key: same words, ignoring ™/®, punctuation and platform/'Standard Edition' noise."""
     t = (t or "").lower().replace("&", " and ")
     t = re.sub(r"[™®©]", "", t)
-    t = re.sub(r"\((?:pc|windows[^)]*|[^)]*standard edition)\)", "", t)
+    t = re.sub(r"\((?:pc|windows[^)]*|xbox[^)]*|[^)]*standard edition)\)", "", t)
     t = re.sub(r"[^a-z0-9]+", " ", t).strip()
-    for suffix in (" standard edition", " for windows 10", " for windows", " windows 10", " windows edition", " pc"):
-        if t.endswith(suffix):
-            t = t[: -len(suffix)].strip()
+    changed = True
+    while changed:
+        changed = False
+        for suffix in _TITLE_NOISE:
+            if t.endswith(suffix):
+                t, changed = t[: -len(suffix)].strip(), True
     return t
 
 
 def _counts(g, store, alt):
-    """Whether another store's offer should count as 'cheaper': Xbox console-only versions don't count
-    for games you're buying on PC stores, and a £0 listing for a paid game is never a real offer."""
+    """Whether another store's offer should count as 'cheaper'. Xbox means the console version, so an
+    Xbox listing that's PC-only doesn't count; a £0 listing for a paid game is never a real offer."""
     if not alt or alt.get("price") is None:
         return False
-    if store == "xbox" and g["store"] in ("steam", "gog") and alt.get("pc") is False:
+    if store == "xbox" and alt.get("console") is False:
         return False
     if alt["price"] == 0 and (g.get("price") or alt.get("base_price") or 0) > 0:
         return False
@@ -287,7 +296,7 @@ def find_alternatives(games, country, limit=None):
         if g.get("pending") or not g.get("store_id") or not g.get("title"):
             continue
         checked = g.get("alts_checked")
-        if checked:
+        if checked and g.get("alts_version") == MATCH_VERSION:
             age = (today - datetime.fromisoformat(checked)).days
             if age < REMATCH_DAYS or all((g.get("alts") or {}).get(s) for s in STORES if s != g["store"]):
                 continue
@@ -297,6 +306,8 @@ def find_alternatives(games, country, limit=None):
         want = norm_title(g["title"])
         term = re.sub(r"[™®©]", "", g["title"]).strip()
         alts, ok = dict(g.get("alts") or {}), True
+        if g.get("alts_version") != MATCH_VERSION:
+            alts.pop("xbox", None)  # matched under older rules: look for the console version again
         for store in STORES:
             if store == g["store"] or store in failed or alts.get(store):
                 continue
@@ -307,13 +318,16 @@ def find_alternatives(games, country, limit=None):
                 failed.add(store)
                 ok = False
                 continue
-            m = next((r for r in results if norm_title(r["title"]) == want), None)
+            same = [r for r in results if norm_title(r["title"]) == want]
+            # prefer: Xbox console versions, then real (non-£0) prices, then the store's own ranking
+            same.sort(key=lambda r: (store == "xbox" and not r.get("console"), not r.get("price")))
+            m = same[0] if same else None
             alts[store] = None if not m else {k: m.get(k) for k in ("store_id", "title", "url", "pc", "console")
                                                if m.get(k) is not None}
             if m:
                 alts[store].update({k: m.get(k) for k in ("price", "base_price", "discount", "currency")})
         if ok:
-            found[g["key"]] = {"alts": alts, "alts_checked": now_iso()}
+            found[g["key"]] = {"alts": alts, "alts_checked": now_iso(), "alts_version": MATCH_VERSION}
         elif any(alts.values()):
             found[g["key"]] = {"alts": alts}
     if found:
