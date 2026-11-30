@@ -100,6 +100,27 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
 .drop summary .small { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .drop > :not(summary) { margin-left: 14px; margin-right: 14px; }
 .drop > :last-child { margin-bottom: 14px; }
+/* settings */
+.icon-btn { position: relative; font-size: 17px; line-height: 1; padding: 6px 10px; }
+.dot { position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); border: 2px solid var(--panel); }
+.set { border-top: 1px solid var(--line); padding: 14px 0 4px; }
+.set h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.set p { margin: 0 0 10px; }
+/* search */
+.tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.tabs button { flex: 1; min-height: 38px; padding: 5px 8px; }
+.tabs button[aria-selected=true] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.results { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.results:empty { display: none; }
+.res { display: grid; grid-template-columns: 96px 1fr; gap: 6px 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+.res img, .res .noimg { width: 96px; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 5px; background: var(--chip); display: block; }
+.res .t { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.res .m { font-size: 12px; color: var(--muted); }
+.res .act { grid-column: 1 / -1; display: flex; gap: 6px; }
+.res .act input { flex: 1; min-height: 38px; }
+.res .act button { min-height: 38px; }
+details.sub { margin-top: 12px; }
+details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 .problem { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
 .problem h2 { color: var(--bad); }
 .problem ol { padding-left: 20px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -114,6 +135,7 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
       <div class="sub" id="sub">Loading…</div>
     </div>
     <button class="small" id="refreshBtn" aria-label="Refresh">↻</button>
+    <button class="small icon-btn" id="settingsBtn" aria-label="Settings">⚙️<span class="dot" id="settingsDot" hidden></span></button>
   </header>
 
   <div class="panel" id="connectPanel" hidden>
@@ -135,24 +157,27 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
     <button class="primary" id="keyRetry">I've updated it, try again</button>
   </div>
 
-  <details class="panel drop" id="notifPanel" hidden>
-    <summary><span>🔔 Notifications</span><span class="pill off" id="notifPill">Off</span></summary>
-    <p class="small muted" id="notifText" style="margin-top:0;margin-bottom:10px"></p>
-    <div class="row">
-      <button class="primary" id="notifOn">Turn on notifications</button>
-      <button id="notifTest" hidden>Send a test</button>
-      <button id="notifOff" hidden>Turn off</button>
-    </div>
-  </details>
-
   <details class="panel drop" id="addPanel" hidden>
-    <summary><span>➕ Add a game</span><span class="small muted">Paste a link or import wishlists</span></summary>
-    <form class="add" id="addForm" style="margin-top:12px">
-      <input type="url" id="link" placeholder="Paste a Steam, GOG or Xbox store link" required inputmode="url" autocomplete="off">
-      <input type="number" id="addTarget" placeholder="£ target" min="0" step="0.01" inputmode="decimal" aria-label="Target price">
-      <button class="primary" type="submit">Add</button>
+    <summary><span>➕ Add a game</span><span class="small muted">Search, paste a link or import</span></summary>
+    <div class="tabs" id="storeTabs" role="tablist" style="margin-top:12px">
+      <button type="button" data-s="steam" aria-selected="true">Steam</button>
+      <button type="button" data-s="gog" aria-selected="false">GOG</button>
+      <button type="button" data-s="xbox" aria-selected="false">Xbox</button>
+    </div>
+    <form class="row" id="searchForm" style="flex-wrap:nowrap">
+      <input type="search" id="term" placeholder="Search Steam" autocomplete="off" enterkeyhint="search" aria-label="Game name">
+      <button class="primary" type="submit">Search</button>
     </form>
-    <p class="small muted" style="margin-top:8px;margin-bottom:0">In the store app or website, tap <b>Share</b> &gt; <b>Copy link</b>, then paste it here. Its name and price appear in about a minute.</p>
+    <div class="results" id="results"></div>
+    <details class="sub">
+      <summary>Or paste a store link</summary>
+      <form class="add" id="addForm" style="margin-top:10px">
+        <input type="url" id="link" placeholder="Paste a Steam, GOG or Xbox store link" required inputmode="url" autocomplete="off">
+        <input type="number" id="addTarget" placeholder="£ target" min="0" step="0.01" inputmode="decimal" aria-label="Target price">
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <p class="small muted" style="margin-top:8px;margin-bottom:0">In the store app or website, tap <b>Share</b> &gt; <b>Copy link</b>, then paste it here.</p>
+    </details>
     <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
       <button id="importBtn" style="width:100%">⬇ Import Steam &amp; GOG wishlists</button>
       <p class="small muted" id="importNote" style="margin:8px 0 0"></p>
@@ -166,12 +191,34 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
     <button data-f="cheaper" aria-pressed="false">Cheaper elsewhere</button>
   </div>
   <div class="list" id="list"><div class="empty">Loading your wishlist…</div></div>
-
-  <div class="row" style="justify-content:center;margin-top:18px">
-    <button id="checkBtn" hidden>Check prices now</button>
-    <button id="disconnectBtn" class="small" hidden>Disconnect this phone</button>
-  </div>
 </div>
+
+<dialog id="settingsDlg" aria-labelledby="settingsTitle">
+  <div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <h2 id="settingsTitle" style="margin:0">Settings</h2>
+    <button class="small" id="settingsClose" aria-label="Close settings">✕</button>
+  </div>
+  <section class="set" id="notifPanel">
+    <h3>🔔 Notifications on this phone <span class="pill off" id="notifPill">Off</span></h3>
+    <p class="small muted" id="notifText"></p>
+    <div class="row">
+      <button class="primary" id="notifOn">Turn on notifications</button>
+      <button id="notifTest" hidden>Send a test</button>
+      <button id="notifOff" hidden>Turn off</button>
+    </div>
+  </section>
+  <section class="set">
+    <h3>💷 Prices</h3>
+    <p class="small muted">Prices on Steam, GOG and Xbox are checked automatically every few hours, even when your phone is off.</p>
+    <button id="checkBtn" hidden>Check prices now</button>
+  </section>
+  <section class="set">
+    <h3>🔑 GitHub</h3>
+    <p class="small muted" id="ghText"></p>
+    <button id="settingsConnect" class="primary" hidden>Connect</button>
+    <button id="disconnectBtn" hidden>Disconnect this phone</button>
+  </section>
+</dialog>
 
 <dialog id="connectDlg">
   <h2 style="margin-top:0">Connect this phone</h2>
@@ -311,6 +358,9 @@ function render() {
   const editable = !!token;
   $("connectPanel").hidden = editable;
   $("addPanel").hidden = $("checkBtn").hidden = $("disconnectBtn").hidden = !editable;
+  $("settingsConnect").hidden = editable;
+  $("ghText").textContent = editable ? `This phone is connected to ${CFG.repo.split("/")[1]}, so it can change your list.`
+                                     : "Connect this phone to turn on notifications and change your list.";
   renderNotif();
   renderImport();
   const list = games.filter(g => filter === "all" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && g.target == null) ||
@@ -395,19 +445,19 @@ function keyBytes(b64) {
 }
 async function currentSub() { return swReg ? swReg.pushManager.getSubscription() : null; }
 async function renderNotif() {
-  const p = $("notifPanel"); p.hidden = false;
   if (!pushSupported()) {
     $("notifText").textContent = "This browser can't receive notifications from web apps. Open this page in Chrome.";
-    $("notifOn").hidden = $("notifTest").hidden = $("notifOff").hidden = true; return;
+    $("notifOn").hidden = $("notifTest").hidden = $("notifOff").hidden = true; $("settingsDot").hidden = true; return;
   }
   const sub = await currentSub();
   const on = !!sub && Notification.permission === "granted" && store.get("wl_endpoint") === sub.endpoint;
+  $("settingsDot").hidden = !token || on;  // red dot on ⚙️: connected but notifications are off
   $("notifPill").textContent = on ? "On" : "Off"; $("notifPill").className = "pill " + (on ? "on" : "off");
   $("notifOn").hidden = on; $("notifTest").hidden = $("notifOff").hidden = !on;
   $("notifText").textContent = Notification.permission === "denied"
     ? "Notifications are blocked for this site. In Chrome, tap the icon left of the address, then Permissions > Notifications > Allow."
     : on ? "You'll get an alert here when a game hits your price, even when this page is closed."
-    : token ? "Get an alert on this phone when a game hits your price." : "Connect to GitHub first (above).";
+    : token ? "Get an alert on this phone when a game hits your price." : "Connect to GitHub first (below).";
   $("notifOn").disabled = !token;
 }
 async function turnOn() {
@@ -479,7 +529,123 @@ $("notifOn").onclick = e => busy(e.target, turnOn);
 $("notifOff").onclick = e => busy(e.target, turnOff);
 $("notifTest").onclick = e => busy(e.target, async () => { await runCloud(true); toast("Sending… it should arrive in about 30 seconds."); });
 $("refreshBtn").onclick = e => busy(e.target, load);
-$("checkBtn").onclick = e => busy(e.target, async () => { await runCloud(false); toast("Checking prices… this page updates in about a minute."); pollForUpdates(); });
+$("checkBtn").onclick = e => busy(e.target, async () => { await runCloud(false); $("settingsDlg").close(); toast("Checking prices… this page updates in about a minute."); pollForUpdates(); });
+$("settingsBtn").onclick = () => { renderNotif(); $("settingsDlg").showModal(); };
+$("settingsClose").onclick = () => $("settingsDlg").close();
+$("settingsDlg").addEventListener("click", e => { if (e.target === $("settingsDlg")) $("settingsDlg").close(); });  // tap outside to close
+$("settingsConnect").onclick = () => { $("settingsDlg").close(); openConnect(); };
+
+// ---------------------------------------------------------------- search (Xbox direct; Steam & GOG via CheapShark, which allows web pages)
+const CS = "https://www.cheapshark.com/api/1.0", CS_GOG = "7";
+let searchStore = "steam", lastResults = [];
+const REGION = {GB: ["GBP", "en-GB"], US: ["USD", "en-US"], IE: ["EUR", "en-IE"], DE: ["EUR", "de-DE"], CA: ["CAD", "en-CA"], AU: ["AUD", "en-AU"]};
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`Search isn't available right now (${r.status}). Try again, or paste a store link.`);
+  return r.json();
+}
+async function searchXbox(term) {
+  const country = settings.country || "GB", [cur, loc] = REGION[country] || REGION.GB;
+  const base = "https://displaycatalog.mp.microsoft.com/v7.0";
+  const s = await getJSON(`${base}/productFamilies/autosuggest?market=${country}&languages=${loc}&productFamilyNames=Games&query=${encodeURIComponent(term)}`);
+  const ids = [...new Set((s.Results || []).flatMap(f => (f.Products || []).map(p => p.ProductId)).filter(Boolean))].slice(0, 10);
+  if (!ids.length) return [];
+  const d = await getJSON(`${base}/products?bigIds=${ids.join(",")}&market=${country}&languages=${loc}`);
+  const byId = Object.fromEntries((d.Products || []).map(p => [p.ProductId.toUpperCase(), p]));
+  return ids.map(id => byId[id.toUpperCase()]).filter(Boolean).map(p => {
+    const lp = (p.LocalizedProperties || [{}])[0], title = lp.ProductTitle || p.ProductId;
+    let best = null; const plats = new Set();
+    for (const sku of p.DisplaySkuAvailabilities || []) {
+      for (const pkg of ((sku.Sku || {}).Properties || {}).Packages || []) for (const dep of pkg.PlatformDependencies || []) plats.add(dep.PlatformName);
+      for (const a of sku.Availabilities || []) {
+        const pr = ((a.OrderManagementData || {}).Price) || {};
+        if (!(a.Actions || []).includes("Purchase") || a.RemediationRequired || pr.CurrencyCode !== cur || pr.ListPrice == null) continue;
+        if (!best || pr.ListPrice < best[0]) best = [pr.ListPrice, Math.max(pr.MSRP || pr.ListPrice, pr.ListPrice)];
+      }
+    }
+    const img = ["SuperHeroArt", "TitledHeroArt", "BoxArt", "Poster"].map(k => (lp.Images || []).find(i => i.ImagePurpose === k)).find(Boolean);
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "game";
+    const console_ = plats.has("Windows.Xbox"), pc = plats.has("Windows.Desktop") || plats.has("Windows.Universal");
+    return {store: "xbox", store_id: p.ProductId.toUpperCase(), title,
+      image: img ? (img.Uri.startsWith("//") ? "https:" + img.Uri : img.Uri) + "?w=460" : null,
+      url: `https://www.xbox.com/${loc}/games/store/${slug}/${p.ProductId.toUpperCase()}`,
+      price: best ? best[0] : null, base_price: best ? best[1] : null, currency: cur,
+      platform: console_ && pc ? "Console & PC" : console_ ? "Console" : pc ? "PC only" : ""};
+  });
+}
+async function searchCheapShark(term, storeKey) {
+  const list = await getJSON(`${CS}/games?title=${encodeURIComponent(term)}&limit=20`);
+  if (storeKey === "steam") {
+    const seen = new Set();
+    return list.filter(g => g.steamAppID && !seen.has(g.steamAppID) && seen.add(g.steamAppID)).slice(0, 12).map(g => ({
+      store: "steam", store_id: String(g.steamAppID), title: g.external,
+      image: `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.steamAppID}/header.jpg`,
+      url: `https://store.steampowered.com/app/${g.steamAppID}/`}));
+  }
+  if (!list.length) return [];
+  const info = await getJSON(`${CS}/games?ids=${list.map(g => g.gameID).join(",")}`);  // which stores sell each game
+  return list.filter(g => ((info[g.gameID] || {}).deals || []).some(d => d.storeID === CS_GOG)).slice(0, 12).map(g => ({
+    store: "gog", store_id: "", title: (info[g.gameID].info || {}).title || g.external,
+    image: g.steamAppID ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${g.steamAppID}/header.jpg` : g.thumb,
+    url: null}));
+}
+function renderResults() {
+  const tracked = new Set(games.map(g => g.key));
+  const nt = s => (s || "").toLowerCase().replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const gogTitles = new Set(games.filter(g => g.store === "gog").map(g => nt(g.title)));
+  $("results").innerHTML = lastResults.length ? lastResults.map((r, i) => {
+    const key = r.store_id ? `${r.store}:${r.store_id}` : null;
+    const onList = key ? tracked.has(key) : gogTitles.has(nt(r.title));
+    const meta = r.store === "xbox" ? [r.price == null ? "No price" : r.price === 0 ? "Free" : money(r.price, r.currency),
+                                       r.base_price > r.price ? `was ${money(r.base_price, r.currency)}` : "", r.platform].filter(Boolean).join(" · ")
+               : "UK price appears about a minute after adding";
+    return `<div class="res">
+      ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg'}))">` : `<div class="noimg"></div>`}
+      <div><div class="t">${esc(r.title)}</div><div class="m">${esc(meta)}</div></div>
+      <div class="act">${onList ? `<span class="small muted">✓ Already on your list</span>` :
+        `<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="£ target (optional)" data-i="${i}" aria-label="Target price for ${esc(r.title)}">
+         <button class="primary" data-add="${i}">Add</button>`}</div></div>`;
+  }).join("") : `<div class="small muted">No ${STORE_LABEL[searchStore]} games found. Try a shorter name, or paste a store link.</div>`;
+}
+$("storeTabs").onclick = e => {
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  searchStore = b.dataset.s;
+  for (const x of $("storeTabs").children) x.setAttribute("aria-selected", x === b);
+  $("term").placeholder = `Search ${STORE_LABEL[searchStore]}`;
+  lastResults = []; $("results").innerHTML = "";
+  if ($("term").value.trim()) $("searchForm").requestSubmit();
+};
+$("searchForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const term = $("term").value.trim(); if (!term) return;
+  $("term").blur();  // hide the phone keyboard so the results are visible
+  busy(e.submitter || e.target.querySelector("button"), async () => {
+    lastResults = searchStore === "xbox" ? await searchXbox(term) : await searchCheapShark(term, searchStore);
+    renderResults();
+  });
+});
+$("results").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const r = lastResults[+b.dataset.add], tv = $("results").querySelector(`input[data-i="${b.dataset.add}"]`).value;
+  const t = tv === "" ? null : Math.round(parseFloat(tv) * 100) / 100;
+  if (t != null && (isNaN(t) || t < 0)) { toast("Enter a price like 9.99", true); return; }
+  busy(b, async () => {
+    const key = r.store_id ? `${r.store}:${r.store_id}` : "pending:" + Date.now().toString(36);
+    await mutate("data/wishlist.json", d => {
+      d.games = d.games || [];
+      const have = d.games.find(g => g.key === key);
+      if (have) { if (t != null) have.target = t; return; }
+      d.games.push({key, store: r.store, store_id: r.store_id, title: r.title, image: r.image, url: r.url,
+                    target: t, added: new Date().toISOString(), ...(r.store_id ? {} : {pending: "search:" + r.title})});
+    }, "Add a game from the phone");
+    await runCloud(false);  // fetches the UK price (and finds the exact GOG product)
+    await load(); renderResults(); pollForUpdates();
+    toast(`Added ${r.title}. Its price appears in about a minute.`);
+  });
+});
+$("results").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.dataset.i) { e.preventDefault(); $("results").querySelector(`[data-add="${e.target.dataset.i}"]`).click(); }
+});
 $("filters").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f;
   for (const x of $("filters").children) x.setAttribute("aria-pressed", x === b); render(); };
 

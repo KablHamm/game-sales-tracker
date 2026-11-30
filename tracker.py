@@ -367,14 +367,21 @@ def resolve_pending():
             if not link:
                 by_key.setdefault(g["key"], g)
                 continue
+            by_name = link.startswith("search:")  # picked by name in the phone app's search (GOG)
             try:
-                found = STORES[g["store"]].search(link, country)
+                if by_name:
+                    want = norm_title(link[7:])
+                    found = [r for r in STORES[g["store"]].search(link[7:], country, *([48] if g["store"] == "gog" else []))
+                             if norm_title(r["title"]) == want]
+                else:
+                    found = STORES[g["store"]].search(link, country)
             except Exception as e:
                 g["error"] = f"Couldn't look this up yet ({e}). Will retry."
                 by_key[g["key"]] = g
                 continue
             if not found:
-                g["error"] = "Couldn't find a game at that link. Check it and add it again."
+                g["error"] = (f"Couldn't find \"{link[7:]}\" on {STORES[g['store']].name}. Try pasting its store link."
+                              if by_name else "Couldn't find a game at that link. Check it and add it again.")
                 g["checked"] = now_iso()
                 by_key[g["key"]] = g
                 continue
