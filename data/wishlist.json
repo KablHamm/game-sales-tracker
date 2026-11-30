@@ -1686,6 +1686,17 @@
    "target": null,
    "added": "2026-11-30T19:16:25+00:00",
    "pending": null
+  },
+  {
+   "key": "xbox:BSRKCPSS0QTD",
+   "store": "xbox",
+   "store_id": "BSRKCPSS0QTD",
+   "title": "SSX 3",
+   "image": "https://store-images.s-microsoft.com/image/apps.59139.69880908530250997.f6a60d88-7b36-41db-89cd-06fcb3c3f05f.f231f3ae-7dcf-48c1-8496-5199e6fb6e7f?w=460",
+   "url": "https://www.xbox.com/en-GB/games/store/ssx-3/BSRKCPSS0QTD",
+   "target": null,
+   "added": "2026-11-30T19:16:34+00:00",
+   "pending": null
   }
  ]
 }
