@@ -1,4 +1,2139 @@
 {
- "last_check": "2026-11-30T08:36:19+00:00",
- "prices": {}
+ "last_check": "2026-11-30T19:45:23+00:00",
+ "prices": {
+  "steam:209100": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:221040": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.98,
+   "base_price": 15.98,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.98,
+   "history": [
+    [
+     "2026-11-30",
+     15.98
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:227380": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.5,
+   "base_price": 8.5,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 8.5,
+   "history": [
+    [
+     "2026-11-30",
+     8.5
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:252490": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 34.99,
+   "base_price": 34.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 34.99,
+   "history": [
+    [
+     "2026-11-30",
+     34.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:268910": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 10.49,
+   "base_price": 14.99,
+   "discount": 30,
+   "currency": "GBP",
+   "lowest": 10.49,
+   "history": [
+    [
+     "2026-11-30",
+     10.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:288470": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.09,
+   "base_price": 26.99,
+   "discount": 70,
+   "currency": "GBP",
+   "lowest": 8.09,
+   "history": [
+    [
+     "2026-11-30",
+     8.09
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:304240": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.98,
+   "base_price": 15.98,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.98,
+   "history": [
+    [
+     "2026-11-30",
+     15.98
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:332800": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 5.79,
+   "base_price": 5.79,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 5.79,
+   "history": [
+    [
+     "2026-11-30",
+     5.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:339340": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.98,
+   "base_price": 15.98,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.98,
+   "history": [
+    [
+     "2026-11-30",
+     15.98
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:354140": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 5.79,
+   "base_price": 5.79,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 5.79,
+   "history": [
+    [
+     "2026-11-30",
+     5.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:388090": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 5.79,
+   "base_price": 5.79,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 5.79,
+   "history": [
+    [
+     "2026-11-30",
+     5.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:405640": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 4.29,
+   "base_price": 4.29,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 4.29,
+   "history": [
+    [
+     "2026-11-30",
+     4.29
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:418370": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.98,
+   "base_price": 15.98,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.98,
+   "history": [
+    [
+     "2026-11-30",
+     15.98
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:433100": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 13.99,
+   "base_price": 13.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 13.99,
+   "history": [
+    [
+     "2026-11-30",
+     13.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:506610": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 5.79,
+   "base_price": 5.79,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 5.79,
+   "history": [
+    [
+     "2026-11-30",
+     5.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:598730": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 14.99,
+   "base_price": 14.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 14.99,
+   "history": [
+    [
+     "2026-11-30",
+     14.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:638990": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.49,
+   "base_price": 15.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.49,
+   "history": [
+    [
+     "2026-11-30",
+     15.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:643620": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 10.99,
+   "base_price": 10.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 10.99,
+   "history": [
+    [
+     "2026-11-30",
+     10.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:653530": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:720620": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 19.49,
+   "base_price": 19.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 19.49,
+   "history": [
+    [
+     "2026-11-30",
+     19.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:742300": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.98,
+   "base_price": 24.98,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.98,
+   "history": [
+    [
+     "2026-11-30",
+     24.98
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:750130": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 34.7,
+   "base_price": 34.7,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 34.7,
+   "history": [
+    [
+     "2026-11-30",
+     34.7
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:763890": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 19.49,
+   "base_price": 19.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 19.49,
+   "history": [
+    [
+     "2026-11-30",
+     19.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:813230": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 20.99,
+   "base_price": 20.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 20.99,
+   "history": [
+    [
+     "2026-11-30",
+     20.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:846470": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.37,
+   "base_price": 16.75,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 8.37,
+   "history": [
+    [
+     "2026-11-30",
+     8.37
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:921570": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 14.99,
+   "base_price": 49.99,
+   "discount": 70,
+   "currency": "GBP",
+   "lowest": 14.99,
+   "history": [
+    [
+     "2026-11-30",
+     14.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1147860": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 20.99,
+   "base_price": 20.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 20.99,
+   "history": [
+    [
+     "2026-11-30",
+     20.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1170570": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1245560": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 21.99,
+   "base_price": 21.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 21.99,
+   "history": [
+    [
+     "2026-11-30",
+     21.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1262560": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 3.59,
+   "base_price": 17.99,
+   "discount": 80,
+   "currency": "GBP",
+   "lowest": 3.59,
+   "history": [
+    [
+     "2026-11-30",
+     3.59
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1299460": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 9.74,
+   "base_price": 19.49,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 9.74,
+   "history": [
+    [
+     "2026-11-30",
+     9.74
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1326470": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 24.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1382070": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 19.99,
+   "base_price": 19.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 19.99,
+   "history": [
+    [
+     "2026-11-30",
+     19.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1386750": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 17.99,
+   "base_price": 17.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 17.99,
+   "history": [
+    [
+     "2026-11-30",
+     17.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1395520": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1478500": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.99,
+   "base_price": 15.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.99,
+   "history": [
+    [
+     "2026-11-30",
+     15.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1559720": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:1569580": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 24.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1574310": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1593030": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 20.99,
+   "base_price": 20.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 20.99,
+   "history": [
+    [
+     "2026-11-30",
+     20.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1620730": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 13.49,
+   "base_price": 44.99,
+   "discount": 70,
+   "currency": "GBP",
+   "lowest": 13.49,
+   "history": [
+    [
+     "2026-11-30",
+     13.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1641660": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 10.79,
+   "base_price": 26.99,
+   "discount": 60,
+   "currency": "GBP",
+   "lowest": 10.79,
+   "history": [
+    [
+     "2026-11-30",
+     10.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1663850": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.25,
+   "base_price": 21.76,
+   "discount": 25,
+   "currency": "GBP",
+   "lowest": 16.25,
+   "history": [
+    [
+     "2026-11-30",
+     16.25
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1670870": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 29.99,
+   "base_price": 29.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 29.99,
+   "history": [
+    [
+     "2026-11-30",
+     29.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1709880": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.99,
+   "base_price": 15.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.99,
+   "history": [
+    [
+     "2026-11-30",
+     15.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1715590": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 6.7,
+   "base_price": 16.75,
+   "discount": 60,
+   "currency": "GBP",
+   "lowest": 6.7,
+   "history": [
+    [
+     "2026-11-30",
+     6.7
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1718460": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 24.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1721060": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 34.99,
+   "base_price": 34.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 34.99,
+   "history": [
+    [
+     "2026-11-30",
+     34.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1729740": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1750030": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 5.75,
+   "base_price": 12.79,
+   "discount": 55,
+   "currency": "GBP",
+   "lowest": 5.75,
+   "history": [
+    [
+     "2026-11-30",
+     5.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1757350": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:1771110": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 17.47,
+   "base_price": 34.86,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 17.47,
+   "history": [
+    [
+     "2026-11-30",
+     17.47
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1805570": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 4.29,
+   "base_price": 4.29,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 4.29,
+   "history": [
+    [
+     "2026-11-30",
+     4.29
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1867240": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 36.99,
+   "base_price": 36.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 36.99,
+   "history": [
+    [
+     "2026-11-30",
+     36.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1875580": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 17.75,
+   "base_price": 17.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 17.75,
+   "history": [
+    [
+     "2026-11-30",
+     17.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1888930": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 49.99,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1902960": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 35.89,
+   "base_price": 35.89,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 35.89,
+   "history": [
+    [
+     "2026-11-30",
+     35.89
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1904480": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 20.99,
+   "base_price": 20.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 20.99,
+   "history": [
+    [
+     "2026-11-30",
+     20.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:1959280": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2008920": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 19.99,
+   "base_price": 19.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 19.99,
+   "history": [
+    [
+     "2026-11-30",
+     19.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2017940": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2054970": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 34.99,
+   "base_price": 34.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 34.99,
+   "history": [
+    [
+     "2026-11-30",
+     34.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2059670": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.37,
+   "base_price": 16.75,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 8.37,
+   "history": [
+    [
+     "2026-11-30",
+     8.37
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2067820": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.99,
+   "base_price": 16.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.99,
+   "history": [
+    [
+     "2026-11-30",
+     16.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2092840": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 24.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2093920": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 10.38,
+   "base_price": 16.75,
+   "discount": 38,
+   "currency": "GBP",
+   "lowest": 10.38,
+   "history": [
+    [
+     "2026-11-30",
+     10.38
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2109300": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 7.99,
+   "base_price": 7.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 7.99,
+   "history": [
+    [
+     "2026-11-30",
+     7.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2123640": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 14.29,
+   "base_price": 14.29,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 14.29,
+   "history": [
+    [
+     "2026-11-30",
+     14.29
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2157210": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.09,
+   "base_price": 13.49,
+   "discount": 40,
+   "currency": "GBP",
+   "lowest": 8.09,
+   "history": [
+    [
+     "2026-11-30",
+     8.09
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2170190": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 11.99,
+   "base_price": 11.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 11.99,
+   "history": [
+    [
+     "2026-11-30",
+     11.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2193600": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2235430": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2254950": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2255370": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 39.99,
+   "base_price": 39.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 39.99,
+   "history": [
+    [
+     "2026-11-30",
+     39.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2286600": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 24.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2296380": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 19.99,
+   "base_price": 19.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 19.99,
+   "history": [
+    [
+     "2026-11-30",
+     19.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2308630": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 12.79,
+   "base_price": 12.79,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 12.79,
+   "history": [
+    [
+     "2026-11-30",
+     12.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2333000": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 21.99,
+   "base_price": 21.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 21.99,
+   "history": [
+    [
+     "2026-11-30",
+     21.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2366980": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 7.99,
+   "base_price": 15.99,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 7.99,
+   "history": [
+    [
+     "2026-11-30",
+     7.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2381520": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2406770": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 29.5,
+   "base_price": 29.5,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 29.5,
+   "history": [
+    [
+     "2026-11-30",
+     29.5
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2414270": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 11.24,
+   "base_price": 44.99,
+   "discount": 75,
+   "currency": "GBP",
+   "lowest": 11.24,
+   "history": [
+    [
+     "2026-11-30",
+     11.24
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2416450": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 24.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2448570": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.99,
+   "base_price": 8.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 8.99,
+   "history": [
+    [
+     "2026-11-30",
+     8.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2464280": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 24.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2524850": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.99,
+   "base_price": 15.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.99,
+   "history": [
+    [
+     "2026-11-30",
+     15.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2582320": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.99,
+   "base_price": 15.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.99,
+   "history": [
+    [
+     "2026-11-30",
+     15.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2592160": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 19.99,
+   "base_price": 24.99,
+   "discount": 20,
+   "currency": "GBP",
+   "lowest": 19.99,
+   "history": [
+    [
+     "2026-11-30",
+     19.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2600920": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2604490": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 26.49,
+   "base_price": 26.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 26.49,
+   "history": [
+    [
+     "2026-11-30",
+     26.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2624870": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 22.74,
+   "base_price": 34.99,
+   "discount": 35,
+   "currency": "GBP",
+   "lowest": 22.74,
+   "history": [
+    [
+     "2026-11-30",
+     22.74
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2653790": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 3.39,
+   "base_price": 3.39,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 3.39,
+   "history": [
+    [
+     "2026-11-30",
+     3.39
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2660530": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 4.59,
+   "base_price": 4.59,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 4.59,
+   "history": [
+    [
+     "2026-11-30",
+     4.59
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2701800": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 12.79,
+   "base_price": 12.79,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 12.79,
+   "history": [
+    [
+     "2026-11-30",
+     12.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2737300": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 7.99,
+   "base_price": 7.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 7.99,
+   "history": [
+    [
+     "2026-11-30",
+     7.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2825880": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2833010": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2863640": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.99,
+   "base_price": 24.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.99,
+   "history": [
+    [
+     "2026-11-30",
+     24.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2924520": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2924540": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:2929250": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 22.49,
+   "base_price": 22.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 22.49,
+   "history": [
+    [
+     "2026-11-30",
+     22.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2947440": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.39,
+   "base_price": 54.98,
+   "discount": 72,
+   "currency": "GBP",
+   "lowest": 15.39,
+   "history": [
+    [
+     "2026-11-30",
+     15.39
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:2968040": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 22.99,
+   "base_price": 22.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 22.99,
+   "history": [
+    [
+     "2026-11-30",
+     22.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3035120": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.99,
+   "base_price": 8.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 8.99,
+   "history": [
+    [
+     "2026-11-30",
+     8.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3050900": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 41.99,
+   "base_price": 41.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 41.99,
+   "history": [
+    [
+     "2026-11-30",
+     41.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3110760": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 22.49,
+   "base_price": 22.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 22.49,
+   "history": [
+    [
+     "2026-11-30",
+     22.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3130400": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3195440": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 15.99,
+   "base_price": 15.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 15.99,
+   "history": [
+    [
+     "2026-11-30",
+     15.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3264170": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 4.25,
+   "base_price": 8.5,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 4.25,
+   "history": [
+    [
+     "2026-11-30",
+     4.25
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3265700": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.99,
+   "base_price": 8.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 8.99,
+   "history": [
+    [
+     "2026-11-30",
+     8.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3266110": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:3280350": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 46.89,
+   "base_price": 69.99,
+   "discount": 33,
+   "currency": "GBP",
+   "lowest": 46.89,
+   "history": [
+    [
+     "2026-11-30",
+     46.89
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3311740": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 2.49,
+   "base_price": 2.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 2.49,
+   "history": [
+    [
+     "2026-11-30",
+     2.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3321460": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 54.99,
+   "base_price": 54.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 54.99,
+   "history": [
+    [
+     "2026-11-30",
+     54.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3357650": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 49.99,
+   "base_price": 49.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 49.99,
+   "history": [
+    [
+     "2026-11-30",
+     49.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3392380": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 4.29,
+   "base_price": 4.29,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 4.29,
+   "history": [
+    [
+     "2026-11-30",
+     4.29
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3414580": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 14.49,
+   "base_price": 14.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 14.49,
+   "history": [
+    [
+     "2026-11-30",
+     14.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3419520": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 11.04,
+   "base_price": 16.99,
+   "discount": 35,
+   "currency": "GBP",
+   "lowest": 11.04,
+   "history": [
+    [
+     "2026-11-30",
+     11.04
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3462190": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:3526710": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 6.99,
+   "base_price": 6.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 6.99,
+   "history": [
+    [
+     "2026-11-30",
+     6.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3558670": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 49.99,
+   "base_price": 49.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 49.99,
+   "history": [
+    [
+     "2026-11-30",
+     49.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3636770": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 7.99,
+   "base_price": 7.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 7.99,
+   "history": [
+    [
+     "2026-11-30",
+     7.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3669870": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 47.99,
+   "base_price": 59.99,
+   "discount": 20,
+   "currency": "GBP",
+   "lowest": 47.99,
+   "history": [
+    [
+     "2026-11-30",
+     47.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3712080": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 10.25,
+   "base_price": 10.25,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 10.25,
+   "history": [
+    [
+     "2026-11-30",
+     10.25
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3749580": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:3751260": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 47.99,
+   "base_price": 59.99,
+   "discount": 20,
+   "currency": "GBP",
+   "lowest": 47.99,
+   "history": [
+    [
+     "2026-11-30",
+     47.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3768760": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 29.99,
+   "base_price": 59.99,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 29.99,
+   "history": [
+    [
+     "2026-11-30",
+     29.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3784030": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.39,
+   "base_price": 11.99,
+   "discount": 30,
+   "currency": "GBP",
+   "lowest": 8.39,
+   "history": [
+    [
+     "2026-11-30",
+     8.39
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3812600": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 14.99,
+   "base_price": 14.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 14.99,
+   "history": [
+    [
+     "2026-11-30",
+     14.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3816030": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 22.49,
+   "base_price": 22.49,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 22.49,
+   "history": [
+    [
+     "2026-11-30",
+     22.49
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3840050": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 14.99,
+   "base_price": 14.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 14.99,
+   "history": [
+    [
+     "2026-11-30",
+     14.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3856460": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 10.23,
+   "base_price": 12.79,
+   "discount": 20,
+   "currency": "GBP",
+   "lowest": 10.23,
+   "history": [
+    [
+     "2026-11-30",
+     10.23
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3895110": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:3934250": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 49.99,
+   "base_price": 49.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 49.99,
+   "history": [
+    [
+     "2026-11-30",
+     49.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:3966890": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 16.75,
+   "base_price": 16.75,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 16.75,
+   "history": [
+    [
+     "2026-11-30",
+     16.75
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:4025980": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:4080030": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 8.5,
+   "base_price": 8.5,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 8.5,
+   "history": [
+    [
+     "2026-11-30",
+     8.5
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:4137920": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 6.69,
+   "base_price": 6.69,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 6.69,
+   "history": [
+    [
+     "2026-11-30",
+     6.69
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:4165870": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 85.0,
+   "base_price": 85.0,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 85.0,
+   "history": [
+    [
+     "2026-11-30",
+     85.0
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:4165890": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 889.0,
+   "base_price": 889.0,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 889.0,
+   "history": [
+    [
+     "2026-11-30",
+     889.0
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:4165910": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 879.0,
+   "base_price": 879.0,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 879.0,
+   "history": [
+    [
+     "2026-11-30",
+     879.0
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:4231820": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 24.98,
+   "base_price": 24.98,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 24.98,
+   "history": [
+    [
+     "2026-11-30",
+     24.98
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:4554250": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:4687500": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:4824610": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:5067360": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 1.14,
+   "base_price": 4.59,
+   "discount": 75,
+   "currency": "GBP",
+   "lowest": 1.14,
+   "history": [
+    [
+     "2026-11-30",
+     1.14
+    ]
+   ],
+   "notified_price": null
+  },
+  "steam:5217270": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "steam:5359820": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": null,
+   "base_price": null,
+   "discount": 0,
+   "currency": "GBP"
+  },
+  "gog:1988049753": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 2.79,
+   "base_price": 3.99,
+   "discount": 30,
+   "currency": "GBP",
+   "lowest": 2.79,
+   "history": [
+    [
+     "2026-11-30",
+     2.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "gog:1451150270": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 13.19,
+   "base_price": 39.99,
+   "discount": 67,
+   "currency": "GBP",
+   "lowest": 13.19,
+   "history": [
+    [
+     "2026-11-30",
+     13.19
+    ]
+   ],
+   "notified_price": null
+  },
+  "xbox:C0N22P73QZ60": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 25.79,
+   "base_price": 25.79,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 25.79,
+   "history": [
+    [
+     "2026-11-30",
+     25.79
+    ]
+   ],
+   "notified_price": null
+  },
+  "xbox:9N8FQ28Z6QX3": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 41.99,
+   "base_price": 69.99,
+   "discount": 40,
+   "currency": "GBP",
+   "lowest": 41.99,
+   "history": [
+    [
+     "2026-11-30",
+     41.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "xbox:BSRKCPSS0QTD": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 9.99,
+   "base_price": 9.99,
+   "discount": 0,
+   "currency": "GBP",
+   "lowest": 9.99,
+   "history": [
+    [
+     "2026-11-30",
+     9.99
+    ]
+   ],
+   "notified_price": null
+  },
+  "gog:1923260625": {
+   "checked": "2026-11-30T19:45:23+00:00",
+   "price": 9.99,
+   "base_price": 19.99,
+   "discount": 50,
+   "currency": "GBP",
+   "lowest": 9.99,
+   "history": [
+    [
+     "2026-11-30",
+     9.99
+    ]
+   ],
+   "notified_price": null
+  }
+ }
 }
