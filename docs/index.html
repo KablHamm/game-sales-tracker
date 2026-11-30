@@ -397,6 +397,10 @@ function otherStores(g) {
   if (!parts.length) return g.alts_checked ? `<div class="others">Not on the other stores</div>` : "";
   return `<div class="others">Also on ${parts.join(" · ")}</div>`;
 }
+// Loaded has no public prices (and blocks automated tools), so this just opens its search for you
+const loadedUrl = g => "https://www.loaded.com/catalogsearch/result/?q=" + encodeURIComponent(g.title.replace(/[™®©]/g, "").trim());
+const loadedLink = g => g.bought || g.pending ? "" :
+  `<div class="others"><a href="${esc(loadedUrl(g))}" target="_blank" rel="noopener">Check on Loaded ↗</a></div>`;
 function cheaperLine(g) {
   const b = elsewhere(g); if (!b) return "";
   const save = g.price != null ? ` · save ${money(g.price - b.price, g.currency)}` : "";
@@ -499,6 +503,7 @@ function render() {
         ${g.bought ? "" : cheaperLine(g)}
         <div class="status ${st.cls}">${esc(st.text)}</div>
         ${g.bought ? "" : otherStores(g)}
+        ${loadedLink(g)}
         ${lowLine(g, editable)}
         ${spark(g)}
         <div class="meta"><span>${g.lowest != null && !g.bought ? `Lowest we've seen ${money(g.lowest, g.currency)}` : ""}</span>
