@@ -48,6 +48,21 @@ Notifications are sent by the GitHub price check, so they arrive even when your 
 The repository is **public** (free GitHub Pages needs that), so anyone could see which games you're watching and your targets.
 No passwords, keys or personal details are stored in it.
 
+## What else it does
+
+- **Cheaper elsewhere:** each game is looked up on Steam, GOG and Xbox (console versions), and the cheapest store is shown.
+  Alerts fire when *any* store hits your target.
+- **Targets as a price or a percentage:** "£10 or less" or "60% off or more". Settings has **Set targets for lots of games**:
+  give every game without a target a % off, or use each game's best-ever discount.
+- **Is it a good deal?** Badges for **🏆 All-time low** and **📉 Lowest we've seen**, a "Best ever: N% off" line
+  (from CheapShark), and a small price-history graph once a price has changed.
+- **Game Pass:** games included with Xbox / PC Game Pass or EA Play get a 🟩 badge and a filter, so you don't buy them by mistake.
+- **Summary notification:** every morning (or Mondays, or off): "12 of your games are on sale, 2 at your price…".
+- **Free games:** an alert and a list when a game is free to keep on Steam, Epic or GOG (from GamerPower).
+- **Release alerts:** when an unreleased game on your list comes out or opens for pre-order.
+- **Bought:** mark games ✓ Bought to stop their alerts. Games imported from a wishlist that later disappear from it
+  (usually because you bought them) move to Bought automatically, and move back if they reappear.
+
 ## Running on GitHub (alerts when your PC is off)
 
 This copy runs in the repository **KablHamm/game-sales-tracker**.
