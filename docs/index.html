@@ -91,7 +91,9 @@ dialog ol { padding-left: 20px; margin: 8px 0 14px; display: flex; flex-directio
 code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
 /* collapsible "Add a game" */
 .drop { padding: 0; }
-.drop summary { list-style: none; cursor: pointer; padding: 13px 14px; display: flex; align-items: baseline; gap: 10px; font-weight: 600; min-height: 48px; }
+.drop summary { list-style: none; cursor: pointer; padding: 13px 14px; display: flex; align-items: center; gap: 10px; font-weight: 600; min-height: 48px; }
+.drop summary > span:first-child { white-space: nowrap; flex: none; }
+.drop summary .small { flex: 1; min-width: 0; }
 .drop summary::-webkit-details-marker { display: none; }
 .drop summary::after { content: "▾"; margin-left: auto; color: var(--muted); transition: transform .15s; }
 .drop[open] summary::after { transform: rotate(180deg); }
