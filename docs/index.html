@@ -91,13 +91,12 @@ dialog ol { padding-left: 20px; margin: 8px 0 14px; display: flex; flex-directio
 code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
 /* collapsible "Add a game" */
 .drop { padding: 0; }
-.drop summary { list-style: none; cursor: pointer; padding: 13px 14px; display: flex; align-items: center; gap: 10px; font-weight: 600; min-height: 48px; }
-.drop summary > span:first-child { white-space: nowrap; flex: none; }
-.drop summary .small { flex: 1; min-width: 0; }
-.drop summary::-webkit-details-marker { display: none; }
-.drop summary::after { content: "▾"; margin-left: auto; color: var(--muted); transition: transform .15s; }
-.drop[open] summary::after { transform: rotate(180deg); }
-.drop summary .small { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop > summary { list-style: none; cursor: pointer; padding: 13px 14px; display: flex; align-items: center; gap: 10px; font-weight: 600; min-height: 48px; }
+.drop > summary > span:first-child { white-space: nowrap; flex: none; }
+.drop > summary::-webkit-details-marker { display: none; }
+.drop > summary::after { content: "▾"; margin-left: auto; color: var(--muted); transition: transform .15s; }
+.drop[open] > summary::after { transform: rotate(180deg); }
+.drop > summary .small { flex: 1; min-width: 0; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .drop > :not(summary) { margin-left: 14px; margin-right: 14px; }
 .drop > :last-child { margin-bottom: 14px; }
 /* settings */
@@ -619,9 +618,12 @@ $("searchForm").addEventListener("submit", e => {
   e.preventDefault();
   const term = $("term").value.trim(); if (!term) return;
   $("term").blur();  // hide the phone keyboard so the results are visible
+  $("results").innerHTML = `<div class="small muted">Searching ${STORE_LABEL[searchStore]}…${searchStore === "gog" ? " (GOG can take about 10 seconds)" : ""}</div>`;
   busy(e.submitter || e.target.querySelector("button"), async () => {
-    lastResults = searchStore === "xbox" ? await searchXbox(term) : await searchCheapShark(term, searchStore);
-    renderResults();
+    try {
+      lastResults = searchStore === "xbox" ? await searchXbox(term) : await searchCheapShark(term, searchStore);
+      renderResults();
+    } catch (err) { $("results").innerHTML = ""; throw err; }
   });
 });
 $("results").addEventListener("click", e => {
