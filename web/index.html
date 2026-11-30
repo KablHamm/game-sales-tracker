@@ -202,7 +202,13 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
         <input type="text" class="grow" id="profile" placeholder="https://steamcommunity.com/id/yourname">
         <button class="primary" type="submit">Import</button>
       </form>
-      <p class="small muted">GOG and Xbox only show wishlists when you're signed in, so add those games with the search on the left.</p>
+      <h2 style="margin-top:18px">Import your GOG wishlist</h2>
+      <p class="small muted" style="margin-top:0">Paste your GOG profile link or username. Your wishlist must be set to Public on GOG.</p>
+      <form class="row" id="importGogForm">
+        <input type="text" class="grow" id="gogProfile" placeholder="https://www.gog.com/u/yourname">
+        <button class="primary" type="submit">Import</button>
+      </form>
+      <p class="small muted">Xbox only shows wishlists when you're signed in, so add Xbox games with the search on the left.</p>
     </div>
   </div>
 
@@ -268,6 +274,7 @@ function renderSettings() {
   $("lastCheck").textContent = `${S.games.length} game${S.games.length === 1 ? "" : "s"} tracked · last checked ${when(S.last_check)}`;
   renderPhone();
   if (!$("profile").value && S.settings.steam_profile) $("profile").value = S.settings.steam_profile;
+  if (!$("gogProfile").value && S.settings.gog_profile) $("gogProfile").value = S.settings.gog_profile;
   const sf = $("storeFilter");
   if (sf.options.length === 1) for (const [k, v] of Object.entries(S.stores)) sf.add(new Option(v, k));
   const tabs = $("storeTabs");
@@ -346,7 +353,7 @@ function renderGrid() {
   list.sort(cmp);
   $("count").textContent = list.length !== S.games.length ? `${list.length} of ${S.games.length}` : "";
   const grid = $("grid");
-  if (!S.games.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">Nothing tracked yet. Import your Steam wishlist or search for a game above.</div>`; return; }
+  if (!S.games.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">Nothing tracked yet. Import your Steam or GOG wishlist, or search for a game above.</div>`; return; }
   if (!list.length) { grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No games match.</div>`; return; }
   grid.innerHTML = list.map(g => {
     const st = statusOf(g), hit = st.cls === "hit";
@@ -419,6 +426,16 @@ $("importForm").addEventListener("submit", async e => {
     const r = await api("/api/import-steam", {profile: $("profile").value});
     S = r; render();
     flash(`Steam wishlist: ${r.result.wishlist_size} games, ${r.result.added} new. Set target prices below.`);
+    if (r.result.added) { filter = "none"; syncFilter(); renderGrid(); }
+  });
+});
+$("importGogForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.submitter || e.target.querySelector("button");
+  await busy(btn, async () => {
+    const r = await api("/api/import-gog", {profile: $("gogProfile").value});
+    S = r; render();
+    flash(`GOG wishlist: ${r.result.wishlist_size} games, ${r.result.added} new. Set target prices below.`);
     if (r.result.added) { filter = "none"; syncFilter(); renderGrid(); }
   });
 });

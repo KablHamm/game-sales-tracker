@@ -34,7 +34,7 @@ SUBSCRIBERS_FILE = os.path.join(DATA_DIR, "subscribers.json")  # phones that tur
 # Shared settings go to GitHub (the repo is public, so nothing personal here)
 SHARED_SETTINGS = {"country": "GB", "check_hours": 4}
 LOCAL_SETTINGS = {"desktop_enabled": True, "phone_enabled": False, "ntfy_topic": "",
-                  "ntfy_server": "https://ntfy.sh", "github_repo": "", "steam_profile": ""}
+                  "ntfy_server": "https://ntfy.sh", "github_repo": "", "steam_profile": "", "gog_profile": ""}
 # "pending" holds a store link added from the phone web app; the next price check fills in the details
 GAME_FIELDS = ("key", "store", "store_id", "title", "image", "url", "target", "added", "pending")
 HISTORY_LIMIT = 120

@@ -19,7 +19,7 @@ import github_sync
 import notify
 import scheduler
 import tracker
-from stores import REGIONS, STORES, Steam
+from stores import GOG, REGIONS, STORES, Steam
 
 HOST, PORT = "127.0.0.1", 8765
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "index.html")
@@ -86,6 +86,17 @@ def import_steam(profile):
     with tracker.editing() as d:
         d["settings"]["steam_profile"] = profile.strip()
     return {"wishlist_size": len(appids), "added": added, "already": len(appids) - len(new_ids)}
+
+
+def import_gog(profile):
+    country = tracker.load()["settings"]["country"]
+    found, total = GOG.wishlist(profile, country)
+    have = {g["key"] for g in tracker.load()["games"]}
+    new = [g for g in found if tracker.game_key("gog", g["store_id"]) not in have]
+    added = tracker.add_games(new)
+    with tracker.editing() as d:
+        d["settings"]["gog_profile"] = profile.strip()
+    return {"wishlist_size": total, "added": added, "already": len(found) - len(new)}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -201,6 +212,10 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/api/import-steam":
             res = import_steam(b["profile"])
+            return {**state(), "result": res}
+
+        if path == "/api/import-gog":
+            res = import_gog(b["profile"])
             return {**state(), "result": res}
 
         if path == "/api/settings":

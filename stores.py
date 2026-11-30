@@ -7,6 +7,7 @@ Only public, no-login endpoints are used.
 """
 import json
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -207,6 +208,42 @@ class GOG:
             return [{"store": "gog", "store_id": pid, "title": title,
                      "image": img_m.group(1) if img_m else None, "url": cls.url(slug), **price}]
         return [cls._from_catalog(p, cur) for p in cls._catalog(term, country)]
+
+    @staticmethod
+    def wishlist(profile, country):
+        """Games on a public GOG wishlist (gog.com/u/<name>/wishlist). GOG embeds the list in the page."""
+        profile = profile.strip()
+        m = re.search(r"gog\.com/(?:[a-z]{2}/)?u/([^/?#]+)", profile)
+        name = m.group(1) if m else profile.strip("/")
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{2,64}", name):
+            raise ValueError("That doesn't look like a GOG username or profile link.")
+        games, total = {}, None
+        for page in range(1, 41):
+            try:
+                html = _get(f"https://www.gog.com/u/{urllib.parse.quote(name)}/wishlist?page={page}", as_json=False)
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    raise ValueError(f"Couldn't find a GOG user called '{name}'.")
+                raise
+            m = re.search(r"gogData\s*=\s*\{", html)
+            if not m:
+                raise ValueError(f"Couldn't see {name}'s GOG wishlist. On GOG, set your wishlist's privacy to "
+                                 "Public (Account settings > Privacy).")
+            data, _ = json.JSONDecoder().raw_decode(html, m.end() - 1)
+            total = data.get("totalProducts", total)
+            for p in data.get("products") or []:
+                if p.get("id"):
+                    img = p.get("image")
+                    games[str(p["id"])] = {"store": "gog", "store_id": str(p["id"]), "title": p.get("title"),
+                                           "image": f"https:{img}_product_tile_398.jpg" if img else None,
+                                           "url": "https://www.gog.com" + p["url"] if p.get("url") else GOG.url(p["id"])}
+            if data.get("page", page) != page or page >= (data.get("totalPages") or 1):
+                break
+        if total and not games:
+            raise ValueError("GOG says the wishlist has games but didn't show them. Is it set to Public?")
+        prices = GOG.prices(list(games), country) if games else {}
+        cur = region(country)["currency"]
+        return [{**g, **(prices.get(i) or _no_price(cur))} for i, g in games.items()], total or len(games)
 
     @staticmethod
     def prices(ids, country):
