@@ -138,6 +138,10 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
       <button class="primary" type="submit">Add</button>
     </form>
     <p class="small muted" style="margin:8px 0 0">In the store app or website, tap <b>Share</b> &gt; <b>Copy link</b>, then paste it here. Its name and price appear in about a minute.</p>
+    <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px">
+      <button id="importBtn" style="width:100%">⬇ Import Steam &amp; GOG wishlists</button>
+      <p class="small muted" id="importNote" style="margin:8px 0 0"></p>
+    </div>
   </div>
 
   <div class="filters" id="filters">
@@ -179,6 +183,7 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
 <script>
 const API = "https://api.github.com";
 let CFG, BRANCH = "main", token = null, games = [], lastCheck = null, filter = "all", busyPoll = null;
+let settings = {}, lastImport = {}, importing = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = (v, cur) => v == null ? "—" : new Intl.NumberFormat("en-GB", {style: "currency", currency: cur || "GBP"}).format(v);
@@ -243,14 +248,15 @@ async function mutate(path, change, message) {
     } catch (e) { if (![409, 422].includes(e.status) || attempt === 3) throw e; await new Promise(r => setTimeout(r, 1200)); }
   }
 }
-async function runCloud(testPush) {
+async function runCloud(testPush, importWishlists) {
   await gh("POST", `/repos/${CFG.repo}/actions/workflows/price-check.yml/dispatches`,
-           {ref: BRANCH, inputs: {test_push: testPush ? "true" : "false"}});
+           {ref: BRANCH, inputs: {test_push: testPush ? "true" : "false", import_wishlists: importWishlists ? "true" : "false"}});
 }
 
 // ---------------------------------------------------------------- data
 async function load() {
-  const [wl, pr] = await Promise.all([readData("data/wishlist.json"), readData("data/prices.json")]);
+  const [wl, pr, imp] = await Promise.all([readData("data/wishlist.json"), readData("data/prices.json"), readData("data/import.json")]);
+  settings = wl.settings || {}; lastImport = imp;
   const prices = pr.prices || {};
   games = (wl.games || []).map(g => ({...(prices[g.key] || {}), ...g}));
   lastCheck = pr.last_check;
@@ -274,6 +280,7 @@ function render() {
   $("connectPanel").hidden = editable;
   $("addPanel").hidden = $("checkBtn").hidden = $("disconnectBtn").hidden = !editable;
   renderNotif();
+  renderImport();
   const list = games.filter(g => filter === "all" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && g.target == null))
                     .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
   if (!games.length) { $("list").innerHTML = `<div class="empty">Your wishlist is empty.${editable ? " Paste a store link above to add a game." : ""}</div>`; return; }
@@ -295,6 +302,47 @@ function render() {
       </div></div>`;
   }).join("");
 }
+
+// ---------------------------------------------------------------- import (runs on GitHub: Steam and GOG block web pages)
+const STORE_NAMES = {steam: "Steam", gog: "GOG"};
+function importSummary(r) {
+  return ["steam", "gog"].filter(s => r && r[s]).map(s => r[s].error ? `${STORE_NAMES[s]}: ${r[s].error}`
+    : `${STORE_NAMES[s]}: ${r[s].added} new of ${r[s].wishlist_size}`).join(" · ");
+}
+function renderImport() {
+  const ready = (settings.cloud_imports || []).filter(s => STORE_NAMES[s]);
+  $("importBtn").disabled = importing || !ready.length;
+  $("importBtn").textContent = importing ? "Importing… (about a minute)" :
+    ready.length === 1 ? `⬇ Import ${STORE_NAMES[ready[0]]} wishlist` : "⬇ Import Steam & GOG wishlists";
+  $("importNote").textContent = !ready.length
+    ? "To set this up, run the Steam and GOG imports once in the Wishlist app on your PC."
+    : lastImport && lastImport.at ? `Last import ${when(lastImport.at)}. ${importSummary(lastImport)}`
+    : "Adds anything new from your wishlists. Games you already track aren't touched.";
+}
+$("importBtn").onclick = async () => {
+  if (importing) return;
+  const before = lastImport && lastImport.at;
+  importing = true; renderImport();
+  try {
+    await runCloud(false, true);
+    toast("Importing on GitHub… new games appear here in about a minute.");
+    for (let i = 0; i < 24; i++) {  // wait up to ~4 minutes for the cloud run to finish
+      await new Promise(r => setTimeout(r, 10000));
+      const imp = await readData("data/import.json").catch(() => ({}));
+      if (imp.at && imp.at !== before) {
+        importing = false; await load();
+        const added = ["steam", "gog"].reduce((n, s) => n + ((imp[s] && imp[s].added) || 0), 0);
+        toast(added ? `Imported ${added} new game${added === 1 ? "" : "s"}. Set their target prices.` : `Nothing new. ${importSummary(imp)}`,
+              ["steam", "gog"].some(s => imp[s] && imp[s].error));
+        if (added) { filter = "none"; for (const x of $("filters").children) x.setAttribute("aria-pressed", x.dataset.f === "none"); render(); }
+        return;
+      }
+    }
+    toast("The import is taking longer than usual. Tap ↻ in a minute.", true);
+  } catch (e) {
+    if (e.keyProblem) showKeyProblem(e.message); else toast(e.message, true);
+  } finally { importing = false; renderImport(); }
+};
 
 // after a change, refresh a few times while the cloud check runs
 function pollForUpdates() {

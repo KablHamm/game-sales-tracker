@@ -199,6 +199,10 @@ on:
         description: "Only send a test notification to phones"
         type: boolean
         default: false
+      import_wishlists:
+        description: "Import Steam and GOG wishlists first"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -224,8 +228,13 @@ jobs:
           VAPID_PRIVATE_KEY: ${{{{ secrets.VAPID_PRIVATE_KEY }}}}
           WEB_APP_URL: {web_app_url(repo)}
           TEST_PUSH: ${{{{ inputs.test_push }}}}
+          IMPORT_WISHLISTS: ${{{{ inputs.import_wishlists }}}}
+          STEAM_PROFILE: ${{{{ secrets.STEAM_PROFILE }}}}
+          GOG_PROFILE: ${{{{ secrets.GOG_PROFILE }}}}
         run: |
-          if [ "$TEST_PUSH" = "true" ]; then python app.py --test-push; else python app.py --check; fi
+          if [ "$TEST_PUSH" = "true" ]; then python app.py --test-push; exit 0; fi
+          if [ "$IMPORT_WISHLISTS" = "true" ]; then python app.py --import; fi
+          python app.py --check
       - name: Save prices
         run: |
           git config user.name "github-actions[bot]"
@@ -240,6 +249,17 @@ jobs:
 
 def set_schedule(repo, hours):
     put_file(repo, WORKFLOW, workflow_yaml(hours, repo).encode(), f"Check prices every {hours} hour(s)")
+
+
+def set_import_profiles(repo, steam_profile, gog_profile):
+    """Store wishlist profiles as encrypted secrets so the cloud can import them (the repo is public).
+    Returns which stores are set up."""
+    enabled = []
+    for store, name, value in (("steam", "STEAM_PROFILE", steam_profile), ("gog", "GOG_PROFILE", gog_profile)):
+        if value and value.strip():
+            _gh("secret", "set", name, "--repo", repo, input_text=value.strip())
+            enabled.append(store)
+    return enabled
 
 
 def set_topic(repo, topic):

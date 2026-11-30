@@ -31,8 +31,11 @@ LOG_FILE = os.path.join(DATA_DIR, "check.log")
 
 SUBSCRIBERS_FILE = os.path.join(DATA_DIR, "subscribers.json")  # phones that turned on web app notifications
 
-# Shared settings go to GitHub (the repo is public, so nothing personal here)
-SHARED_SETTINGS = {"country": "GB", "check_hours": 4}
+IMPORT_FILE = os.path.join(DATA_DIR, "import.json")  # result of the last wishlist import run on GitHub
+
+# Shared settings go to GitHub (the repo is public, so nothing personal here).
+# cloud_imports lists which stores the cloud can import ("steam", "gog"); the profiles themselves are secrets.
+SHARED_SETTINGS = {"country": "GB", "check_hours": 4, "cloud_imports": []}
 LOCAL_SETTINGS = {"desktop_enabled": True, "phone_enabled": False, "ntfy_topic": "",
                   "ntfy_server": "https://ntfy.sh", "github_repo": "", "steam_profile": "", "gog_profile": ""}
 # "pending" holds a store link added from the phone web app; the next price check fills in the details

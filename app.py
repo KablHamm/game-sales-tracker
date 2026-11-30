@@ -99,6 +99,42 @@ def import_gog(profile):
     return {"wishlist_size": total, "added": added, "already": len(found) - len(new)}
 
 
+def sync_import_profiles():
+    """Let the cloud import too: send the saved Steam/GOG profiles to GitHub as secrets."""
+    repo = cloud_repo()
+    if not repo:
+        return
+    s = tracker.load()["settings"]
+    try:
+        enabled = github_sync.set_import_profiles(repo, s.get("steam_profile"), s.get("gog_profile"))
+    except Exception as e:
+        tracker.log(f"ERROR saving import profiles to GitHub: {e}")
+        return
+    with tracker.editing() as d:
+        d["settings"]["cloud_imports"] = enabled
+
+
+def cloud_import():
+    """Run on GitHub when you tap Import on the phone. Profiles come from secrets; the result file is
+    public, so any profile name is scrubbed out of error messages."""
+    result = {"at": tracker.now_iso()}
+    for store, env, fn in (("steam", "STEAM_PROFILE", import_steam), ("gog", "GOG_PROFILE", import_gog)):
+        profile = os.environ.get(env, "").strip()
+        if not profile:
+            continue
+        try:
+            r = fn(profile)
+            result[store] = {k: r[k] for k in ("wishlist_size", "added", "already")}
+        except Exception as e:
+            msg = str(e)
+            for part in re.split(r"[/:?#=&]+", profile):
+                if len(part) > 2 and part.lower() not in ("https", "http", "www.gog.com", "steamcommunity.com", "id", "profiles"):
+                    msg = msg.replace(part, "your profile")
+            result[store] = {"error": msg}
+    tracker._write(tracker.IMPORT_FILE, result)
+    return result
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "GameSalesTracker/1.0"
 
@@ -212,10 +248,12 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/api/import-steam":
             res = import_steam(b["profile"])
+            sync_import_profiles()
             return {**state(), "result": res}
 
         if path == "/api/import-gog":
             res = import_gog(b["profile"])
+            sync_import_profiles()
             return {**state(), "result": res}
 
         if path == "/api/settings":
@@ -334,6 +372,14 @@ def main(argv):
         errors = tracker.send_web_push("🎮 Wishlist notifications are on!",
                                        "You'll get an alert like this when a game hits your price.", None)
         print("Test push sent." if not errors else f"Problems: {errors}")
+    elif "--import" in argv:  # run by the cloud workflow when you tap Import on the phone
+        r = cloud_import()
+        print("Import:", {k: v for k, v in r.items() if k != "at"})
+    elif "--sync-imports" in argv:
+        sync_import_profiles()
+        if cloud_repo():
+            github_sync.push_wishlist(cloud_repo())  # upload now; this process exits straight after
+        print("Cloud imports set up for:", tracker.load()["settings"]["cloud_imports"])
     elif "--web-app" in argv:
         repo = cloud_repo()
         if not repo:

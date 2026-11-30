@@ -9,6 +9,10 @@ on:
         description: "Only send a test notification to phones"
         type: boolean
         default: false
+      import_wishlists:
+        description: "Import Steam and GOG wishlists first"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,8 +38,13 @@ jobs:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           WEB_APP_URL: https://kablhamm.github.io/game-sales-tracker/
           TEST_PUSH: ${{ inputs.test_push }}
+          IMPORT_WISHLISTS: ${{ inputs.import_wishlists }}
+          STEAM_PROFILE: ${{ secrets.STEAM_PROFILE }}
+          GOG_PROFILE: ${{ secrets.GOG_PROFILE }}
         run: |
-          if [ "$TEST_PUSH" = "true" ]; then python app.py --test-push; else python app.py --check; fi
+          if [ "$TEST_PUSH" = "true" ]; then python app.py --test-push; exit 0; fi
+          if [ "$IMPORT_WISHLISTS" = "true" ]; then python app.py --import; fi
+          python app.py --check
       - name: Save prices
         run: |
           git config user.name "github-actions[bot]"
