@@ -1,16 +1,17 @@
 {
- "last_check": "2026-12-01T22:45:47+00:00",
+ "last_check": "2026-12-02T21:40:48+00:00",
  "meta": {
   "giveaways_seen": [
    3716,
    3852,
-   3857
+   3857,
+   3866
   ],
-  "last_digest": "2026-12-01T22:45:47+00:00"
+  "last_digest": "2026-12-02T21:40:48+00:00"
  },
  "prices": {
   "steam:209100": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -46,7 +47,7 @@
    "itad_id": "018d937f-20f2-7248-ae6f-f2e86883c2a4"
   },
   "steam:221040": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.98,
    "base_price": 15.98,
    "discount": 0,
@@ -92,7 +93,7 @@
    "itad_id": "018d937e-fd75-7351-be7d-a0be822b98a1"
   },
   "steam:227380": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.5,
    "base_price": 8.5,
    "discount": 0,
@@ -138,7 +139,7 @@
    "itad_id": "018d937f-1f46-7086-bcd3-cd18fadad41b"
   },
   "steam:252490": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 34.99,
    "base_price": 34.99,
    "discount": 0,
@@ -198,7 +199,7 @@
    "itad_id": "018d937f-060f-705e-b364-8c5bba4d62f6"
   },
   "steam:268910": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 14.99,
    "base_price": 14.99,
    "discount": 0,
@@ -288,7 +289,7 @@
    "itad_id": "018d937e-ffba-7200-8bc4-99eccd424fa1"
   },
   "steam:288470": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.09,
    "base_price": 26.99,
    "discount": 70,
@@ -359,7 +360,7 @@
    "itad_id": "018d937f-0c8a-7023-9e85-caef8d0f1ff8"
   },
   "steam:304240": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.98,
    "base_price": 15.98,
    "discount": 0,
@@ -435,7 +436,7 @@
    "itad_id": "018d937f-1e98-7204-9325-3e3295ce44c9"
   },
   "steam:332800": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 5.79,
    "base_price": 5.79,
    "discount": 0,
@@ -481,7 +482,7 @@
    "itad_id": "018d937f-2d25-7220-b33a-b6dcadf900c6"
   },
   "steam:339340": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.98,
    "base_price": 15.98,
    "discount": 0,
@@ -567,7 +568,7 @@
    "itad_id": "018d937e-f85f-70cb-9323-8554024f67c2"
   },
   "steam:354140": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 5.79,
    "base_price": 5.79,
    "discount": 0,
@@ -613,7 +614,7 @@
    "itad_id": "018d937f-2ecf-7080-bf93-0753531088ef"
   },
   "steam:388090": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 5.79,
    "base_price": 5.79,
    "discount": 0,
@@ -718,7 +719,7 @@
    "itad_id": "018d937f-2072-73fb-bb97-ac720e17b5e0"
   },
   "steam:418370": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.98,
    "base_price": 15.98,
    "discount": 0,
@@ -798,7 +799,7 @@
    "itad_id": "018d937e-fa07-73ce-a8ee-b9fa1e674392"
   },
   "steam:433100": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 13.99,
    "base_price": 13.99,
    "discount": 0,
@@ -875,7 +876,7 @@
    "itad_id": "018d937f-3275-7222-9d51-0da4ab078286"
   },
   "steam:506610": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 5.79,
    "base_price": 5.79,
    "discount": 0,
@@ -921,7 +922,7 @@
    "itad_id": "018d937f-102c-7176-b6e6-e66a8626674c"
   },
   "steam:598730": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 14.99,
    "base_price": 14.99,
    "discount": 0,
@@ -957,7 +958,7 @@
    "itad_id": "018d937f-30c4-70fe-acb8-53e6f866cd4b"
   },
   "steam:638990": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.49,
    "base_price": 15.49,
    "discount": 0,
@@ -1016,7 +1017,7 @@
    "itad_id": "018d937f-1e98-7204-9325-3e3299ee55dd"
   },
   "steam:643620": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 10.99,
    "base_price": 10.99,
    "discount": 0,
@@ -1066,7 +1067,7 @@
    "itad_id": "018d937f-2437-723b-ab49-0e0e42ad7803"
   },
   "steam:653530": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -1134,7 +1135,7 @@
    "itad_id": "018d937f-19bc-708a-8ae0-2eb4e68c4865"
   },
   "steam:720620": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 19.49,
    "base_price": 19.49,
    "discount": 0,
@@ -1170,7 +1171,7 @@
    "itad_id": "018d937f-3ea6-7376-991b-38663af924aa"
   },
   "steam:742300": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.98,
    "base_price": 24.98,
    "discount": 0,
@@ -1248,16 +1249,20 @@
    "itad_id": "018d937f-17d7-7081-9f63-85bf75b75d40"
   },
   "steam:750130": {
-   "checked": "2026-12-01T22:45:47+00:00",
-   "price": 34.7,
+   "checked": "2026-12-02T21:40:48+00:00",
+   "price": 5.2,
    "base_price": 34.7,
-   "discount": 0,
+   "discount": 85,
    "currency": "GBP",
-   "lowest": 34.7,
+   "lowest": 5.2,
    "history": [
     [
      "2026-11-30",
      34.7
+    ],
+    [
+     "2026-12-02",
+     5.2
     ]
    ],
    "notified_price": null,
@@ -1285,11 +1290,11 @@
    },
    "alts_checked": "2026-11-30T20:01:29+00:00",
    "best": {
-    "store": "gog",
-    "price": 5.19,
-    "url": "https://www.gog.com/en/game/the_sinking_city_remastered",
+    "store": "steam",
+    "price": 5.2,
+    "url": "https://store.steampowered.com/app/750130/",
     "discount": 85,
-    "base_price": 34.79
+    "base_price": 34.7
    },
    "alts_version": 2,
    "gamepass": [],
@@ -1302,7 +1307,7 @@
    "itad_id": "0196c8df-9263-7134-9b4c-8667165f302c"
   },
   "steam:763890": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 19.49,
    "base_price": 19.49,
    "discount": 0,
@@ -1370,7 +1375,7 @@
    "itad_id": "018d937f-15d9-7086-9fe8-2e72efbc6e3c"
   },
   "steam:813230": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 20.99,
    "base_price": 20.99,
    "discount": 0,
@@ -1416,7 +1421,7 @@
    "itad_id": "018d937f-6140-7026-95d4-1dfca6fd8599"
   },
   "steam:846470": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.37,
    "base_price": 16.75,
    "discount": 50,
@@ -1484,16 +1489,20 @@
    "itad_id": "019e66ad-7bcb-732e-bb8c-5800aeab92f1"
   },
   "steam:921570": {
-   "checked": "2026-12-01T22:45:47+00:00",
-   "price": 14.99,
+   "checked": "2026-12-02T21:40:48+00:00",
+   "price": 49.99,
    "base_price": 49.99,
-   "discount": 70,
+   "discount": 0,
    "currency": "GBP",
    "lowest": 14.99,
    "history": [
     [
      "2026-11-30",
      14.99
+    ],
+    [
+     "2026-12-02",
+     49.99
     ]
    ],
    "notified_price": null,
@@ -1542,9 +1551,9 @@
    },
    "alts_checked": "2026-11-30T20:01:30+00:00",
    "best": {
-    "store": "steam",
+    "store": "xbox",
     "price": 14.99,
-    "url": "https://store.steampowered.com/app/921570/",
+    "url": "https://www.xbox.com/en-GB/games/store/octopath-traveler/9N9606CC950J",
     "discount": 70,
     "base_price": 49.99
    },
@@ -1561,7 +1570,7 @@
    "itad_id": "018d937f-07e9-7041-8d73-511c3bb2c94f"
   },
   "steam:1147860": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 20.99,
    "base_price": 20.99,
    "discount": 0,
@@ -1597,7 +1606,7 @@
    "itad_id": "018d937f-3854-725d-88ed-4c178361521c"
   },
   "steam:1170570": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -1641,7 +1650,7 @@
    "itad_id": "018d958a-a249-734c-bcda-9105f30c9e94"
   },
   "steam:1245560": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 21.99,
    "base_price": 21.99,
    "discount": 0,
@@ -1653,7 +1662,7 @@
      21.99
     ]
    ],
-   "notified_price": null,
+   "notified_price": 10.49,
    "alts": {
     "gog": null,
     "xbox": {
@@ -1701,7 +1710,7 @@
    "itad_id": "018d937f-4217-72ca-b8ff-d10cbd96d6f5"
   },
   "steam:1262560": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 3.59,
    "base_price": 17.99,
    "discount": 80,
@@ -1737,7 +1746,7 @@
    "itad_id": "018d937e-f521-7381-80d7-e4aeb216f1e0"
   },
   "steam:1299460": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 9.74,
    "base_price": 19.49,
    "discount": 50,
@@ -1806,7 +1815,7 @@
    "itad_id": "018ff4c4-e754-70fe-8a34-769902b69090"
   },
   "steam:1326470": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -1842,7 +1851,7 @@
    "itad_id": "018d937f-615e-70be-9403-5384464c6f1f"
   },
   "steam:1382070": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 19.99,
    "base_price": 19.99,
    "discount": 0,
@@ -1928,7 +1937,7 @@
    "itad_id": "018d937f-694e-707e-aa51-e9230816771b"
   },
   "steam:1386750": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 17.99,
    "base_price": 17.99,
    "discount": 0,
@@ -1940,7 +1949,7 @@
      17.99
     ]
    ],
-   "notified_price": null,
+   "notified_price": 8.99,
    "alts": {
     "gog": {
      "store_id": "1250926668",
@@ -1972,7 +1981,7 @@
    "itad_id": "018d937f-528d-735d-83a5-397c5c9084a5"
   },
   "steam:1395520": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -2044,7 +2053,7 @@
    "itad_id": "0195a504-1a31-70b7-8fb3-259128e5bc06"
   },
   "steam:1478500": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -2080,7 +2089,7 @@
    "itad_id": "018d937f-79bd-73aa-8546-5b4cc8823aa8"
   },
   "steam:1559720": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -2099,7 +2108,7 @@
    "itad_id": "019170f2-454d-7235-892b-4e61f93bacb7"
   },
   "steam:1569580": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -2180,7 +2189,7 @@
    "itad_id": "018d937f-4f0d-70a3-a226-913f086b70d6"
   },
   "steam:1574310": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -2216,7 +2225,7 @@
    "itad_id": "018d937f-4ef0-70ed-9ecb-6472910ac04f"
   },
   "steam:1593030": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 20.99,
    "base_price": 20.99,
    "discount": 0,
@@ -2283,7 +2292,7 @@
    "itad_id": "018d937f-50c5-71d1-a970-bda9d84dccdf"
   },
   "steam:1620730": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 13.49,
    "base_price": 44.99,
    "discount": 70,
@@ -2372,7 +2381,7 @@
    "itad_id": "018d937f-5f0f-72e7-8396-d941e2fbbca3"
   },
   "steam:1641660": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 10.79,
    "base_price": 26.99,
    "discount": 60,
@@ -2384,7 +2393,7 @@
      10.79
     ]
    ],
-   "notified_price": null,
+   "notified_price": 10.79,
    "best": {
     "store": "steam",
     "price": 10.79,
@@ -2418,7 +2427,7 @@
    "itad_id": "018d937f-5c6e-7106-b82d-50a42e12d3ed"
   },
   "steam:1663850": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.25,
    "base_price": 21.76,
    "discount": 25,
@@ -2498,7 +2507,7 @@
    "itad_id": "018d958a-8acf-734f-9c52-fd33176922f3"
   },
   "steam:1670870": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 29.99,
    "base_price": 29.99,
    "discount": 0,
@@ -2552,7 +2561,7 @@
    "itad_id": "018d937f-524f-7039-bc33-487aa7927036"
   },
   "steam:1709880": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -2610,7 +2619,7 @@
    "itad_id": "018d937f-50e6-705d-b0c8-eb6885235732"
   },
   "steam:1715590": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -2626,7 +2635,7 @@
      16.75
     ]
    ],
-   "notified_price": null,
+   "notified_price": 6.69,
    "best": {
     "store": "gog",
     "price": 6.69,
@@ -2668,7 +2677,7 @@
    "itad_id": "018d937f-69db-727d-afc5-1ab9705e6bbb"
   },
   "steam:1718460": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -2714,7 +2723,7 @@
    "itad_id": "019589ce-c404-7167-9303-55ee7389f476"
   },
   "steam:1721060": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 34.99,
    "base_price": 34.99,
    "discount": 0,
@@ -2782,7 +2791,7 @@
    "itad_id": "0194b788-7b67-738d-87fb-075d1656ceae"
   },
   "steam:1729740": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -2828,7 +2837,7 @@
    "itad_id": "018d937f-6182-7185-b7c8-cfed07ea7b82"
   },
   "steam:1750030": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 5.75,
    "base_price": 12.79,
    "discount": 55,
@@ -2906,7 +2915,7 @@
    "itad_id": "018d937f-69f2-7039-9723-221d800a6409"
   },
   "steam:1757350": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -2935,7 +2944,7 @@
    "itad_id": "018d937f-71d9-7159-ad78-c5ff72aba124"
   },
   "steam:1771110": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 17.47,
    "base_price": 34.86,
    "discount": 50,
@@ -2971,7 +2980,7 @@
    "itad_id": "01939860-397e-7152-9bcb-e3ca51cebc42"
   },
   "steam:1805570": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 4.29,
    "base_price": 4.29,
    "discount": 0,
@@ -3007,7 +3016,7 @@
    "itad_id": "018d97a0-df82-7110-9baf-dea31a7546c9"
   },
   "steam:1867240": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 36.99,
    "base_price": 36.99,
    "discount": 0,
@@ -3021,10 +3030,10 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "fanatical",
-    "price": 31.44,
-    "url": "https://itad.link/01a06c51-c1a6-72d6-ad23-0abfdaeeb5f1/?app=87950r",
-    "discount": 15,
+    "store": "steam",
+    "price": 36.99,
+    "url": "https://store.steampowered.com/app/1867240/",
+    "discount": 0,
     "base_price": 36.99
    },
    "alts": {
@@ -3045,9 +3054,9 @@
      "title": null,
      "url": "https://itad.link/01a06c51-c1a6-72d6-ad23-0abfdaeeb5f1/?app=87950r",
      "via": "itad",
-     "price": 31.44,
+     "price": 36.99,
      "base_price": 36.99,
-     "discount": 15,
+     "discount": 0,
      "currency": "GBP"
     },
     "gmg": {
@@ -3085,7 +3094,7 @@
    "itad_id": "019c2e51-aaf0-70fc-9e1f-c33902d49a85"
   },
   "steam:1875580": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 17.75,
    "base_price": 17.75,
    "discount": 0,
@@ -3153,7 +3162,7 @@
    "itad_id": "018d937f-6193-709d-abb2-957fdc658a5c"
   },
   "steam:1888930": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 49.99,
    "base_price": 49.99,
    "discount": 0,
@@ -3171,10 +3180,10 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "fanatical",
-    "price": 22.49,
-    "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af97701ef55/?app=87950r",
-    "discount": 55,
+    "store": "steam",
+    "price": 49.99,
+    "url": "https://store.steampowered.com/app/1888930/",
+    "discount": 0,
     "base_price": 49.99
    },
    "alts": {
@@ -3185,9 +3194,9 @@
      "title": null,
      "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af97701ef55/?app=87950r",
      "via": "itad",
-     "price": 22.49,
+     "price": 49.99,
      "base_price": 49.99,
-     "discount": 55,
+     "discount": 0,
      "currency": "GBP"
     },
     "gmg": {
@@ -3195,9 +3204,9 @@
      "title": null,
      "url": "https://itad.link/018d9386-89c4-71dd-b17f-8af96e2b48b2/?app=87950r",
      "via": "itad",
-     "price": 25.0,
+     "price": 49.99,
      "base_price": 49.99,
-     "discount": 50,
+     "discount": 0,
      "currency": "GBP"
     },
     "humble": {
@@ -3225,7 +3234,7 @@
    "itad_id": "018d937f-679e-7276-b6f1-e59da609dd4b"
   },
   "steam:1902960": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 35.89,
    "base_price": 35.89,
    "discount": 0,
@@ -3296,7 +3305,7 @@
    "itad_id": "018d937f-79bd-73aa-8546-5b4ccb499301"
   },
   "steam:1904480": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 20.99,
    "base_price": 20.99,
    "discount": 0,
@@ -3368,7 +3377,7 @@
    "itad_id": "019561e5-7116-70c8-b3a5-17784f3421d8"
   },
   "steam:1959280": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -3387,7 +3396,7 @@
    "itad_id": "018d937f-733a-72ec-b317-967aea1556d0"
   },
   "steam:2008920": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 19.99,
    "base_price": 19.99,
    "discount": 0,
@@ -3399,7 +3408,7 @@
      19.99
     ]
    ],
-   "notified_price": null,
+   "notified_price": 8.0,
    "best": {
     "store": "gmg",
     "price": 8.0,
@@ -3437,7 +3446,7 @@
    "itad_id": "018d937f-63a8-711f-85a8-c34ab38c6596"
   },
   "steam:2017940": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -3456,7 +3465,7 @@
    "itad_id": "018d937f-79bd-73aa-8546-5b4cc20f847d"
   },
   "steam:2054970": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 34.99,
    "base_price": 34.99,
    "discount": 0,
@@ -3534,7 +3543,7 @@
    "itad_id": "018d937f-6ee2-70f6-940c-6212ac15c400"
   },
   "steam:2059670": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.37,
    "base_price": 16.75,
    "discount": 50,
@@ -3602,7 +3611,7 @@
    "itad_id": "018d937f-662e-73b0-bebb-5bd11750bbcd"
   },
   "steam:2067820": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.99,
    "base_price": 16.99,
    "discount": 0,
@@ -3648,7 +3657,7 @@
    "itad_id": "018d97b7-65f8-73e9-9a32-3d8252ddeccb"
   },
   "steam:2092840": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -3734,7 +3743,7 @@
    "itad_id": "01912c48-5219-708c-9c7e-0b7e1d3c0c1d"
   },
   "steam:2093920": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 10.38,
    "base_price": 16.75,
    "discount": 38,
@@ -3770,7 +3779,7 @@
    "itad_id": "018d937f-6f0c-70f5-9467-15fec90a8d21"
   },
   "steam:2109300": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 7.99,
    "base_price": 7.99,
    "discount": 0,
@@ -3848,7 +3857,7 @@
    }
   },
   "steam:2123640": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 14.29,
    "base_price": 14.29,
    "discount": 0,
@@ -3902,7 +3911,7 @@
    "itad_id": "018d937f-6efd-7314-8c9b-e83bff3f3d0c"
   },
   "steam:2157210": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.09,
    "base_price": 13.49,
    "discount": 40,
@@ -3956,7 +3965,7 @@
    "itad_id": "018d937f-701c-72a1-aae2-5ea431ceed3e"
   },
   "steam:2170190": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 11.99,
    "base_price": 11.99,
    "discount": 0,
@@ -4016,7 +4025,7 @@
    }
   },
   "steam:2193600": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -4035,7 +4044,7 @@
    "itad_id": "018d937f-6ef3-7304-b90f-6271e6e8915b"
   },
   "steam:2235430": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -4072,7 +4081,7 @@
    "itad_id": "018d937f-6ef6-73c9-aeec-1b15c364fc70"
   },
   "steam:2254950": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -4109,7 +4118,7 @@
    "itad_id": "01911484-96ba-71d8-b63c-754cdb617b69"
   },
   "steam:2255370": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 39.99,
    "base_price": 39.99,
    "discount": 0,
@@ -4155,7 +4164,7 @@
    "itad_id": "01917129-5eec-712c-a36f-db55b5e73ae4"
   },
   "steam:2286600": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -4209,7 +4218,7 @@
    "itad_id": "018fae9a-a37d-7055-a284-bbc55172ef0d"
   },
   "steam:2296380": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 19.99,
    "base_price": 19.99,
    "discount": 0,
@@ -4268,7 +4277,7 @@
    "itad_id": "018d937f-7832-7131-9105-0dac2b3b18df"
   },
   "steam:2308630": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 12.79,
    "base_price": 12.79,
    "discount": 0,
@@ -4304,7 +4313,7 @@
    "itad_id": "018fe243-761b-73ad-9744-088f38a6d57d"
   },
   "steam:2333000": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 21.99,
    "base_price": 21.99,
    "discount": 0,
@@ -4382,7 +4391,7 @@
    "itad_id": "01901795-f5e3-7393-adba-57b49d60701a"
   },
   "steam:2366980": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 7.99,
    "base_price": 15.99,
    "discount": 50,
@@ -4394,7 +4403,7 @@
      7.99
     ]
    ],
-   "notified_price": null,
+   "notified_price": 7.99,
    "best": {
     "store": "steam",
     "price": 7.99,
@@ -4428,7 +4437,7 @@
    "itad_id": "018d937f-7464-72c3-9c1e-00e574002383"
   },
   "steam:2381520": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -4447,7 +4456,7 @@
    "itad_id": "018d937f-6ee4-73f5-858c-2fde3766a620"
   },
   "steam:2406770": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 29.5,
    "base_price": 29.5,
    "discount": 0,
@@ -4483,7 +4492,7 @@
    "itad_id": "018d937f-6ff1-733e-8c1d-7de69d1fd2b9"
   },
   "steam:2414270": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 11.24,
    "base_price": 44.99,
    "discount": 75,
@@ -4495,7 +4504,7 @@
      11.24
     ]
    ],
-   "notified_price": null,
+   "notified_price": 11.24,
    "best": {
     "store": "steam",
     "price": 11.24,
@@ -4533,9 +4542,9 @@
      "title": null,
      "url": "https://itad.link/01a06da7-d3ba-70d2-9626-dd56b781a43f/?app=87950r",
      "via": "itad",
-     "price": 11.25,
+     "price": 44.99,
      "base_price": 44.99,
-     "discount": 75,
+     "discount": 0,
      "currency": "GBP"
     }
    },
@@ -4552,7 +4561,7 @@
    "itad_id": "019276f2-1688-703a-a172-ba41a5a0bcfe"
   },
   "steam:2416450": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -4620,7 +4629,7 @@
    "itad_id": "019398c3-d6e6-7085-a03d-b0e04aba35ee"
   },
   "steam:2448570": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.99,
    "base_price": 8.99,
    "discount": 0,
@@ -4664,7 +4673,7 @@
    "itad_id": "01a1acde-7092-71f3-8229-aec93e4daf7a"
   },
   "steam:2464280": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -4750,7 +4759,7 @@
    "itad_id": "018d937f-7469-73b3-bed8-6a5f16ca630b"
   },
   "steam:2524850": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -4831,7 +4840,7 @@
    "itad_id": "0198c354-3c4a-7252-a7bb-4f11f4cc2c6d"
   },
   "steam:2582320": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -4912,7 +4921,7 @@
    "itad_id": "018ffe28-a2a3-7289-be83-a0d27c09b77b"
   },
   "steam:2592160": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 19.99,
    "base_price": 24.99,
    "discount": 20,
@@ -4958,7 +4967,7 @@
    "itad_id": "018d937f-1eb6-7316-914d-e5d9505ed817"
   },
   "steam:2600920": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -4995,7 +5004,7 @@
    "itad_id": "019aeb1c-d80f-7140-a853-6727a73a3e6b"
   },
   "steam:2604490": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 26.49,
    "base_price": 26.49,
    "discount": 0,
@@ -5049,23 +5058,27 @@
    "itad_id": "0195b4fd-bad4-7054-bf6b-78a2099bdbb1"
   },
   "steam:2624870": {
-   "checked": "2026-12-01T22:45:47+00:00",
-   "price": 22.74,
+   "checked": "2026-12-02T21:40:48+00:00",
+   "price": 34.99,
    "base_price": 34.99,
-   "discount": 35,
+   "discount": 0,
    "currency": "GBP",
    "lowest": 22.74,
    "history": [
     [
      "2026-11-30",
      22.74
+    ],
+    [
+     "2026-12-02",
+     34.99
     ]
    ],
    "notified_price": null,
    "best": {
-    "store": "steam",
+    "store": "gmg",
     "price": 22.74,
-    "url": "https://store.steampowered.com/app/2624870/",
+    "url": "https://itad.link/019be0d7-58fa-7083-9402-db7074612094/?app=87950r",
     "discount": 35,
     "base_price": 34.99
    },
@@ -5118,7 +5131,7 @@
    "itad_id": "019bdc9e-9e6f-70a3-9576-790110e103ff"
   },
   "steam:2653790": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 3.39,
    "base_price": 3.39,
    "discount": 0,
@@ -5164,7 +5177,7 @@
    "itad_id": "018d937f-784c-732f-932c-11bb08ef0756"
   },
   "steam:2660530": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 4.59,
    "base_price": 4.59,
    "discount": 0,
@@ -5196,7 +5209,7 @@
    "itad_id": "018d937f-798b-7380-ae70-1d052d8f6cf0"
   },
   "steam:2701800": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 12.79,
    "base_price": 12.79,
    "discount": 0,
@@ -5254,7 +5267,7 @@
    "itad_id": "018d937f-3d1f-70f6-aa6c-9b3e9bcf902e"
   },
   "steam:2737300": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 7.99,
    "base_price": 7.99,
    "discount": 0,
@@ -5290,7 +5303,7 @@
    "itad_id": "018d9808-8728-71df-b769-1ae9186582c2"
   },
   "steam:2825880": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -5304,10 +5317,10 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "gog",
-    "price": 10.05,
-    "url": "https://www.gog.com/en/game/death_howl",
-    "discount": 40,
+    "store": "fanatical",
+    "price": 7.62,
+    "url": "https://itad.link/019b03ae-e9dd-717b-8538-801f4626560f/?app=87950r",
+    "discount": 55,
     "base_price": 16.75
    },
    "gamepass": [
@@ -5340,9 +5353,9 @@
      "title": null,
      "url": "https://itad.link/019b03ae-e9dd-717b-8538-801f4626560f/?app=87950r",
      "via": "itad",
-     "price": 13.4,
+     "price": 7.62,
      "base_price": 16.75,
-     "discount": 20,
+     "discount": 55,
      "currency": "GBP"
     },
     "gmg": {
@@ -5379,7 +5392,7 @@
    "itad_id": "01947493-0d58-71b4-93e8-e9c202a8745c"
   },
   "steam:2833010": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -5421,7 +5434,7 @@
    "itad_id": "01969d4e-8ebd-7094-aed3-47c3a8706bac"
   },
   "steam:2863640": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.99,
    "base_price": 24.99,
    "discount": 0,
@@ -5465,7 +5478,7 @@
    "itad_id": "018d937f-577e-71a0-ad53-619eec0c8533"
   },
   "steam:2924520": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -5502,7 +5515,7 @@
    "itad_id": "019b103c-0171-7214-b3dd-3d4bc02dcf2a"
   },
   "steam:2924540": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -5531,7 +5544,7 @@
    "itad_id": "019ea34b-e14a-7147-80c8-df061ef5b8a1"
   },
   "steam:2929250": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 22.49,
    "base_price": 22.49,
    "discount": 0,
@@ -5703,7 +5716,7 @@
    "itad_id": "01959185-ba9e-738b-86c4-2104497fb9f8"
   },
   "steam:2968040": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 22.99,
    "base_price": 22.99,
    "discount": 0,
@@ -5745,7 +5758,7 @@
    "itad_id": "018f5d47-a7e6-7210-9185-4cf9dbba652e"
   },
   "steam:3035120": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.99,
    "base_price": 8.99,
    "discount": 0,
@@ -5789,7 +5802,7 @@
    "itad_id": "0194b75c-917d-7166-9620-dfe832ba0135"
   },
   "steam:3050900": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 41.99,
    "base_price": 41.99,
    "discount": 0,
@@ -5835,7 +5848,7 @@
    "itad_id": "0198b553-c308-72fb-b989-8c8d6530a0d3"
   },
   "steam:3110760": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 22.49,
    "base_price": 22.49,
    "discount": 0,
@@ -5871,7 +5884,7 @@
    "itad_id": "019131c1-1ce9-7107-989c-fca1906f53bc"
   },
   "steam:3130400": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -5931,7 +5944,7 @@
    "itad_id": "01927be3-d718-72f6-a540-ad4d3f067463"
   },
   "steam:3195440": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 15.99,
    "base_price": 15.99,
    "discount": 0,
@@ -5967,24 +5980,28 @@
    "itad_id": "0192059a-d4f2-7399-99b0-02eb81733368"
   },
   "steam:3264170": {
-   "checked": "2026-12-01T22:45:47+00:00",
-   "price": 4.25,
+   "checked": "2026-12-02T21:40:48+00:00",
+   "price": 8.5,
    "base_price": 8.5,
-   "discount": 50,
+   "discount": 0,
    "currency": "GBP",
    "lowest": 4.25,
    "history": [
     [
      "2026-11-30",
      4.25
+    ],
+    [
+     "2026-12-02",
+     8.5
     ]
    ],
    "notified_price": null,
    "best": {
     "store": "steam",
-    "price": 4.25,
+    "price": 8.5,
     "url": "https://store.steampowered.com/app/3264170/",
-    "discount": 50,
+    "discount": 0,
     "base_price": 8.5
    },
    "gamepass": [],
@@ -6003,7 +6020,7 @@
    "itad_id": "019505ca-1bfc-73f8-bc35-2f2171a3e033"
   },
   "steam:3265700": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.99,
    "base_price": 8.99,
    "discount": 0,
@@ -6052,7 +6069,7 @@
    "itad_id": "019aa27c-3c16-73ce-a025-dfe0f9a2f7c7"
   },
   "steam:3266110": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -6071,7 +6088,7 @@
    "itad_id": "019330e0-4d88-72b4-8b53-e1c14bb9af99"
   },
   "steam:3280350": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 69.99,
    "base_price": 69.99,
    "discount": 0,
@@ -6089,10 +6106,10 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "fanatical",
-    "price": 42.34,
-    "url": "https://itad.link/019c674f-b805-727e-852f-a7d2461084d7/?app=87950r",
-    "discount": 40,
+    "store": "steam",
+    "price": 69.99,
+    "url": "https://store.steampowered.com/app/3280350/",
+    "discount": 0,
     "base_price": 69.99
    },
    "gamepass": [],
@@ -6104,9 +6121,9 @@
      "title": null,
      "url": "https://itad.link/019c674f-b805-727e-852f-a7d2461084d7/?app=87950r",
      "via": "itad",
-     "price": 42.34,
+     "price": 69.99,
      "base_price": 69.99,
-     "discount": 40,
+     "discount": 0,
      "currency": "GBP"
     },
     "gmg": {
@@ -6114,9 +6131,9 @@
      "title": null,
      "url": "https://itad.link/019c569b-9e50-7061-97bf-59b1776b4b7d/?app=87950r",
      "via": "itad",
-     "price": 46.89,
+     "price": 69.99,
      "base_price": 69.99,
-     "discount": 33,
+     "discount": 0,
      "currency": "GBP"
     },
     "humble": {
@@ -6143,7 +6160,7 @@
    "itad_id": "019c5415-b335-70b0-8977-4be74e816e5f"
   },
   "steam:3311740": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 2.49,
    "base_price": 2.49,
    "discount": 0,
@@ -6189,7 +6206,7 @@
    "itad_id": "019325f1-273c-7109-88eb-601afd28a245"
   },
   "steam:3321460": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 54.99,
    "base_price": 54.99,
    "discount": 0,
@@ -6249,7 +6266,7 @@
    "itad_id": "0193bdcf-1855-7393-b63c-438691e3ff14"
   },
   "steam:3357650": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 49.99,
    "base_price": 49.99,
    "discount": 0,
@@ -6327,7 +6344,7 @@
    "itad_id": "01973dd3-e247-712c-aaee-acff181a3175"
   },
   "steam:3392380": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 4.29,
    "base_price": 4.29,
    "discount": 0,
@@ -6359,7 +6376,7 @@
    "itad_id": "0193b244-201a-7152-ab66-1a533c4dc3c3"
   },
   "steam:3414580": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 14.49,
    "base_price": 14.49,
    "discount": 0,
@@ -6403,7 +6420,7 @@
    "itad_id": "0194cc56-248f-726f-84ea-0eb7b490c475"
   },
   "steam:3419520": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 11.04,
    "base_price": 16.99,
    "discount": 35,
@@ -6475,7 +6492,7 @@
    "itad_id": "01946255-f0b2-7265-897a-dea6e3ba5bd4"
   },
   "steam:3462190": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -6494,7 +6511,7 @@
    "itad_id": "01959452-65db-73d1-9a53-5f1c773dfc09"
   },
   "steam:3526710": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 6.99,
    "base_price": 6.99,
    "discount": 0,
@@ -6544,7 +6561,7 @@
    "itad_id": "0198f623-b004-726c-a527-79d5adaa3412"
   },
   "steam:3558670": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 49.99,
    "base_price": 49.99,
    "discount": 0,
@@ -6590,7 +6607,7 @@
    "itad_id": "019b108e-67bf-7325-86d7-86d238d4f9d0"
   },
   "steam:3636770": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 7.99,
    "base_price": 7.99,
    "discount": 0,
@@ -6634,7 +6651,7 @@
    "itad_id": "019687b4-a186-7148-ab3f-a9b7278076fb"
   },
   "steam:3669870": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 47.99,
    "base_price": 59.99,
    "discount": 20,
@@ -6711,7 +6728,7 @@
    "itad_id": "019b1065-1cb5-734b-86a1-a67493dbc0c4"
   },
   "steam:3712080": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 10.25,
    "base_price": 10.25,
    "discount": 0,
@@ -6747,7 +6764,7 @@
    "itad_id": "019b24ac-4967-7393-a5d7-9e3024a2031b"
   },
   "steam:3749580": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -6766,7 +6783,7 @@
    "itad_id": "0198c36f-a904-718c-8132-46fd347957df"
   },
   "steam:3751260": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 47.99,
    "base_price": 59.99,
    "discount": 20,
@@ -6781,9 +6798,9 @@
    "notified_price": null,
    "best": {
     "store": "fanatical",
-    "price": 43.19,
+    "price": 42.59,
     "url": "https://itad.link/019ddeef-77e9-7031-ae09-5bf9a5aa64fd/?app=87950r",
-    "discount": 28,
+    "discount": 29,
     "base_price": 59.99
    },
    "gamepass": [],
@@ -6813,9 +6830,9 @@
      "title": null,
      "url": "https://itad.link/019ddeef-77e9-7031-ae09-5bf9a5aa64fd/?app=87950r",
      "via": "itad",
-     "price": 43.19,
+     "price": 42.59,
      "base_price": 59.99,
-     "discount": 28,
+     "discount": 29,
      "currency": "GBP"
     },
     "gmg": {
@@ -6843,7 +6860,7 @@
    "itad_id": "019750fa-a19b-70f6-a48e-63dc66f0b167"
   },
   "steam:3768760": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 29.99,
    "base_price": 59.99,
    "discount": 50,
@@ -6903,7 +6920,7 @@
    "itad_id": "01973cf5-c00c-72ad-bc30-2d24c94799f6"
   },
   "steam:3784030": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.39,
    "base_price": 11.99,
    "discount": 30,
@@ -6962,7 +6979,7 @@
    "itad_id": "0198a881-ae59-72d0-af72-12fa29846c72"
   },
   "steam:3812600": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 14.99,
    "base_price": 14.99,
    "discount": 0,
@@ -7021,7 +7038,7 @@
    "itad_id": "019b04d1-4c4a-7306-933c-2017be8fa5a2"
   },
   "steam:3816030": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 22.49,
    "base_price": 22.49,
    "discount": 0,
@@ -7063,7 +7080,7 @@
    "itad_id": "0197b1b2-f09a-70a4-b436-df789d50463d"
   },
   "steam:3840050": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 14.99,
    "base_price": 14.99,
    "discount": 0,
@@ -7132,7 +7149,7 @@
    }
   },
   "steam:3856460": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 10.23,
    "base_price": 12.79,
    "discount": 20,
@@ -7168,7 +7185,7 @@
    "itad_id": "019d07be-f4a2-73bb-848e-cdbb6c1de56e"
   },
   "steam:3895110": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -7197,7 +7214,7 @@
    "itad_id": "0198a989-174c-702c-936a-14800503738b"
   },
   "steam:3934250": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 49.99,
    "base_price": 49.99,
    "discount": 0,
@@ -7265,7 +7282,7 @@
    "itad_id": "019d2522-c14c-73e5-9e45-e96002722455"
   },
   "steam:3966890": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 16.75,
    "base_price": 16.75,
    "discount": 0,
@@ -7301,7 +7318,7 @@
    "itad_id": "019b127f-2b85-7264-b579-9c1335b98b28"
   },
   "steam:4025980": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -7320,7 +7337,7 @@
    "itad_id": "019af629-e08c-73b0-b0ec-8c3056cd5a39"
   },
   "steam:4080030": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 8.5,
    "base_price": 8.5,
    "discount": 0,
@@ -7356,7 +7373,7 @@
    "itad_id": "019b2e0f-8f1b-73a7-8a25-a95b802ce99b"
   },
   "steam:4137920": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 6.69,
    "base_price": 6.69,
    "discount": 0,
@@ -7392,7 +7409,7 @@
    "itad_id": "019a3ea7-fb88-73e7-88f9-2113edd92f5a"
   },
   "steam:4165870": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 85.0,
    "base_price": 85.0,
    "discount": 0,
@@ -7424,7 +7441,7 @@
    "itad_id": "018d937f-1f5b-7133-8d77-3df4d9101035"
   },
   "steam:4165890": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 889.0,
    "base_price": 889.0,
    "discount": 0,
@@ -7456,7 +7473,7 @@
    "itad_id": "019a7f21-4eb9-7346-92a8-f11445a0e2df"
   },
   "steam:4165910": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 879.0,
    "base_price": 879.0,
    "discount": 0,
@@ -7488,7 +7505,7 @@
    "itad_id": "019a7f21-4ebb-70ca-bfc8-cc1710d7dbf2"
   },
   "steam:4231820": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 24.98,
    "base_price": 24.98,
    "discount": 0,
@@ -7502,9 +7519,9 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "fanatical",
-    "price": 18.73,
-    "url": "https://itad.link/01a13dbc-5015-70c4-9f56-21bb1055e4ef/?app=87950r",
+    "store": "gmg",
+    "price": 18.74,
+    "url": "https://itad.link/019ed622-f4cc-73a8-8b9e-8787d0dc84ca/?app=87950r",
     "discount": 25,
     "base_price": 24.98
    },
@@ -7527,9 +7544,9 @@
      "title": null,
      "url": "https://itad.link/01a13dbc-5015-70c4-9f56-21bb1055e4ef/?app=87950r",
      "via": "itad",
-     "price": 18.73,
+     "price": 24.98,
      "base_price": 24.98,
-     "discount": 25,
+     "discount": 0,
      "currency": "GBP"
     },
     "gmg": {
@@ -7566,7 +7583,7 @@
    "itad_id": "019c5431-0ec5-732f-8ec3-06dd5622983e"
   },
   "steam:4554250": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -7585,7 +7602,7 @@
    "itad_id": "019d8c66-858a-71ff-84fc-4ebfd76a12a1"
   },
   "steam:4687500": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -7614,7 +7631,7 @@
    "itad_id": "019e99da-e405-7102-b4f3-7271db8c549e"
   },
   "steam:4824610": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -7705,7 +7722,7 @@
    "itad_id": "01a06d41-e168-72ca-bcab-56b5f4a600bd"
   },
   "steam:5217270": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -7724,7 +7741,7 @@
    "itad_id": "01a1c983-f182-7389-9a1e-5d8ad002d70e"
   },
   "steam:5359820": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": null,
    "base_price": null,
    "discount": 0,
@@ -7743,7 +7760,7 @@
    "itad_id": "01a1a111-7ac1-7021-bcd4-cd08b527344f"
   },
   "gog:1988049753": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 2.79,
    "base_price": 3.99,
    "discount": 30,
@@ -7779,7 +7796,7 @@
    "itad_id": "018d937f-4207-7394-b31b-e6c177ff281e"
   },
   "gog:1451150270": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 39.99,
    "base_price": 39.99,
    "discount": 0,
@@ -7797,10 +7814,10 @@
    ],
    "notified_price": null,
    "best": {
-    "store": "gmg",
-    "price": 13.2,
-    "url": "https://itad.link/018d9386-ec0a-705a-9d23-73f7128efd96/?app=87950r",
-    "discount": 67,
+    "store": "gog",
+    "price": 39.99,
+    "url": "https://www.gog.com/en/game/uncharted_legacy_of_thieves_collection",
+    "discount": 0,
     "base_price": 39.99
    },
    "gamepass": [],
@@ -7820,9 +7837,9 @@
      "title": null,
      "url": "https://itad.link/018d9386-ec0a-705a-9d23-73f71cf8c466/?app=87950r",
      "via": "itad",
-     "price": 13.49,
+     "price": 44.99,
      "base_price": 44.99,
-     "discount": 70,
+     "discount": 0,
      "currency": "GBP"
     },
     "gmg": {
@@ -7830,9 +7847,9 @@
      "title": null,
      "url": "https://itad.link/018d9386-ec0a-705a-9d23-73f7128efd96/?app=87950r",
      "via": "itad",
-     "price": 13.2,
+     "price": 39.99,
      "base_price": 39.99,
-     "discount": 67,
+     "discount": 0,
      "currency": "GBP"
     },
     "humble": {
@@ -7859,7 +7876,7 @@
    "itad_id": "018d937f-5db0-7313-92ff-cb1b3cda02cf"
   },
   "xbox:C0N22P73QZ60": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 25.79,
    "base_price": 25.79,
    "discount": 0,
@@ -7919,7 +7936,7 @@
    "itad_id": "018d937e-fef7-7274-bbce-e7d155c3d2d1"
   },
   "xbox:9N8FQ28Z6QX3": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 41.99,
    "base_price": 69.99,
    "discount": 40,
@@ -8006,7 +8023,7 @@
    "itad_id": "018d937f-7b13-7325-845c-6f7e319f1a5a"
   },
   "xbox:BSRKCPSS0QTD": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 9.99,
    "base_price": 9.99,
    "discount": 0,
@@ -8038,7 +8055,7 @@
    "itad_id": "018d937f-40a0-705c-bfd8-4f8fbc10a6ea"
   },
   "gog:1923260625": {
-   "checked": "2026-12-01T22:45:47+00:00",
+   "checked": "2026-12-02T21:40:48+00:00",
    "price": 9.99,
    "base_price": 19.99,
    "discount": 50,

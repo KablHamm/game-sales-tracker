@@ -1,14 +1,6 @@
 {
  "subscriptions": [
   {
-   "endpoint": "https://fcm.googleapis.com/fcm/send/eOhNPrhdFjs:APA91bG6WUVdalLGhCWckpCt51a02MYSudXBoieWeA-_VO5xsICUfrvAwtpn7fP4M561ud5RL30cWM75i3eYnnnupXN5DQ4Tc2p1NenUmdbBeG30pllzrabel6Iv53fPdL61FpDa3DEI",
-   "keys": {
-    "p256dh": "BB0BAFbkXZyaZuoNBAjMYJB20sKjw7QB7zQ0YyNW2qL_nclKf8wy1gozOGr8TMqMw5a0_aSdg5h-CiD_dZzd0lg",
-    "auth": "M_bjF15DyoU5B7VdvgIGbA"
-   },
-   "added": "2026-12-02T18:24:40.884Z"
-  },
-  {
    "endpoint": "https://fcm.googleapis.com/fcm/send/d0ebAV7dTHo:APA91bFhLxY1ErZTee8vaQvcg3DhBVkJ3BzfFRKoVJOE9aXQ-ze9yRkyHFLSE8WZHx2toShZJOcm7PS1eJrv8Psfo9qBO63DtGGLN8jETBjqzmqbhZENy6C5DCv7WRYsO7Ss8SAbv6cw",
    "keys": {
     "p256dh": "BLxI85G5u44mSHKx8dwxAM-aa3kCswehDTU0rHG37HIHUlW5nmcR0HnbDIsLViqpeQEGem-rojqiIoBwJTPvEL4",
