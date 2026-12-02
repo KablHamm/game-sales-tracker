@@ -220,24 +220,28 @@ class Handler(BaseHTTPRequestHandler):
             return state()
 
         if path == "/api/bulk-target":
-            # scope: "none" (games without a target), "all", or a list of keys; pct: number or "low" (best-ever discount)
+            # scope: "none" (games without a target), "better" (no target, or the new one is a deeper saving
+            # than the current target), "all", or a list of keys; pct: number or "low" (each game's best-ever discount)
             scope, pct, changed = b.get("scope", "none"), b.get("pct"), 0
             keys = set(b.get("keys") or [])
             with tracker.editing() as d:
                 for g in d["games"]:
                     if g.get("bought") or g.get("pending"):
                         continue
-                    if scope == "none" and (g.get("target") is not None or g.get("target_pct")):
+                    has_target = g.get("target") is not None or bool(g.get("target_pct"))
+                    if scope == "none" and has_target:
                         continue
                     if scope == "keys" and g["key"] not in keys:
                         continue
-                    if pct == "low":
-                        low = (g.get("low") or {}).get("pct")
-                        if not low:
-                            continue
-                        g["target_pct"] = low
-                    else:
-                        g["target_pct"] = _pct(pct)
+                    new_pct = (g.get("low") or {}).get("pct") if pct == "low" else _pct(pct)
+                    if not new_pct:
+                        continue
+                    if scope == "better" and has_target:
+                        current = tracker.effective_target(g)
+                        candidate = tracker.effective_target({**g, "target": None, "target_pct": new_pct})
+                        if current is None or candidate is None or candidate >= current - 0.005:
+                            continue  # what you set is already as good or better
+                    g["target_pct"] = new_pct
                     g["target"], g["notified_price"] = None, None
                     changed += 1
             return {**state(pull=False), "result": {"changed": changed}}

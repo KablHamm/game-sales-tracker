@@ -257,7 +257,8 @@ details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
     <h3>🎯 Set targets for lots of games</h3>
     <p class="small muted">Alert when games are discounted by at least this much.</p>
     <div class="row small" style="margin-bottom:8px">
-      <select id="bulkScope"><option value="none">Games with no target</option><option value="all">All games</option></select>
+      <select id="bulkScope"><option value="better">No target, or a better deal than my target</option>
+        <option value="none">Games with no target</option><option value="all">All games (replace my targets)</option></select>
       <span>at</span>
       <input type="number" id="bulkPct" value="50" min="1" max="99" step="1" inputmode="numeric" style="width:70px">
       <span>% off</span>
@@ -880,14 +881,21 @@ $("list").addEventListener("click", e => {
 async function bulkTargets(useLow) {
   const scope = $("bulkScope").value, pct = Math.round(parseFloat($("bulkPct").value));
   if (!useLow && (isNaN(pct) || pct < 1 || pct > 99)) throw new Error("Enter a percentage from 1 to 99");
-  const lows = Object.fromEntries(games.filter(g => g.low && g.low.pct).map(g => [g.key, g.low.pct]));
+  const byKey = Object.fromEntries(games.map(g => [g.key, g]));  // prices live in games (the saved list has none)
   let n = 0;
   await mutate("data/wishlist.json", d => {
     n = 0;
     for (const g of d.games || []) {
-      if (g.bought || g.pending || (scope === "none" && (g.target != null || g.target_pct))) continue;
-      const p = useLow ? lows[g.key] : pct;
+      const has = g.target != null || !!g.target_pct;
+      if (g.bought || g.pending || (scope === "none" && has)) continue;
+      const full = byKey[g.key] || g;
+      const p = useLow ? (full.low && full.low.pct) : pct;
       if (!p) continue;
+      if (scope === "better" && has) {  // only replace a target when the new one is a deeper saving
+        const current = effTarget({...full, target: g.target, target_pct: g.target_pct});
+        const candidate = effTarget({...full, target: null, target_pct: p});
+        if (current == null || candidate == null || candidate >= current - 0.005) continue;
+      }
       g.target_pct = p; g.target = null; n++;
     }
   }, useLow ? "Set targets to each game's best-ever discount" : `Set targets to ${pct}% off`);

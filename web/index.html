@@ -154,7 +154,8 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
     </div>
     <div class="settings" style="margin-top:12px">
       <strong>🎯 Set targets for lots of games:</strong>
-      <select id="bulkScope"><option value="none">Games with no target</option><option value="all">All games</option></select>
+      <select id="bulkScope"><option value="better">Games with no target, or where it's a better deal than my target</option>
+        <option value="none">Games with no target</option><option value="all">All games (replace my targets)</option></select>
       <label>at <input type="number" id="bulkPct" value="50" min="1" max="99" style="width:64px"> % off</label>
       <button class="primary" id="bulkApply">Apply</button>
       <button id="bulkLow">Use each game's best-ever discount</button>
