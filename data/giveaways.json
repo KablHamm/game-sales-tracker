@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-02T21:40:48+00:00",
+ "updated": "2026-12-04T01:09:53+00:00",
  "giveaways": [
+  {
+   "id": 3869,
+   "title": "Strange Antiquities",
+   "worth": "$17.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-10 23:59:00",
+   "url": "https://www.gamerpower.com/open/strange-antiquities-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b119210cd1c2.jpg"
+  },
+  {
+   "id": 3825,
+   "title": "MAFIA HOTEL",
+   "worth": "$1.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-07 23:59:00",
+   "url": "https://www.gamerpower.com/open/mafia-hotel-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6add376bc36a0.jpg"
+  },
   {
    "id": 3866,
    "title": "Overclocked: A History of Violence",
@@ -9,24 +27,6 @@
    "end_date": "2026-12-05 23:59:00",
    "url": "https://www.gamerpower.com/open/overclocked-a-history-of-violence-gog-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b1025ea2cb90.jpg"
-  },
-  {
-   "id": 3857,
-   "title": "Bread and Fred",
-   "worth": "$14.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-03 23:59:00",
-   "url": "https://www.gamerpower.com/open/bread-and-fred-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b0857f437cbd.jpg"
-  },
-  {
-   "id": 3852,
-   "title": "Contractor: The Clean Up Part 2",
-   "worth": "$4.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-02 23:59:00",
-   "url": "https://www.gamerpower.com/open/contractor-the-clean-up-part-2-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6afc554f06761.jpg"
   },
   {
    "id": 3716,
