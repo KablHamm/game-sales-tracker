@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-07T08:26:34+00:00",
+ "updated": "2026-12-08T02:12:57+00:00",
  "giveaways": [
+  {
+   "id": 3874,
+   "title": "Zi",
+   "worth": "$8.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-14 23:59:00",
+   "url": "https://www.gamerpower.com/open/zi-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b16def33d391.jpg"
+  },
+  {
+   "id": 3873,
+   "title": "Julai",
+   "worth": "$8.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-14 23:59:00",
+   "url": "https://www.gamerpower.com/open/julai-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b16dd6860538.jpg"
+  },
   {
    "id": 3869,
    "title": "Strange Antiquities",
@@ -9,15 +27,6 @@
    "end_date": "2026-12-10 23:59:00",
    "url": "https://www.gamerpower.com/open/strange-antiquities-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b119210cd1c2.jpg"
-  },
-  {
-   "id": 3825,
-   "title": "MAFIA HOTEL",
-   "worth": "$1.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-07 23:59:00",
-   "url": "https://www.gamerpower.com/open/mafia-hotel-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6add376bc36a0.jpg"
   },
   {
    "id": 3716,
