@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-09T17:59:02+00:00",
+ "updated": "2026-12-10T08:53:33+00:00",
  "giveaways": [
+  {
+   "id": 3877,
+   "title": "PInlody Midnight Gold",
+   "worth": "$4.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2027-01-09 23:59:00",
+   "url": "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b1a077733ee3.jpg"
+  },
+  {
+   "id": 3876,
+   "title": "Wondering Heart",
+   "worth": "$4.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2027-01-09 23:59:00",
+   "url": "https://www.gamerpower.com/open/wondering-heart-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg"
+  },
+  {
+   "id": 1302,
+   "title": "Call of Juarez: Gunslinger",
+   "worth": "$14.99",
+   "platforms": "PC, Steam",
+   "end_date": "2026-12-11 23:59:00",
+   "url": "https://www.gamerpower.com/open/call-of-juarez-gunslinger",
+   "image": "https://www.gamerpower.com/offers/1b/61b24798b4c85.jpg"
+  },
   {
    "id": 3874,
    "title": "Zi",
