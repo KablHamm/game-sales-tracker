@@ -2319,6 +2319,16 @@
    "bought": null,
    "bought_reason": null,
    "source": null
+  },
+  {
+   "key": "steam:3065800",
+   "store": "steam",
+   "store_id": "3065800",
+   "title": "Marathon",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3065800/header.jpg",
+   "url": "https://store.steampowered.com/app/3065800/",
+   "target": null,
+   "added": "2026-12-11T19:07:12.006Z"
   }
  ]
 }
