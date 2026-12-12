@@ -581,17 +581,61 @@ function keyBytes(b64) {
   return Uint8Array.from(s, c => c.charCodeAt(0));
 }
 async function currentSub() { return swReg ? swReg.pushManager.getSubscription() : null; }
+// Shared with the service worker (sw.js) so it can re-register this phone if Chrome renews its subscription
+function idb(op, key, value) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open("wishlist", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("kv");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction("kv", op === "get" ? "readonly" : "readwrite");
+      const req = op === "get" ? tx.objectStore("kv").get(key) : tx.objectStore("kv").put(value, key);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    };
+  }).catch(() => null);
+}
+const wantsNotifs = () => store.get("wl_notif") === "1" || !!store.get("wl_endpoint");
+// Make sure this phone is on the price check's list whenever notifications should be on. Fixes the case where
+// Chrome renewed the subscription (or the price check dropped it) while the app was closed.
+let syncing = null;
+async function syncSubscription() {
+  if (syncing || !token || !swReg || !pushSupported() || !wantsNotifs() || Notification.permission !== "granted") return;
+  syncing = (async () => {
+    let sub = await currentSub();
+    if (!sub) sub = await swReg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(CFG.vapidPublicKey)});
+    const j = sub.toJSON(), old = store.get("wl_endpoint");
+    const listed = ((await readData("data/subscribers.json")).subscriptions || []).some(s => s.endpoint === j.endpoint);
+    if (!listed) {
+      await mutate("data/subscribers.json", d => {
+        d.subscriptions = (d.subscriptions || []).filter(s => s.endpoint !== j.endpoint && s.endpoint !== old);
+        d.subscriptions.push({endpoint: j.endpoint, keys: j.keys, added: new Date().toISOString()});
+      }, "Re-register a phone for notifications");
+    }
+    store.set("wl_endpoint", j.endpoint); store.set("wl_notif", "1"); idb("put", "endpoint", j.endpoint);
+    renderNotif();
+  })().catch(() => {}).finally(() => { syncing = null; });
+  return syncing;
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncSubscription(); });
 async function renderNotif() {
   if (!pushSupported()) {
     $("notifText").textContent = "This browser can't receive notifications from web apps. Open this page in Chrome.";
     $("notifOn").hidden = $("notifTest").hidden = $("notifOff").hidden = true; $("settingsDot").hidden = true; return;
   }
   const sub = await currentSub();
-  const on = !!sub && Notification.permission === "granted" && store.get("wl_endpoint") === sub.endpoint;
+  const on = !!sub && Notification.permission === "granted" && wantsNotifs();
+  const blockedByChrome = wantsNotifs() && Notification.permission !== "granted";
   $("settingsDot").hidden = !token || on;  // red dot on ⚙️: connected but notifications are off
   $("notifPill").textContent = on ? "On" : "Off"; $("notifPill").className = "pill " + (on ? "on" : "off");
   $("notifOn").hidden = on; $("notifTest").hidden = $("notifOff").hidden = !on;
-  $("notifText").textContent = Notification.permission === "denied"
+  const installed = matchMedia("(display-mode: standalone)").matches;
+  $("notifText").textContent = blockedByChrome
+    ? "Chrome has switched off notifications for Wishlist. Chrome does this automatically to sites it thinks you don't use much. " +
+      (Notification.permission === "denied" ? "To allow them again: in Chrome, tap the icon left of the address, then Permissions > Notifications > Allow, then tap Turn on below. "
+                                            : "Tap Turn on below to allow them again. ") +
+      (installed ? "" : "Installing Wishlist (⋮ > Add to Home screen) helps stop Chrome doing this.")
+    : Notification.permission === "denied"
     ? "Notifications are blocked for this site. In Chrome, tap the icon left of the address, then Permissions > Notifications > Allow."
     : on ? "You'll get an alert here when a game hits your price, even when this page is closed."
     : token ? "Get an alert on this phone when a game hits your price." : "Connect to GitHub first (below).";
@@ -607,7 +651,7 @@ async function turnOn() {
     d.subscriptions = (d.subscriptions || []).filter(s => s.endpoint !== j.endpoint);
     d.subscriptions.push({endpoint: j.endpoint, keys: j.keys, added: new Date().toISOString()});
   }, "Turn on notifications for a phone");
-  store.set("wl_endpoint", j.endpoint);
+  store.set("wl_endpoint", j.endpoint); store.set("wl_notif", "1"); idb("put", "endpoint", j.endpoint);
   await renderNotif();
   toast("Notifications on! Tap \"Send a test\" to try it.");
 }
@@ -618,7 +662,7 @@ async function turnOff() {
     d.subscriptions = (d.subscriptions || []).filter(s => s.endpoint !== endpoint);
   }, "Turn off notifications for a phone");
   if (sub) await sub.unsubscribe();
-  store.set("wl_endpoint", null);
+  store.set("wl_endpoint", null); store.set("wl_notif", null);
   await renderNotif(); toast("Notifications off on this phone");
 }
 
@@ -651,14 +695,14 @@ $("connectForm").addEventListener("submit", e => {
       else token = null;
       throw err;
     }
-    store.set("wl_token", token);
+    store.set("wl_token", token); idb("put", "token", token);
     $("tokenInput").value = ""; $("connectDlg").close();
     await load(); toast("Connected! Now turn on notifications.");
   });
 });
 $("disconnectBtn").onclick = () => {
   if (!confirm("Remove the GitHub key from this phone? Notifications that are on stay on.")) return;
-  token = null; store.set("wl_token", null); render();
+  token = null; store.set("wl_token", null); idb("put", "token", null); render();
 };
 
 // ---------------------------------------------------------------- actions
@@ -946,7 +990,9 @@ $("sort").onchange = () => { store.set("wl_sort", $("sort").value); render(); };
       try { BRANCH = (await gh("GET", `/repos/${CFG.repo}`)).default_branch || BRANCH; }
       catch (e) { if (e.status === 401) { token = null; store.set("wl_token", null); toast("Your GitHub key expired. Connect again.", true); } }
     }
+    idb("put", "token", token || null);  // lets the background script re-register this phone if Chrome renews it
     await load();
+    syncSubscription();
   } catch (e) {
     $("list").innerHTML = `<div class="empty">Couldn't load your wishlist (${esc(e.message)}). Pull down or tap ↻ to retry.</div>`;
   }

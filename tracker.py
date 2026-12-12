@@ -684,7 +684,8 @@ def send_web_push(title, body, url):
             current = _read(SUBSCRIBERS_FILE)
             current["subscriptions"] = [s for s in current.get("subscriptions", []) if s["endpoint"] not in expired]
             _write(SUBSCRIBERS_FILE, current)
-        log(f"Removed {len(expired)} phone(s) that turned notifications off")
+        reasons = "; ".join(getattr(notify.web_push, "last_expired_reasons", []) or []) or "no details"
+        log(f"Removed {len(expired)} phone(s) the push service no longer accepts ({reasons})")
     log(f"Web push: sent to {sent} phone(s)")
     return errors
 

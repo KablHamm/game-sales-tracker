@@ -75,7 +75,7 @@ def web_push(subscriptions, title, body, url, vapid_private_key, app_url):
     # VAPID "sub" must be a contact: an https origin (no path) is allowed and avoids publishing an email
     parts = urllib.parse.urlsplit(app_url or "https://github.com")
     contact = f"https://{parts.hostname}"
-    sent, expired, errors = 0, set(), []
+    sent, expired, errors, errors_detail = 0, set(), [], []
     for sub in subscriptions:
         try:
             webpush(subscription_info={"endpoint": sub["endpoint"], "keys": sub["keys"]}, data=payload,
@@ -84,8 +84,15 @@ def web_push(subscriptions, title, body, url, vapid_private_key, app_url):
             sent += 1
         except WebPushException as e:
             status = getattr(e.response, "status_code", None)
-            if status in (404, 410):  # that phone unsubscribed or reinstalled the browser
+            reason = ""
+            try:
+                reason = (e.response.text or "").strip().replace("\n", " ")[:160]
+            except Exception:
+                pass
+            if status in (404, 410):  # the push service says this subscription no longer exists
                 expired.add(sub["endpoint"])
+                errors_detail.append(f"{status} {reason}".strip())
             else:
-                errors.append(f"Web push: {status or e}")
+                errors.append(f"Web push: {status or e} {reason}".strip())
+    web_push.last_expired_reasons = errors_detail
     return sent, expired, errors
