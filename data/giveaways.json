@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-17T15:09:34+00:00",
+ "updated": "2026-12-17T20:37:12+00:00",
  "giveaways": [
+  {
+   "id": 3889,
+   "title": "The Dark Meadow (Mobile)",
+   "worth": "$5.99",
+   "platforms": "Epic Games Store, Android, iOS",
+   "end_date": "2026-12-24 23:59:00",
+   "url": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b24205b9fe59.jpg"
+  },
+  {
+   "id": 3888,
+   "title": "My Time at Sandrock",
+   "worth": "$39.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-18 23:59:00",
+   "url": "https://www.gamerpower.com/open/my-time-at-sandrock-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b24080c80934.jpg"
+  },
   {
    "id": 3887,
    "title": "Courier of the Dead",
@@ -18,15 +36,6 @@
    "end_date": "2026-12-31 23:59:00",
    "url": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg"
-  },
-  {
-   "id": 3879,
-   "title": "Skull and Bones Deluxe Edition",
-   "worth": "$39.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-17 23:59:00",
-   "url": "https://www.gamerpower.com/open/skull-and-bones-deluxe-edition-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b1acda17369a.jpg"
   },
   {
    "id": 3877,
