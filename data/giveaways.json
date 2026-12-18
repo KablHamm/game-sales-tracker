@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-18T15:04:48+00:00",
+ "updated": "2026-12-18T20:35:35+00:00",
  "giveaways": [
+  {
+   "id": 3896,
+   "title": "Vampire Party",
+   "worth": "$1.99",
+   "platforms": "PC, Steam",
+   "end_date": "2026-12-20 23:59:00",
+   "url": "https://www.gamerpower.com/open/vampire-party-steam-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b256a77eb1bf.jpg"
+  },
+  {
+   "id": 3895,
+   "title": "PlateUp!",
+   "worth": "$19.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-19 23:59:00",
+   "url": "https://www.gamerpower.com/open/plateup-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b255922cf6b2.jpg"
+  },
   {
    "id": 3894,
    "title": "Circle Empires",
@@ -27,15 +45,6 @@
    "end_date": "2026-12-24 23:59:00",
    "url": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b24205b9fe59.jpg"
-  },
-  {
-   "id": 3888,
-   "title": "My Time at Sandrock",
-   "worth": "$39.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-18 23:59:00",
-   "url": "https://www.gamerpower.com/open/my-time-at-sandrock-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b24080c80934.jpg"
   },
   {
    "id": 3887,
