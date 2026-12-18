@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-18T05:31:54+00:00",
+ "updated": "2026-12-18T15:04:48+00:00",
  "giveaways": [
+  {
+   "id": 3894,
+   "title": "Circle Empires",
+   "worth": "$8.99",
+   "platforms": "PC, GOG",
+   "end_date": "2026-12-21 23:59:00",
+   "url": "https://www.gamerpower.com/open/circle-empires-gog-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b253db08cc1f.jpg"
+  },
+  {
+   "id": 2994,
+   "title": "Breathedge",
+   "worth": "$24.99",
+   "platforms": "PC, Steam",
+   "end_date": "2026-12-19 23:59:00",
+   "url": "https://www.gamerpower.com/open/breathedge-steam-key-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6747512096284.jpg"
+  },
   {
    "id": 3889,
    "title": "The Dark Meadow (Mobile)",
