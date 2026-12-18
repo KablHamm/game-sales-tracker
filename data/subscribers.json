@@ -1,12 +1,12 @@
 {
  "subscriptions": [
   {
-   "endpoint": "https://fcm.googleapis.com/fcm/send/cb2FmopE4WM:APA91bHjJ_bolXbvpuBTVR6wZT9U6IWSSlmbEsrI2ZCMS_vlVzfA_O0_y3HMQoLOfWYmpeyxXgdGtPsEg28-BxiCttXQ_jEPWNe8wC1Q9kxfjFj7z741bq3TWRIB0i0sBdWs54cEIY91",
+   "endpoint": "https://fcm.googleapis.com/fcm/send/eQ-Nxe4wsx0:APA91bF0jqwKcrlM42dQGVt25j-i4G_LX0MWWMwSIuzIlXXAQhCExVy8Thjdc1XmqBjDU3dl7-Ix9cXiD_LEcJN9pUeWRb5MGJ3T82Q-gcy8x-nLJZhTp5eeeYdcE9K3XSAB6XtCdvT-",
    "keys": {
-    "p256dh": "BAduU8PTKgJhfswfyFPaG2JKrjNdN_Y4-pVQVtV1G47q1ZL-bn6MfIkz-XzixyBYNfHYzpUArwckU7J4xxsZf1I",
-    "auth": "UL8M4PybUcK-8HsQHMBaww"
+    "p256dh": "BPy4X0DE44nSUG4wTgaSvgX1g3_M25O5pW-olCmZ-_6qYhFb-469MN0BzbKHwjaBfCjUrKQEGpxM77jpvVCJMc0",
+    "auth": "I-fp6xN6cTDw1dyzMHBImw"
    },
-   "added": "2026-12-18T17:31:53.730Z"
+   "added": "2026-12-18T23:18:15.251Z"
   }
  ]
 }
