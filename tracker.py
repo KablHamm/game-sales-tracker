@@ -711,10 +711,27 @@ def send(title, body, url, settings):
             notify.phone(settings["ntfy_topic"], title, body, url, settings.get("ntfy_server"))
         except Exception as e:
             errors.append(f"Phone notification: {e}")
+    send_web_push.last_sent = 0
     errors += send_web_push(title, body, url)
+    if IN_CLOUD:
+        save_to_inbox(title, body, url, delivered=send_web_push.last_sent > 0)
     for e in errors:
         log(f"ERROR {e}")
     return errors
+
+
+INBOX_FILE = os.path.join(DATA_DIR, "alerts.json")  # recent alerts, so the phone app can show any you missed
+INBOX_LIMIT = 60
+
+
+def save_to_inbox(title, body, url, delivered):
+    with locked():
+        inbox = _read(INBOX_FILE)
+        alerts = inbox.get("alerts", [])
+        alerts.insert(0, {"id": f"{int(time.time() * 1000)}-{len(alerts)}", "at": now_iso(), "title": title,
+                          "body": body, "url": url, "delivered": bool(delivered)})
+        inbox["alerts"] = alerts[:INBOX_LIMIT]
+        _write(INBOX_FILE, inbox)
 
 
 def send_web_push(title, body, url):
@@ -725,8 +742,10 @@ def send_web_push(title, body, url):
         return []
     subs = _read(SUBSCRIBERS_FILE).get("subscriptions", [])
     if not subs:
+        log("Web push: no phones have notifications on (saved to the inbox)")
         return []
     sent, expired, errors = notify.web_push(subs, title, body, url, key, os.environ.get("WEB_APP_URL", ""))
+    send_web_push.last_sent = sent
     if expired:
         with locked():
             current = _read(SUBSCRIBERS_FILE)

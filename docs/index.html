@@ -126,6 +126,13 @@ button.link { border: 0; background: none; padding: 0; min-height: 0; color: var
   border-radius: 999px; padding: 6px 14px; font-size: 13px; z-index: 20; transition: transform .15s; }
 /* settings */
 .icon-btn { position: relative; font-size: 17px; line-height: 1; padding: 6px 10px; }
+.count { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px;
+  background: var(--bad); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.inbox { display: flex; flex-direction: column; gap: 8px; max-height: 70vh; overflow: auto; }
+.alert { display: block; text-decoration: none; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.alert.new { border-color: var(--accent); }
+.alert .when { font-size: 12px; color: var(--muted); }
+.alert .missed { font-size: 12px; font-weight: 600; color: var(--warn); }
 .dot { position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--bad); border: 2px solid var(--panel); }
 .set { border-top: 1px solid var(--line); padding: 14px 0 4px; }
 .set h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
@@ -159,6 +166,7 @@ details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
       <div class="sub" id="sub">Loading…</div>
     </div>
     <button class="small" id="refreshBtn" aria-label="Refresh">↻</button>
+    <button class="small icon-btn" id="inboxBtn" aria-label="Alerts inbox">🔔<span class="count" id="inboxCount" hidden></span></button>
     <button class="small icon-btn" id="settingsBtn" aria-label="Settings">⚙️<span class="dot" id="settingsDot" hidden></span></button>
   </header>
 
@@ -237,6 +245,15 @@ details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
   <div class="list" id="list"><div class="empty">Loading your wishlist…</div></div>
 </div>
 
+<dialog id="inboxDlg" aria-labelledby="inboxTitle">
+  <div class="row" style="justify-content:space-between;margin-bottom:6px">
+    <h2 id="inboxTitle" style="margin:0">🔔 Alerts</h2>
+    <button class="small" id="inboxClose" aria-label="Close alerts">✕</button>
+  </div>
+  <p class="small muted" style="margin:0 0 8px">Every alert from the price check, newest first, including any that didn't reach this phone.</p>
+  <div id="inboxList" class="inbox"></div>
+</dialog>
+
 <dialog id="settingsDlg" aria-labelledby="settingsTitle">
   <div class="row" style="justify-content:space-between;margin-bottom:6px">
     <h2 id="settingsTitle" style="margin:0">Settings</h2>
@@ -314,6 +331,26 @@ details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 const API = "https://api.github.com";
 let CFG, BRANCH = "main", token = null, games = [], lastCheck = null, filter = "all", busyPoll = null;
 let settings = {}, lastImport = {}, importing = false;
+
+// ---------------------------------------------------------------- alerts inbox (saved by the cloud check)
+let inbox = [], toldMissed = false;
+const seenAt = () => store.get("wl_inbox_seen") || "";
+function renderInbox() {
+  const fresh = inbox.filter(a => a.at > seenAt());
+  $("inboxCount").hidden = !fresh.length;
+  $("inboxCount").textContent = fresh.length > 9 ? "9+" : fresh.length;
+  $("inboxList").innerHTML = inbox.length ? inbox.map(a => `<a class="alert${a.at > seenAt() ? " new" : ""}" href="${esc(a.url || "./")}" target="_blank" rel="noopener">
+      <div class="when">${esc(when(a.at))}</div>
+      <div><b>${esc(a.title)}</b></div>
+      <div class="small">${esc(a.body)}</div>
+      ${a.delivered ? "" : `<div class="missed">📵 Didn't reach your phone</div>`}</a>`).join("")
+    : `<div class="small muted">No alerts yet.</div>`;
+  const missed = fresh.filter(a => !a.delivered);
+  if (missed.length && !toldMissed) {  // say so once per visit
+    toldMissed = true;
+    setTimeout(() => toast(`You missed ${missed.length} alert${missed.length === 1 ? "" : "s"} while notifications were off. Tap 🔔 to see them.`), 800);
+  }
+}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = (v, cur) => v == null ? "—" : new Intl.NumberFormat("en-GB", {style: "currency", currency: cur || "GBP"}).format(v);
@@ -388,6 +425,7 @@ async function load() {
   const [wl, pr, imp, free] = await Promise.all([readData("data/wishlist.json"), readData("data/prices.json"),
                                                  readData("data/import.json"), readData("data/giveaways.json").catch(() => ({}))]);
   settings = wl.settings || {}; lastImport = imp; freeGames = free.giveaways || [];
+  readData("data/alerts.json").then(a => { inbox = a.alerts || []; renderInbox(); }).catch(() => {});
   const prices = pr.prices || {};
   games = (wl.games || []).map(g => ({...(prices[g.key] || {}), ...g}));
   lastCheck = pr.last_check;
@@ -743,6 +781,14 @@ $("settingsBtn").onclick = () => {
   $("settingsDlg").showModal();
 };
 $("settingsClose").onclick = () => $("settingsDlg").close();
+$("inboxBtn").onclick = () => {
+  renderInbox();  // shows which ones are new, then marks everything as seen
+  $("inboxDlg").showModal();
+  if (inbox.length) store.set("wl_inbox_seen", inbox[0].at);
+  $("inboxCount").hidden = true;
+};
+$("inboxClose").onclick = () => { $("inboxDlg").close(); renderInbox(); };
+$("inboxDlg").addEventListener("click", e => { if (e.target === $("inboxDlg")) { $("inboxDlg").close(); renderInbox(); } });
 $("settingsDlg").addEventListener("click", e => { if (e.target === $("settingsDlg")) $("settingsDlg").close(); });  // tap outside to close
 $("settingsConnect").onclick = () => { $("settingsDlg").close(); openConnect(); };
 
