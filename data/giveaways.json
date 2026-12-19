@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-19T14:16:56+00:00",
+ "updated": "2026-12-19T17:23:08+00:00",
  "giveaways": [
+  {
+   "id": 3899,
+   "title": "1000xRESIST",
+   "worth": "$19.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-20 23:59:00",
+   "url": "https://www.gamerpower.com/open/1000xresist-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b26ab3809a03.jpg"
+  },
   {
    "id": 3896,
    "title": "Vampire Party",
@@ -11,15 +20,6 @@
    "image": "https://www.gamerpower.com/offers/1b/6b256a77eb1bf.jpg"
   },
   {
-   "id": 3895,
-   "title": "PlateUp!",
-   "worth": "$19.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-19 23:59:00",
-   "url": "https://www.gamerpower.com/open/plateup-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b255922cf6b2.jpg"
-  },
-  {
    "id": 3894,
    "title": "Circle Empires",
    "worth": "$8.99",
@@ -27,15 +27,6 @@
    "end_date": "2026-12-21 23:59:00",
    "url": "https://www.gamerpower.com/open/circle-empires-gog-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b253db08cc1f.jpg"
-  },
-  {
-   "id": 2994,
-   "title": "Breathedge",
-   "worth": "$24.99",
-   "platforms": "PC, Steam",
-   "end_date": "2026-12-19 23:59:00",
-   "url": "https://www.gamerpower.com/open/breathedge-steam-key-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6747512096284.jpg"
   },
   {
    "id": 3889,

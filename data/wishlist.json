@@ -23,7 +23,10 @@
    "pending": null,
    "bought": "2026-12-18T17:32:22.178Z",
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:221040",
@@ -38,7 +41,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:227380",
@@ -53,7 +59,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:252490",
@@ -68,7 +77,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:268910",
@@ -83,7 +95,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:288470",
@@ -98,7 +113,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:304240",
@@ -113,7 +131,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:332800",
@@ -128,7 +149,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:339340",
@@ -143,7 +167,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:354140",
@@ -158,7 +185,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:388090",
@@ -173,7 +203,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:405640",
@@ -188,7 +221,10 @@
    "pending": null,
    "bought": "2026-12-02T18:35:33.978Z",
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:418370",
@@ -203,7 +239,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:433100",
@@ -218,7 +257,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:506610",
@@ -233,7 +275,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:598730",
@@ -248,7 +293,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:638990",
@@ -263,7 +311,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:643620",
@@ -278,7 +329,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:653530",
@@ -293,7 +347,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:720620",
@@ -308,7 +365,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:742300",
@@ -323,7 +383,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:750130",
@@ -338,7 +401,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:763890",
@@ -353,7 +419,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:813230",
@@ -368,7 +437,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:846470",
@@ -383,7 +455,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:921570",
@@ -398,7 +473,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1147860",
@@ -413,7 +491,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1170570",
@@ -428,7 +509,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1245560",
@@ -443,7 +527,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1262560",
@@ -458,7 +545,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1299460",
@@ -473,7 +563,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1326470",
@@ -488,7 +581,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1382070",
@@ -503,7 +599,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1386750",
@@ -518,7 +617,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1395520",
@@ -533,7 +635,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1478500",
@@ -548,7 +653,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1559720",
@@ -563,7 +671,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1569580",
@@ -578,7 +689,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1574310",
@@ -593,7 +707,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1593030",
@@ -608,7 +725,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1620730",
@@ -623,7 +743,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1641660",
@@ -638,7 +761,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1663850",
@@ -653,7 +779,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1670870",
@@ -668,7 +797,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1709880",
@@ -683,7 +815,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1715590",
@@ -698,7 +833,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1718460",
@@ -713,7 +851,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1721060",
@@ -728,7 +869,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1729740",
@@ -743,7 +887,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1750030",
@@ -758,7 +905,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1757350",
@@ -773,7 +923,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1771110",
@@ -788,7 +941,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1805570",
@@ -803,7 +959,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1867240",
@@ -818,7 +977,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1875580",
@@ -833,7 +995,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1888930",
@@ -848,7 +1013,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1902960",
@@ -863,7 +1031,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1904480",
@@ -878,7 +1049,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:1959280",
@@ -893,7 +1067,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2008920",
@@ -908,7 +1085,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2017940",
@@ -923,7 +1103,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2054970",
@@ -938,7 +1121,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2059670",
@@ -953,7 +1139,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2067820",
@@ -968,7 +1157,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2092840",
@@ -983,7 +1175,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2093920",
@@ -998,7 +1193,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2109300",
@@ -1013,7 +1211,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2123640",
@@ -1028,7 +1229,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2157210",
@@ -1043,7 +1247,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2170190",
@@ -1058,7 +1265,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2193600",
@@ -1073,7 +1283,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2235430",
@@ -1088,7 +1301,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2254950",
@@ -1103,7 +1319,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2255370",
@@ -1118,7 +1337,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2286600",
@@ -1133,7 +1355,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2296380",
@@ -1148,7 +1373,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2308630",
@@ -1163,7 +1391,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2333000",
@@ -1178,7 +1409,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2366980",
@@ -1193,7 +1427,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2381520",
@@ -1208,7 +1445,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2406770",
@@ -1223,7 +1463,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2414270",
@@ -1238,7 +1481,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2416450",
@@ -1253,7 +1499,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2448570",
@@ -1268,7 +1517,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2464280",
@@ -1283,7 +1535,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2524850",
@@ -1298,7 +1553,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2582320",
@@ -1313,7 +1571,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2592160",
@@ -1328,7 +1589,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2600920",
@@ -1343,7 +1607,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2604490",
@@ -1358,7 +1625,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2624870",
@@ -1373,7 +1643,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2653790",
@@ -1388,7 +1661,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2660530",
@@ -1403,7 +1679,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2701800",
@@ -1418,7 +1697,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2737300",
@@ -1433,7 +1715,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2825880",
@@ -1448,7 +1733,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2833010",
@@ -1463,7 +1751,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2863640",
@@ -1478,7 +1769,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2924520",
@@ -1493,7 +1787,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2924540",
@@ -1508,7 +1805,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2929250",
@@ -1523,7 +1823,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2947440",
@@ -1538,7 +1841,10 @@
    "pending": null,
    "bought": "2026-12-02T18:30:22.046Z",
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:2968040",
@@ -1553,7 +1859,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3035120",
@@ -1568,7 +1877,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3050900",
@@ -1583,7 +1895,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3110760",
@@ -1598,7 +1913,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3130400",
@@ -1613,7 +1931,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3195440",
@@ -1628,7 +1949,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3264170",
@@ -1643,7 +1967,10 @@
    "pending": null,
    "bought": "2026-12-19T13:07:46.261Z",
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3265700",
@@ -1658,7 +1985,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3266110",
@@ -1673,7 +2003,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3280350",
@@ -1688,7 +2021,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3311740",
@@ -1703,7 +2039,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3321460",
@@ -1718,7 +2057,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3357650",
@@ -1733,7 +2075,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3392380",
@@ -1748,7 +2093,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3414580",
@@ -1763,7 +2111,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3419520",
@@ -1778,7 +2129,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3462190",
@@ -1793,7 +2147,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3526710",
@@ -1808,7 +2165,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3558670",
@@ -1823,7 +2183,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3636770",
@@ -1838,7 +2201,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3669870",
@@ -1853,7 +2219,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3712080",
@@ -1868,7 +2237,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3749580",
@@ -1883,7 +2255,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3751260",
@@ -1898,7 +2273,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3768760",
@@ -1913,7 +2291,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3784030",
@@ -1928,7 +2309,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3812600",
@@ -1943,7 +2327,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3816030",
@@ -1958,7 +2345,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3840050",
@@ -1973,7 +2363,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3856460",
@@ -1988,7 +2381,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3895110",
@@ -2003,7 +2399,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3934250",
@@ -2018,7 +2417,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3966890",
@@ -2033,7 +2435,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4025980",
@@ -2048,7 +2453,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4080030",
@@ -2063,7 +2471,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4137920",
@@ -2078,7 +2489,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4165870",
@@ -2093,7 +2507,10 @@
    "pending": null,
    "bought": "2026-12-05T12:38:59.728Z",
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4165890",
@@ -2108,7 +2525,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4165910",
@@ -2123,7 +2543,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4231820",
@@ -2138,7 +2561,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4554250",
@@ -2153,7 +2579,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4687500",
@@ -2168,7 +2597,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:4824610",
@@ -2183,7 +2615,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:5067360",
@@ -2198,7 +2633,10 @@
    "pending": null,
    "bought": "2026-12-02T18:23:09.054Z",
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:5217270",
@@ -2213,7 +2651,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:5359820",
@@ -2228,7 +2669,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "gog:1988049753",
@@ -2243,7 +2687,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "gog:1451150270",
@@ -2258,7 +2705,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "xbox:C0N22P73QZ60",
@@ -2273,7 +2723,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "xbox:9N8FQ28Z6QX3",
@@ -2288,7 +2741,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "xbox:BSRKCPSS0QTD",
@@ -2303,7 +2759,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "gog:1923260625",
@@ -2318,7 +2777,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   },
   {
    "key": "steam:3065800",
@@ -2333,7 +2795,10 @@
    "pending": null,
    "bought": null,
    "bought_reason": null,
-   "source": null
+   "source": null,
+   "kind": null,
+   "dlc_of": null,
+   "parent_title": null
   }
  ]
 }
