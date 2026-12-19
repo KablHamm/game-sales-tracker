@@ -2799,6 +2799,24 @@
    "kind": null,
    "dlc_of": null,
    "parent_title": null
+  },
+  {
+   "key": "steam:4112550",
+   "store": "steam",
+   "store_id": "4112550",
+   "title": "REANIMAL Season Pass",
+   "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4112550/d8e045cabbadb357b3b2e435ede48bf8d5f92c54/header.jpg?t=1797342952",
+   "url": "https://store.steampowered.com/app/4112550/",
+   "target": 50.0,
+   "target_pct": null,
+   "added": "2026-12-19T18:01:25+00:00",
+   "pending": null,
+   "bought": null,
+   "bought_reason": null,
+   "source": null,
+   "kind": "dlc",
+   "dlc_of": "steam:2129530",
+   "parent_title": "REANIMAL"
   }
  ]
 }
