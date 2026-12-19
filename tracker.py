@@ -47,8 +47,9 @@ LOCAL_SETTINGS = {"desktop_enabled": True, "phone_enabled": False, "ntfy_topic":
 # "pending" holds a store link added from the phone web app; the next price check fills in the details
 # target: price target; target_pct: alternative "alert at N% off"; bought: date you marked it bought
 # (or it left an imported wishlist); source: which wishlist import it came from
+# kind: "dlc" for add-ons; dlc_of / parent_title: the game a DLC belongs to
 GAME_FIELDS = ("key", "store", "store_id", "title", "image", "url", "target", "target_pct", "added", "pending",
-               "bought", "bought_reason", "source")
+               "bought", "bought_reason", "source", "kind", "dlc_of", "parent_title")
 HISTORY_LIMIT = 120
 IN_CLOUD = bool(os.environ.get("GITHUB_ACTIONS"))
 
@@ -199,6 +200,10 @@ def apply_price(game, p):
         return
     game.pop("error", None)
     game.update({k: p[k] for k in ("price", "base_price", "discount", "currency")})
+    if p.get("kind") == "dlc":  # the store says it's DLC (e.g. added by link, search or wishlist import)
+        game["store_kind"] = "dlc"
+        if p.get("parent_key"):
+            game["store_parent"] = p["parent_key"]
     price = p["price"]
     if price is None:
         return
@@ -224,6 +229,10 @@ def add_games(entries, target=None):
             g = {"key": key, "store": e["store"], "store_id": str(e["store_id"]), "title": e["title"],
                  "image": e.get("image"), "url": e.get("url"), "target": target, "added": now_iso(),
                  "notified_price": None}
+            if e.get("kind") == "dlc":
+                parent = e.get("dlc_of") or e.get("parent_key")
+                g.update({"kind": "dlc", "dlc_of": parent,
+                          "parent_title": e.get("parent_title") or (existing.get(parent) or {}).get("title")})
             apply_price(g, e)
             data["games"].append(g)
             existing[key] = g
@@ -500,6 +509,7 @@ def check(send_notifications=True, match=True):
             if ext.get("gamepass") is not None:
                 g["gamepass"] = extras.gamepass_for(g, ext["gamepass"])
             g.update(ext.get("lows", {}).get(g["key"], {}))
+            g.update(ext.get("dlc", {}).get(g["key"], {}))
             if it.get("low_gb"):  # IsThereAnyDeal's UK all-time low is better than the US-based estimate
                 g["low"] = {**it["low_gb"], "date": None, "uk": True}
             if is_hit(g):
@@ -543,6 +553,40 @@ def check(send_notifications=True, match=True):
     return {"checked": len(results), "hits": hits, "errors": errors}
 
 
+DLC_PER_RUN = 30
+DLC_REFRESH_DAYS = 7
+
+
+def is_dlc(g):
+    return g.get("kind") == "dlc" or g.get("store_kind") == "dlc"
+
+
+def find_dlc(games, country):
+    """Each game's DLC with prices, so the apps can offer them. Returns {key: {"dlc_list", "dlc_checked"}}."""
+    now = datetime.now().astimezone()
+    due = [g for g in games if not (g.get("pending") or g.get("bought") or is_dlc(g) or not g.get("store_id"))
+           and (not g.get("dlc_checked") or (now - datetime.fromisoformat(g["dlc_checked"])).days >= DLC_REFRESH_DAYS)]
+    out = {}
+    for g in due[:DLC_PER_RUN]:
+        try:
+            if g["store"] == "steam":
+                found = STORES["steam"].dlc_for(g["store_id"], country)
+                time.sleep(1)  # Steam's store API asks for a gentle pace
+            else:
+                found = STORES[g["store"]].dlc_for(g["title"], country)
+        except Exception as e:
+            log(f"DLC lookup paused ({g['store']}): {type(e).__name__}: {e}")
+            if g["store"] == "steam":
+                break
+            continue
+        keep = ("store", "store_id", "title", "image", "url", "price", "base_price", "discount", "currency", "console", "pc")
+        out[g["key"]] = {"dlc_list": [{k: d.get(k) for k in keep if d.get(k) is not None} for d in found[:25]],
+                         "dlc_checked": now.isoformat(timespec="seconds")}
+    if out:
+        log(f"DLC: checked {len(out)} game(s), {sum(len(v['dlc_list']) for v in out.values())} DLC found")
+    return out
+
+
 def gather_extras(snapshot, country):
     """Game Pass lists, all-time lows and free-game giveaways. Each part is optional: if a source is
     down, that part is skipped and the previous values are kept."""
@@ -557,6 +601,10 @@ def gather_extras(snapshot, country):
             + (f" (last problem: {extras.last_error})" if extras.last_error else ""))
     except Exception as e:
         log(f"All-time lows unavailable: {e!r}")
+    try:
+        out["dlc"] = find_dlc(snapshot["games"], country)
+    except Exception as e:
+        log(f"DLC lookups unavailable: {e!r}")
     itad_key = os.environ.get("ITAD_API_KEY", "").strip()
     if itad_key:
         try:

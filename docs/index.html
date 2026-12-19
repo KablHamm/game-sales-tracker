@@ -116,6 +116,10 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
 button.link { border: 0; background: none; padding: 0; min-height: 0; color: var(--accent); text-decoration: underline; font-size: inherit; }
 .card.bought { opacity: .8; }
 .freelist { display: flex; flex-direction: column; gap: 8px; }
+.dlcs { font-size: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.dlcs summary { cursor: pointer; font-weight: 600; }
+.dlc { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.dlc:first-of-type { border-top: 0; }
 .free { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; text-decoration: none; padding: 6px; border: 1px solid var(--line); border-radius: 10px; }
 .free img { width: 96px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; }
 #ptr { position: fixed; top: 0; left: 50%; transform: translate(-50%, -60px); background: var(--panel); border: 1px solid var(--line);
@@ -227,6 +231,7 @@ details.sub > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
     <button data-f="cheaper" data-label="Cheaper elsewhere" aria-pressed="false">Cheaper elsewhere</button>
     <button data-f="none" data-label="No target" aria-pressed="false">No target</button>
     <button data-f="gp" data-label="Game Pass" aria-pressed="false">Game Pass</button>
+    <button data-f="dlc" data-label="DLC" aria-pressed="false">DLC</button>
     <button data-f="bought" data-label="Bought" aria-pressed="false">Bought</button>
   </div>
   <div class="list" id="list"><div class="empty">Loading your wishlist…</div></div>
@@ -429,8 +434,25 @@ function rank(g) {
   return s === "hit" ? -1 : t == null || p == null ? 1e9 : (p - t) / Math.max(t, 1);
 }
 const bestDisc = g => (g.best && g.best.discount) || g.discount || 0;
+const isDlc = g => g.kind === "dlc" || g.store_kind === "dlc";
+function parentTitle(g) {
+  const pk = g.dlc_of || g.store_parent, p = pk && games.find(x => x.key === pk);
+  return (p && p.title) || g.parent_title || "";
+}
+const openDlc = new Set();  // which cards have their DLC list open (kept across redraws)
+function dlcBox(g, editable) {
+  const list = (g.dlc_list || []).filter(d => d && d.store_id);
+  if (isDlc(g) || g.bought || !list.length) return "";
+  const have = new Set(games.map(x => x.key));
+  return `<details class="dlcs" data-dlcfor="${esc(g.key)}"${openDlc.has(g.key) ? " open" : ""}><summary>🧩 DLC (${list.length})</summary>
+    ${list.map((d, i) => `<div class="dlc"><span><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a><br>
+        <span class="muted">${d.price == null ? "No price" : d.price === 0 ? "Free" : money(d.price, d.currency || g.currency)}${d.discount ? ` · -${d.discount}%` : ""}</span></span>
+        ${have.has(`${d.store}:${d.store_id}`) ? `<span class="muted small">✓ On your list</span>`
+          : editable ? `<button class="small" data-adddlc="${esc(g.key)}" data-i="${i}">Add</button>` : ""}</div>`).join("")}</details>`;
+}
 function badges(g) {
   const out = [], d = bestDisc(g), low = g.low;
+  if (isDlc(g)) out.push(`<span class="tag">🧩 DLC${parentTitle(g) ? " for " + esc(parentTitle(g)) : ""}</span>`);
   if (g.gamepass && g.gamepass.length) out.push(`<span class="tag gp">🟩 Game Pass${g.gamepass.includes("console") ? "" : g.gamepass.includes("pc") ? " (PC)" : " (EA Play)"}</span>`);
   if (low && d && d >= low.pct - 1) out.push(`<span class="tag good">🏆 All-time low</span>`);
   else if (g.lowest != null && d && bestP(g) <= g.lowest && (g.history || []).length > 1) out.push(`<span class="tag good">📉 Lowest we've seen</span>`);
@@ -467,7 +489,8 @@ function render() {
   const q = ($("q").value || "").trim().toLowerCase(), sort = $("sort").value;
   const list = games.filter(g => (filter === "bought" ? g.bought : !g.bought) &&
       (filter === "all" || filter === "bought" || (filter === "hit" && statusOf(g).cls === "hit") || (filter === "none" && !hasTarget(g)) ||
-       (filter === "cheaper" && elsewhere(g)) || (filter === "sale" && bestDisc(g) > 0) || (filter === "gp" && g.gamepass && g.gamepass.length)) &&
+       (filter === "cheaper" && elsewhere(g)) || (filter === "sale" && bestDisc(g) > 0) || (filter === "gp" && g.gamepass && g.gamepass.length) ||
+       (filter === "dlc" && isDlc(g))) &&
       (!q || g.title.toLowerCase().includes(q)))
     .sort({
       closest: (a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title),
@@ -479,7 +502,7 @@ function render() {
   for (const b of $("filters").children) {  // counts on the filter chips
     const f = b.dataset.f, n = f === "all" ? active.length : f === "bought" ? games.length - active.length : active.filter(g =>
       (f === "hit" && statusOf(g).cls === "hit") || (f === "none" && !hasTarget(g)) || (f === "cheaper" && elsewhere(g)) ||
-      (f === "sale" && bestDisc(g) > 0) || (f === "gp" && g.gamepass && g.gamepass.length)).length;
+      (f === "sale" && bestDisc(g) > 0) || (f === "gp" && g.gamepass && g.gamepass.length) || (f === "dlc" && isDlc(g))).length;
     b.textContent = `${b.dataset.label} (${n})`;
   }
   if (!games.length) { $("list").innerHTML = `<div class="empty">Your wishlist is empty.${editable ? " Add a game above." : ""}</div>`; return; }
@@ -506,6 +529,7 @@ function render() {
         ${g.bought ? "" : otherStores(g)}
         ${loadedLink(g)}
         ${lowLine(g, editable)}
+        ${dlcBox(g, editable)}
         ${spark(g)}
         <div class="meta"><span>${g.lowest != null && !g.bought ? `Lowest we've seen ${money(g.lowest, g.currency)}` : ""}</span>
           ${editable ? `<span class="row" style="gap:6px">${g.bought ? `<button data-unbuy="${esc(g.key)}">Move back</button>`
@@ -757,7 +781,8 @@ async function searchXbox(term) {
       image: img ? (img.Uri.startsWith("//") ? "https:" + img.Uri : img.Uri) + "?w=460" : null,
       url: `https://www.xbox.com/${loc}/games/store/${slug}/${p.ProductId.toUpperCase()}`,
       price: best ? best[0] : null, base_price: best ? best[1] : null, currency: cur,
-      platform: console_ && pc ? "Console & PC" : console_ ? "Console" : pc ? "PC only" : ""};
+      platform: console_ && pc ? "Console & PC" : console_ ? "Console" : pc ? "PC only" : "",
+      ...(["Game", "Application"].includes(p.ProductType || "Game") ? {} : {kind: "dlc"})};
   });
 }
 async function searchCheapShark(term, storeKey) {
@@ -784,7 +809,8 @@ function renderResults() {
     const key = r.store_id ? `${r.store}:${r.store_id}` : null;
     const onList = key ? tracked.has(key) : gogTitles.has(nt(r.title));
     const meta = r.store === "xbox" ? [r.price == null ? "No price" : r.price === 0 ? "Free" : money(r.price, r.currency),
-                                       r.base_price > r.price ? `was ${money(r.base_price, r.currency)}` : "", r.platform].filter(Boolean).join(" · ")
+                                       r.base_price > r.price ? `was ${money(r.base_price, r.currency)}` : "", r.platform,
+                                       r.kind === "dlc" ? "🧩 DLC" : ""].filter(Boolean).join(" · ")
                : "UK price appears about a minute after adding";
     return `<div class="res">
       ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg'}))">` : `<div class="noimg"></div>`}
@@ -826,7 +852,8 @@ $("results").addEventListener("click", e => {
       const have = d.games.find(g => g.key === key);
       if (have) { if (t != null) have.target = t; return; }
       d.games.push({key, store: r.store, store_id: r.store_id, title: r.title, image: r.image, url: r.url,
-                    target: t, added: new Date().toISOString(), ...(r.store_id ? {} : {pending: "search:" + r.title})});
+                    target: t, added: new Date().toISOString(), ...(r.store_id ? {} : {pending: "search:" + r.title}),
+                    ...(r.kind === "dlc" ? {kind: "dlc"} : {})});
     }, "Add a game from the phone");
     await runCloud(false);  // fetches the UK price (and finds the exact GOG product)
     await load(); renderResults(); pollForUpdates();
@@ -896,8 +923,28 @@ $("list").addEventListener("change", async e => {
   try { await saveTarget(i.dataset.key, mode, i.value); } catch (err) { toast(err.message, true); } finally { i.disabled = false; }
 });
 $("list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input[data-key]")) e.target.blur(); });
+$("list").addEventListener("toggle", e => {  // remember open DLC lists so they stay open after adding one
+  const d = e.target.closest && e.target.closest("details[data-dlcfor]"); if (!d) return;
+  d.open ? openDlc.add(d.dataset.dlcfor) : openDlc.delete(d.dataset.dlcfor);
+}, true);
 $("list").addEventListener("click", e => {
-  const b = e.target.closest("[data-rm],[data-buy],[data-unbuy],[data-lowpct]"); if (!b) return;
+  const b = e.target.closest("[data-rm],[data-buy],[data-unbuy],[data-lowpct],[data-adddlc]"); if (!b) return;
+  if (b.dataset.adddlc) {  // add one of a game's DLC to the list
+    const g = games.find(x => x.key === b.dataset.adddlc), dl = g.dlc_list[+b.dataset.i], key = `${dl.store}:${dl.store_id}`;
+    openDlc.add(g.key);
+    busy(b, async () => {
+      await mutate("data/wishlist.json", d => {
+        d.games = d.games || [];
+        if (d.games.some(x => x.key === key)) return;
+        d.games.push({key, store: dl.store, store_id: dl.store_id, title: dl.title, image: dl.image, url: dl.url, target: null,
+                      added: new Date().toISOString(), kind: "dlc", dlc_of: g.key, parent_title: g.title});
+      }, "Add DLC from the phone");
+      await runCloud(false).catch(() => {});  // fetches its price (and other stores) straight away
+      await load(); pollForUpdates();
+      toast(`Added ${dl.title}. Its price appears in about a minute.`);
+    });
+    return;
+  }
   if (b.dataset.lowpct) {
     const g = games.find(x => x.key === b.dataset.lowpct);
     busy(b, () => saveTarget(g.key, "pct", g.low.pct));

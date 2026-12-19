@@ -25,6 +25,19 @@ REGIONS = {
 }
 
 
+STEAM_GAME, STEAM_DLC = 0, 4   # Steam item types (11 = soundtrack)
+
+
+def _simple(t):
+    """Lower-case words only, for 'does this DLC title start with the game's title?'"""
+    return re.sub(r"[^a-z0-9]+", " ", re.sub(r"[™®©]", "", (t or "").lower())).strip()
+
+
+def is_dlc_of(dlc_title, game_title):
+    d, g = _simple(dlc_title), _simple(game_title)
+    return bool(g) and d.startswith(g + " ") and d != g
+
+
 def region(country):
     return REGIONS.get(country, REGIONS["GB"])
 
@@ -62,7 +75,7 @@ class Steam:
             payload = {
                 "ids": [{"appid": a} for a in batch],
                 "context": {"language": "english", "country_code": country},
-                "data_request": {"include_assets": True},
+                "data_request": {"include_assets": True, "include_related_items": True},
             }
             url = ("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json="
                    + urllib.parse.quote(json.dumps(payload)))
@@ -83,6 +96,11 @@ class Steam:
             p["discount"] = int(opt.get("discount_pct") or 0)
         elif it.get("is_free"):
             p["price"] = p["base_price"] = 0.0
+        if it.get("type") == STEAM_DLC:  # remember it's DLC (and for which game) even if added by link/search
+            p["kind"] = "dlc"
+            parent = (it.get("related_items") or {}).get("parent_appid")
+            if parent:
+                p["parent_key"] = f"steam:{parent}"
         return p
 
     @staticmethod
@@ -109,7 +127,7 @@ class Steam:
             if it.get("success") != 1:
                 continue
             out[i] = {"store": "steam", "store_id": i, "title": it.get("name") or f"App {i}",
-                      "image": cls._image(it), "url": cls.url(i), **cls._parse(it, cur)}
+                      "image": cls._image(it), "url": cls.url(i), "steam_type": it.get("type"), **cls._parse(it, cur)}
         return out
 
     @classmethod
@@ -119,9 +137,19 @@ class Steam:
             return list(cls.details([m.group(1)], country).values())
         data = _get("https://store.steampowered.com/api/storesearch/?l=english&cc="
                     + country + "&term=" + urllib.parse.quote(term))
-        ids = [str(x["id"]) for x in data.get("items", []) if x.get("type") == "app"][:10]
+        ids = [str(x["id"]) for x in data.get("items", []) if x.get("type") == "app"][:12]
         det = cls.details(ids, country) if ids else {}
-        return [det[i] for i in ids if i in det]
+        # games and DLC; leave out soundtracks, videos and tools
+        return [det[i] for i in ids if i in det and det[i].get("steam_type") in (STEAM_GAME, STEAM_DLC, None)]
+
+    @classmethod
+    def dlc_for(cls, appid, country):
+        """A game's DLC (not soundtracks), with prices."""
+        d = _get(f"https://store.steampowered.com/api/appdetails?appids={appid}&cc={country}&filters=basic")
+        ids = [str(x) for x in (((d or {}).get(str(appid)) or {}).get("data") or {}).get("dlc", [])][:60]
+        det = cls.details(ids, country) if ids else {}
+        return [{**det[i], "kind": "dlc", "parent_key": f"steam:{appid}"} for i in ids
+                if i in det and det[i].get("steam_type") == STEAM_DLC]
 
     @staticmethod
     def resolve_steamid(profile):
@@ -163,12 +191,24 @@ class GOG:
         return f"https://www.gog.com/en/game/{slug_or_id}"
 
     @staticmethod
-    def _catalog(query, country, limit=12):
+    def _catalog(query, country, limit=12, types="game,pack,dlc"):
         cur = region(country)["currency"]
         url = ("https://catalog.gog.com/v1/catalog?limit=%d&order=desc:score&locale=en-US&countryCode=%s"
-               "&currencyCode=%s&productType=in:game,pack&query=like:%s"
-               % (limit, country, cur, urllib.parse.quote(query)))
+               "&currencyCode=%s&productType=in:%s&query=like:%s"
+               % (limit, country, cur, types, urllib.parse.quote(query)))
         return _get(url).get("products", [])
+
+    @classmethod
+    def dlc_for(cls, title, country):
+        """GOG doesn't list a game's DLC directly, so find DLC whose title starts with the game's title."""
+        cur = region(country)["currency"]
+        try:
+            found = cls._catalog(re.sub(r"[™®©]", "", title), country, 48, "dlc")
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                return []
+            raise
+        return [cls._from_catalog(p, cur) for p in found if is_dlc_of(p.get("title"), title)]
 
     @staticmethod
     def _from_catalog(p, currency):
@@ -182,7 +222,8 @@ class GOG:
         return {"store": "gog", "store_id": str(p["id"]), "title": p.get("title"),
                 "image": p.get("coverHorizontal"), "url": GOG.url(p.get("slug")),
                 "price": final, "base_price": base, "discount": max(disc, 0),
-                "currency": fm.get("currency") or currency}
+                "currency": fm.get("currency") or currency,
+                **({"kind": "dlc"} if p.get("productType") == "dlc" else {})}
 
     @classmethod
     def search(cls, term, country, limit=12):
@@ -337,9 +378,16 @@ class Xbox:
         out = {}
         for pid, p in cls._products(ids, country).items():
             title = (p.get("LocalizedProperties") or [{}])[0].get("ProductTitle") or pid
+            kind = {"kind": "dlc"} if (p.get("ProductType") or "Game") not in ("Game", "Application") else {}
             out[pid] = {"store": "xbox", "store_id": pid, "title": title, "image": cls._image(p),
-                        "url": cls.url(pid, country, title), **cls._platforms(p), **cls._parse(p, cur)}
+                        "url": cls.url(pid, country, title), **kind, **cls._platforms(p), **cls._parse(p, cur)}
         return out
+
+    @classmethod
+    def dlc_for(cls, title, country):
+        """Add-ons whose title starts with the game's title."""
+        return [r for r in cls.search(re.sub(r"[™®©]", "", title), country)
+                if r.get("kind") == "dlc" and is_dlc_of(r["title"], title)]
 
     @classmethod
     def prices(cls, ids, country):

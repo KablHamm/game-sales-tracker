@@ -102,6 +102,10 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
 .target { flex-wrap: wrap; }
 .target select { padding: 4px 6px; font-size: 13px; }
 .card.bought { opacity: .8; }
+.dlcs { font-size: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.dlcs summary { cursor: pointer; font-weight: 600; }
+.dlc { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.dlc:first-of-type { border-top: 0; }
 .others a { color: inherit; }
 .empty { text-align: center; padding: 40px 10px; color: var(--muted); }
 #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--panel); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: calc(100% - 32px); }
@@ -255,6 +259,7 @@ code { background: var(--chip); padding: 4px 8px; border-radius: 6px; font-size:
       <button data-f="cheaper" data-label="Cheaper elsewhere" aria-pressed="false">Cheaper elsewhere</button>
       <button data-f="none" data-label="No target" aria-pressed="false">No target</button>
       <button data-f="gp" data-label="Game Pass" aria-pressed="false">Game Pass</button>
+      <button data-f="dlc" data-label="DLC" aria-pressed="false">DLC</button>
       <button data-f="bought" data-label="Bought" aria-pressed="false">Bought</button>
     </div>
     <select id="sort">
@@ -405,8 +410,27 @@ function statusOf(g) {
   if (p <= t) return {cls: "hit", text: `✓ At or below your price${b ? " on " + STORE_LABEL[b.store] : ""}!`, rank: 0};
   return {cls: "", text: `${money(p - t, g.currency)} above your price`, rank: 1};
 }
+const isDlc = g => g.kind === "dlc" || g.store_kind === "dlc";
+function parentTitle(g) {
+  const pk = g.dlc_of || g.store_parent, p = pk && S.games.find(x => x.key === pk);
+  return (p && p.title) || g.parent_title || "";
+}
+const openDlc = new Set();  // which cards have their DLC list open (kept across redraws)
+function dlcBox(g) {
+  const list = (g.dlc_list || []).filter(d => d && d.store_id);
+  if (isDlc(g) || g.bought || !list.length) return "";
+  const have = new Set(S.games.map(x => x.key));
+  return `<details class="dlcs" data-dlcfor="${esc(g.key)}"${openDlc.has(g.key) ? " open" : ""}><summary>🧩 DLC (${list.length})</summary>
+    ${list.map((d, i) => {
+      const key = `${d.store}:${d.store_id}`;
+      return `<div class="dlc"><span><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a><br>
+        <span class="muted">${d.price == null ? "No price" : d.price === 0 ? "Free" : money(d.price, d.currency || g.currency)}${d.discount ? ` · -${d.discount}%` : ""}</span></span>
+        ${have.has(key) ? `<span class="muted">✓ On your list</span>` : `<button class="icon" data-adddlc="${esc(g.key)}" data-i="${i}">Add</button>`}</div>`;
+    }).join("")}</details>`;
+}
 function badges(g) {
   const out = [], d = bestDisc(g), low = g.low;
+  if (isDlc(g)) out.push(`<span class="tag">🧩 DLC${parentTitle(g) ? " for " + esc(parentTitle(g)) : ""}</span>`);
   if (g.gamepass && g.gamepass.length) out.push(`<span class="tag gp">🟩 Game Pass${g.gamepass.includes("console") ? "" : g.gamepass.includes("pc") ? " (PC)" : " (EA Play)"}</span>`);
   if (low && d && d >= low.pct - 1) out.push(`<span class="tag good">🏆 All-time low</span>`);
   else if (g.lowest != null && d && bestP(g) <= g.lowest && (g.history || []).length > 1) out.push(`<span class="tag good">📉 Lowest we've seen</span>`);
@@ -441,7 +465,8 @@ function renderGrid() {
   const q = $("q").value.trim().toLowerCase(), sf = $("storeFilter").value, sort = $("sort").value;
   const active = S.games.filter(g => !g.bought);
   const match = (g, f) => f === "all" || f === "bought" || (f === "hit" && statusOf(g).cls === "hit") || (f === "none" && !hasTarget(g)) ||
-    (f === "cheaper" && elsewhere(g)) || (f === "sale" && bestDisc(g) > 0) || (f === "gp" && g.gamepass && g.gamepass.length);
+    (f === "cheaper" && elsewhere(g)) || (f === "sale" && bestDisc(g) > 0) || (f === "gp" && g.gamepass && g.gamepass.length) ||
+    (f === "dlc" && isDlc(g));
   let list = S.games.filter(g => (filter === "bought" ? g.bought : !g.bought) && match(g, filter) &&
     (!sf || g.store === sf) && (!q || g.title.toLowerCase().includes(q)));
   for (const b of $("filter").children) {
@@ -485,6 +510,7 @@ function renderGrid() {
         ${g.bought ? "" : otherStores(g)}
         ${loadedLink(g)}
         ${lowLine(g)}
+        ${dlcBox(g)}
         ${spark(g)}
         <div class="meta row" style="justify-content:space-between">
           <span>${g.lowest != null && !g.bought ? `Lowest seen ${money(g.lowest, g.currency)} · ` : ""}checked ${when(g.checked)}</span>
@@ -511,9 +537,20 @@ $("grid").addEventListener("change", async e => {
   } catch (err) { flash(err.message, true); }
 });
 $("grid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input[data-key]")) e.target.blur(); });
+$("grid").addEventListener("toggle", e => {  // remember open DLC lists so they stay open after adding one
+  const d = e.target.closest && e.target.closest("details[data-dlcfor]"); if (!d) return;
+  d.open ? openDlc.add(d.dataset.dlcfor) : openDlc.delete(d.dataset.dlcfor);
+}, true);
 $("grid").addEventListener("click", async e => {
-  const b = e.target.closest("[data-rm],[data-buy],[data-unbuy],[data-lowpct]"); if (!b) return;
+  const b = e.target.closest("[data-rm],[data-buy],[data-unbuy],[data-lowpct],[data-adddlc]"); if (!b) return;
   try {
+    if (b.dataset.adddlc) {  // add one of a game's DLC to the list
+      const g = S.games.find(x => x.key === b.dataset.adddlc), d = g.dlc_list[+b.dataset.i];
+      openDlc.add(g.key);
+      S = await api("/api/add", {item: {...d, kind: "dlc", parent_key: g.key, parent_title: g.title}, target: ""});
+      render();
+      return flash(`Added ${d.title}`);
+    }
     if (b.dataset.lowpct) { const g = S.games.find(x => x.key === b.dataset.lowpct); return await saveTarget(g.key, "pct", g.low.pct); }
     if (b.dataset.buy || b.dataset.unbuy) {
       S = await api("/api/bought", {key: b.dataset.buy || b.dataset.unbuy, bought: !!b.dataset.buy}); render();
@@ -546,7 +583,8 @@ $("searchForm").addEventListener("submit", async e => {
       <div class="res">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : "<span></span>"}
         <div><div class="t">${esc(r.title)}</div><div class="small muted">${r.price === 0 ? "Free" : money(r.price, r.currency)}
           ${r.discount ? ` · <span style="color:var(--good)">-${r.discount}%</span> from ${money(r.base_price, r.currency)}` : ""}
-          ${r.store === "xbox" && (r.console != null || r.pc != null) ? ` · ${r.console && r.pc ? "Console &amp; PC" : r.console ? "Console" : "PC only"}` : ""}</div></div>
+          ${r.store === "xbox" && (r.console != null || r.pc != null) ? ` · ${r.console && r.pc ? "Console &amp; PC" : r.console ? "Console" : "PC only"}` : ""}
+          ${r.kind === "dlc" ? ` · <span class="tag">🧩 DLC</span>` : ""}</div></div>
         <div class="act">${r.tracked ? `<span class="small muted">Tracking</span>` :
           `<input type="number" min="0" step="0.01" placeholder="Target" data-i="${i}" aria-label="Target price for ${esc(r.title)}">
            <button data-add="${i}">Track</button>`}</div></div>`).join("")
