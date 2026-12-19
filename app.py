@@ -19,7 +19,7 @@ import github_sync
 import notify
 import scheduler
 import tracker
-from stores import GOG, REGIONS, STORES, Steam
+from stores import GOG, REGIONS, STORES, Steam, is_dlc_of
 
 HOST, PORT = "127.0.0.1", 8765
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web", "index.html")
@@ -102,6 +102,48 @@ def import_gog(profile):
     with tracker.editing() as d:
         d["settings"]["gog_profile"] = profile.strip()
     return {"wishlist_size": total, "added": added, "already": len(found) - len(new), "bought": len(left)}
+
+
+def search_with_dlc(store, term, country):
+    """Store search, plus the full DLC list of the best-matching game (a name search only finds some of it)."""
+    res = STORES[store].search(term, country)
+    game = next((r for r in res if r.get("kind") != "dlc"), None)
+    if game and not re.search(r"https?://", term):
+        try:
+            extra = STORES[store].dlc_for(game["store_id"] if store == "steam" else game["title"], country)
+        except Exception as e:
+            tracker.log(f"DLC lookup for search failed: {e!r}")
+            extra = []
+        seen = {(r["store"], str(r["store_id"])) for r in res}
+        for d in extra:
+            if (d["store"], str(d["store_id"])) not in seen:
+                res.append({**d, "kind": "dlc", "parent_key": tracker.game_key(store, game["store_id"]),
+                            "parent_title": game["title"]})
+    titles = {tracker.game_key(r["store"], r["store_id"]): r["title"] for r in res if r.get("kind") != "dlc"}
+    for r in res:  # say which game each DLC is for, when we know
+        if r.get("kind") != "dlc" or r.get("parent_title"):
+            continue
+        if r.get("parent_key") in titles:          # the store told us (Steam)
+            r["parent_title"] = titles[r["parent_key"]]
+        elif not r.get("parent_key") and game and is_dlc_of(r["title"], game["title"]):  # GOG / Xbox: by title
+            r["parent_key"], r["parent_title"] = tracker.game_key(store, game["store_id"]), game["title"]
+    return res[:40]
+
+
+def cloud_store_search():
+    """Run on GitHub when the phone searches Steam or GOG (those stores block phone web pages).
+    Saves the results to search.json on the 'search-results' branch, keyed by the phone's request id."""
+    term, store, req = (os.environ.get(k, "").strip() for k in ("SEARCH_TERM", "SEARCH_STORE", "SEARCH_REQUEST"))
+    if store not in STORES or not term or not req:
+        sys.exit("Missing search details")
+    country = tracker.load()["settings"]["country"]
+    try:
+        out = {"results": search_with_dlc(store, term, country)}
+    except Exception as e:
+        out = {"error": f"{type(e).__name__}: {e}", "results": []}
+    out.update({"term": term, "store": store, "at": tracker.now_iso()})
+    github_sync.save_search_result(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"], req, out)
+    print(f"Search '{term}' on {store}: {len(out['results'])} results")
 
 
 def sync_import_profiles():
@@ -196,7 +238,7 @@ class Handler(BaseHTTPRequestHandler):
             if not term:
                 return {"results": []}
             have = {g["key"] for g in tracker.load()["games"]}
-            res = store.search(term, tracker.load()["settings"]["country"])
+            res = search_with_dlc(b["store"], term, tracker.load()["settings"]["country"])
             for r in res:
                 r["tracked"] = tracker.game_key(r["store"], r["store_id"]) in have
             return {"results": res}
@@ -426,6 +468,8 @@ def main(argv):
         errors = tracker.send_web_push("🎮 Wishlist notifications are on!",
                                        "You'll get an alert like this when a game hits your price.", None)
         print("Test push sent." if not errors else f"Problems: {errors}")
+    elif "--store-search" in argv:  # run by the search workflow when you search Steam/GOG on the phone
+        cloud_store_search()
     elif "--import" in argv:  # run by the cloud workflow when you tap Import on the phone
         r = cloud_import()
         print("Import:", {k: v for k, v in r.items() if k != "at"})

@@ -1,0 +1,38 @@
+name: Store search
+
+# Steam and GOG block searches from web pages, so the phone app asks GitHub to search for it.
+on:
+  workflow_dispatch:
+    inputs:
+      term:
+        description: "Game name"
+        required: true
+        type: string
+      store:
+        description: "steam or gog"
+        required: true
+        type: string
+      request:
+        description: "Request id from the phone"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search the store
+        env:
+          SEARCH_TERM: ${{ inputs.term }}
+          SEARCH_STORE: ${{ inputs.store }}
+          SEARCH_REQUEST: ${{ inputs.request }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python app.py --store-search

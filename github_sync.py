@@ -254,6 +254,94 @@ jobs:
 """
 
 
+SEARCH_WORKFLOW = ".github/workflows/search.yml"
+SEARCH_BRANCH = "search-results"   # kept off main, so searches don't rebuild the web app or clutter history
+
+
+def search_workflow_yaml():
+    return """name: Store search
+
+# Steam and GOG block searches from web pages, so the phone app asks GitHub to search for it.
+on:
+  workflow_dispatch:
+    inputs:
+      term:
+        description: "Game name"
+        required: true
+        type: string
+      store:
+        description: "steam or gog"
+        required: true
+        type: string
+      request:
+        description: "Request id from the phone"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search the store
+        env:
+          SEARCH_TERM: ${{ inputs.term }}
+          SEARCH_STORE: ${{ inputs.store }}
+          SEARCH_REQUEST: ${{ inputs.request }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python app.py --store-search
+"""
+
+
+def save_search_result(repo, gh_token, request_id, result, keep=20):
+    """Store one search result in search.json on the search-results branch (the latest 20 are kept)."""
+    def call(method, path, body=None):
+        req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                     headers={"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json",
+                                              "User-Agent": "GameSalesTracker/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read()
+            return json.loads(raw) if raw else {}
+    try:
+        call("GET", f"/repos/{repo}/git/ref/heads/{SEARCH_BRANCH}")
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        main = call("GET", f"/repos/{repo}")["default_branch"]
+        sha = call("GET", f"/repos/{repo}/git/ref/heads/{main}")["object"]["sha"]
+        call("POST", f"/repos/{repo}/git/refs", {"ref": f"refs/heads/{SEARCH_BRANCH}", "sha": sha})
+    for attempt in range(5):
+        data, sha = {"searches": {}}, None
+        try:
+            f = call("GET", f"/repos/{repo}/contents/search.json?ref={SEARCH_BRANCH}")
+            data, sha = json.loads(base64.b64decode(f["content"])), f["sha"]
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+        searches = data.setdefault("searches", {})
+        searches[request_id] = result
+        for old in sorted(searches, key=lambda k: searches[k].get("at", ""))[:-keep]:
+            searches.pop(old, None)
+        body = {"message": f"Search: {result.get('term', '')[:40]}", "branch": SEARCH_BRANCH,
+                "content": base64.b64encode((json.dumps(data, ensure_ascii=False) + "\n").encode()).decode()}
+        if sha:
+            body["sha"] = sha
+        try:
+            return call("PUT", f"/repos/{repo}/contents/search.json", body)
+        except urllib.error.HTTPError as e:
+            if e.code in (409, 422) and attempt < 4:
+                time.sleep(1.5)
+                continue
+            raise
+
+
 def set_schedule(repo, hours):
     put_file(repo, WORKFLOW, workflow_yaml(hours, repo).encode(), f"Check prices every {hours} hour(s)")
 
@@ -317,6 +405,7 @@ def publish_code(repo, hours, include_data=False, message="Update Wishlist"):
     base_tree = api("GET", f"/repos/{repo}/git/commits/{head}")["tree"]["sha"]
     files = {p: _local(p) for p in CODE_FILES if os.path.exists(os.path.join(BASE, p))}
     files[WORKFLOW] = workflow_yaml(hours, repo).encode()
+    files[SEARCH_WORKFLOW] = search_workflow_yaml().encode()
     if include_data:
         for p in ("data/wishlist.json", "data/prices.json"):
             if os.path.exists(os.path.join(BASE, p)):

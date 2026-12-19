@@ -859,9 +859,10 @@ function renderResults() {
   $("results").innerHTML = lastResults.length ? lastResults.map((r, i) => {
     const key = r.store_id ? `${r.store}:${r.store_id}` : null;
     const onList = key ? tracked.has(key) : gogTitles.has(nt(r.title));
-    const meta = r.store === "xbox" ? [r.price == null ? "No price" : r.price === 0 ? "Free" : money(r.price, r.currency),
-                                       r.base_price > r.price ? `was ${money(r.base_price, r.currency)}` : "", r.platform,
-                                       r.kind === "dlc" ? "🧩 DLC" : ""].filter(Boolean).join(" · ")
+    const priced = r.store === "xbox" || r.fromCloud;  // Xbox and GitHub's full results come with UK prices
+    const meta = priced ? [r.price == null ? "No price" : r.price === 0 ? "Free" : money(r.price, r.currency),
+                           r.base_price > r.price ? `was ${money(r.base_price, r.currency)}` : "", r.platform,
+                           r.kind === "dlc" ? `🧩 DLC${r.parent_title ? " for " + r.parent_title : ""}` : ""].filter(Boolean).join(" · ")
                : "UK price appears about a minute after adding";
     return `<div class="res">
       ${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg'}))">` : `<div class="noimg"></div>`}
@@ -870,13 +871,49 @@ function renderResults() {
         `<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="£ target (optional)" data-i="${i}" aria-label="Target price for ${esc(r.title)}">
          <button class="primary" data-add="${i}">Add</button>`}</div></div>`;
   }).join("") : `<div class="small muted">No ${STORE_LABEL[searchStore]} games found. Try a shorter name, or paste a store link.</div>`;
+  if (cloudSearchNote) $("results").insertAdjacentHTML("afterbegin", `<div class="small muted">${esc(cloudSearchNote)}</div>`);
+}
+
+// Steam and GOG block searches from web pages, so GitHub runs the full store search (with DLC and UK prices)
+let cloudSearchId = null, cloudSearchNote = "";
+async function cloudSearch(term, storeKey) {
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  cloudSearchId = id;
+  cloudSearchNote = `🔎 Getting the full ${STORE_LABEL[storeKey]} results, with DLC and UK prices… (about 30 seconds)`;
+  renderResults();
+  try {
+    await gh("POST", `/repos/${CFG.repo}/actions/workflows/search.yml/dispatches`,
+             {ref: BRANCH, inputs: {term, store: storeKey, request: id}});
+    for (let i = 0; i < 40 && cloudSearchId === id; i++) {  // up to ~2 minutes
+      await new Promise(r => setTimeout(r, 3000));
+      if (cloudSearchId !== id) return;  // a newer search replaced this one
+      let found = null;
+      try {
+        const data = JSON.parse(await gh("GET", `/repos/${CFG.repo}/contents/search.json?ref=search-results`, undefined, "application/vnd.github.raw+json"));
+        found = (data.searches || {})[id];
+      } catch (e) { if (e.status !== 404) throw e; }
+      if (found) {
+        if (cloudSearchId !== id) return;
+        cloudSearchNote = found.error ? `Couldn't get the full results (${found.error}).` : "";
+        if (found.results && found.results.length) lastResults = found.results.map(r => ({...r, fromCloud: true}));
+        renderResults();
+        return;
+      }
+    }
+    if (cloudSearchId === id) { cloudSearchNote = "The full results are taking longer than usual. Try searching again."; renderResults(); }
+  } catch (e) {
+    if (cloudSearchId !== id) return;
+    cloudSearchNote = "";
+    renderResults();
+    if (e.keyProblem) showKeyProblem(e.message); else toast(`Couldn't get the full results: ${e.message}`, true);
+  }
 }
 $("storeTabs").onclick = e => {
   const b = e.target.closest("[data-s]"); if (!b) return;
   searchStore = b.dataset.s;
   for (const x of $("storeTabs").children) x.setAttribute("aria-selected", x === b);
   $("term").placeholder = `Search ${STORE_LABEL[searchStore]}`;
-  lastResults = []; $("results").innerHTML = "";
+  lastResults = []; cloudSearchId = null; cloudSearchNote = ""; $("results").innerHTML = "";
   if ($("term").value.trim()) $("searchForm").requestSubmit();
 };
 $("searchForm").addEventListener("submit", e => {
@@ -884,11 +921,13 @@ $("searchForm").addEventListener("submit", e => {
   const term = $("term").value.trim(); if (!term) return;
   $("term").blur();  // hide the phone keyboard so the results are visible
   $("results").innerHTML = `<div class="small muted">Searching ${STORE_LABEL[searchStore]}…${searchStore === "gog" ? " (GOG can take about 10 seconds)" : ""}</div>`;
+  cloudSearchId = null; cloudSearchNote = "";
   busy(e.submitter || e.target.querySelector("button"), async () => {
     try {
-      lastResults = searchStore === "xbox" ? await searchXbox(term) : await searchCheapShark(term, searchStore);
+      lastResults = searchStore === "xbox" ? await searchXbox(term) : await searchCheapShark(term, searchStore).catch(() => []);
       renderResults();
     } catch (err) { $("results").innerHTML = ""; throw err; }
+    if (searchStore !== "xbox" && token) cloudSearch(term, searchStore);  // not awaited: quick results stay usable meanwhile
   });
 });
 $("results").addEventListener("click", e => {
@@ -904,7 +943,7 @@ $("results").addEventListener("click", e => {
       if (have) { if (t != null) have.target = t; return; }
       d.games.push({key, store: r.store, store_id: r.store_id, title: r.title, image: r.image, url: r.url,
                     target: t, added: new Date().toISOString(), ...(r.store_id ? {} : {pending: "search:" + r.title}),
-                    ...(r.kind === "dlc" ? {kind: "dlc"} : {})});
+                    ...(r.kind === "dlc" ? {kind: "dlc", dlc_of: r.parent_key || null, parent_title: r.parent_title || null} : {})});
     }, "Add a game from the phone");
     await runCloud(false);  // fetches the UK price (and finds the exact GOG product)
     await load(); renderResults(); pollForUpdates();
