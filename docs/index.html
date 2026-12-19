@@ -664,14 +664,19 @@ let syncing = null;
 async function syncSubscription() {
   if (syncing || !token || !swReg || !pushSupported() || !wantsNotifs() || Notification.permission !== "granted") return;
   syncing = (async () => {
-    let sub = await currentSub();
-    if (!sub) sub = await swReg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(CFG.vapidPublicKey)});
+    let sub = await currentSub(), created = false;
+    if (!sub) { sub = await swReg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: keyBytes(CFG.vapidPublicKey)}); created = true; }
     const j = sub.toJSON(), old = store.get("wl_endpoint");
     const listed = ((await readData("data/subscribers.json")).subscriptions || []).some(s => s.endpoint === j.endpoint);
     if (!listed) {
+      // Note why, to help find what keeps ending the subscription (no personal details: the repo is public)
+      const why = created ? "the phone had no subscription any more (Chrome or Android dropped it)"
+        : j.endpoint !== old ? "Chrome had given the phone a new subscription"
+        : "the phone still had it, but the push service had expired it";
       await mutate("data/subscribers.json", d => {
         d.subscriptions = (d.subscriptions || []).filter(s => s.endpoint !== j.endpoint && s.endpoint !== old);
-        d.subscriptions.push({endpoint: j.endpoint, keys: j.keys, added: new Date().toISOString()});
+        d.subscriptions.push({endpoint: j.endpoint, keys: j.keys, added: new Date().toISOString(), renewed_because: why,
+                              installed_app: matchMedia("(display-mode: standalone)").matches});
       }, "Re-register a phone for notifications");
     }
     store.set("wl_endpoint", j.endpoint); store.set("wl_notif", "1"); idb("put", "endpoint", j.endpoint);
