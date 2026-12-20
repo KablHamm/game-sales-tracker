@@ -116,6 +116,7 @@ code { background: var(--chip); padding: 1px 6px; border-radius: 5px; }
 button.link { border: 0; background: none; padding: 0; min-height: 0; color: var(--accent); text-decoration: underline; font-size: inherit; }
 .card.bought { opacity: .8; }
 .freelist { display: flex; flex-direction: column; gap: 8px; }
+.warn { color: var(--warn); background: var(--warn-bg); border-radius: 7px; padding: 5px 8px; }
 .dlcs { font-size: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .dlcs summary { cursor: pointer; font-weight: 600; }
 .dlc { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -457,6 +458,20 @@ function effTarget(g) {
   return g.target_pct && base ? Math.round(base * (1 - g.target_pct / 100) * 100) / 100 : null;
 }
 const hasTarget = g => g.target != null || !!g.target_pct;
+// Turn a £ target into "% off" when switching. A target at or above the normal price has no sensible
+// percentage (it would come out negative), so start at 50% instead.
+function priceToPct(t, base) {
+  if (t == null || !base || t >= base) return 50;
+  return Math.min(99, Math.max(1, Math.round((1 - t / base) * 100)));
+}
+// A £ target above the normal price always alerts: usually a % typed into the £ box
+function targetWarning(g, editable) {
+  const base = g.base_price || (g.best || {}).base_price;
+  if (g.bought || g.target == null || !base || g.target < base) return "";
+  const pct = g.target >= 1 && g.target <= 99 ? Math.round(g.target) : 50;
+  return `<div class="warn small">⚠️ ${money(g.target, g.currency)} is more than its normal price (${money(base, g.currency)}), so it will always alert.
+    ${editable ? `<button class="link" data-pctfix="${esc(g.key)}" data-v="${pct}">Make it ${pct}% off</button>` : ""}</div>`;
+}
 function statusOf(g) {
   const p = bestP(g), b = elsewhere(g), t = effTarget(g);
   if (g.bought) return {cls: "", text: `Bought ${when(g.bought).split(",")[0]}${g.bought_reason ? " · " + g.bought_reason : ""}`};
@@ -561,7 +576,8 @@ function render() {
                  placeholder="${pctMode ? "e.g. 60" : "e.g. 10"}" data-key="${esc(g.key)}" aria-label="Target" ${editable ? "" : "disabled"}>
           <select data-mode="${esc(g.key)}" aria-label="Target type" ${editable ? "" : "disabled"}>
             <option value="price"${pctMode ? "" : " selected"}>£ or less</option><option value="pct"${pctMode ? " selected" : ""}>% off or more</option></select>
-          ${pctMode && effTarget(g) != null ? `<span class="muted small">= ${money(effTarget(g), g.currency)}</span>` : ""}</div>`}
+          ${pctMode && effTarget(g) != null ? `<span class="muted small">= ${money(effTarget(g), g.currency)}</span>` : ""}</div>
+          ${targetWarning(g, editable)}`}
         ${g.bought ? "" : cheaperLine(g)}
         <div class="status ${st.cls}">${esc(st.text)}</div>
         ${g.bought ? "" : otherStores(g)}
@@ -1003,7 +1019,7 @@ $("list").addEventListener("change", async e => {
   if (sel) {  // switched between "£ or less" and "% off or more": keep the alert, converted to the new kind
     const g = games.find(x => x.key === sel.dataset.mode), t = effTarget(g);
     const base = g && (g.base_price || (g.best || {}).base_price);
-    const val = sel.value === "pct" ? (t != null && base ? Math.round((1 - t / base) * 100) : 50) : (t != null ? t : "");
+    const val = sel.value === "pct" ? priceToPct(t, base) : (t != null ? t : "");
     try { await saveTarget(sel.dataset.mode, sel.value, val); } catch (err) { toast(err.message, true); }
     return;
   }
@@ -1018,7 +1034,8 @@ $("list").addEventListener("toggle", e => {  // remember open DLC lists so they 
   d.open ? openDlc.add(d.dataset.dlcfor) : openDlc.delete(d.dataset.dlcfor);
 }, true);
 $("list").addEventListener("click", e => {
-  const b = e.target.closest("[data-rm],[data-buy],[data-unbuy],[data-lowpct],[data-adddlc]"); if (!b) return;
+  const b = e.target.closest("[data-rm],[data-buy],[data-unbuy],[data-lowpct],[data-adddlc],[data-pctfix]"); if (!b) return;
+  if (b.dataset.pctfix) { busy(b, () => saveTarget(b.dataset.pctfix, "pct", +b.dataset.v)); return; }
   if (b.dataset.adddlc) {  // add one of a game's DLC to the list
     const g = games.find(x => x.key === b.dataset.adddlc), dl = g.dlc_list[+b.dataset.i], key = `${dl.store}:${dl.store_id}`;
     openDlc.add(g.key);
