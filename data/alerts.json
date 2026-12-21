@@ -1,6 +1,30 @@
 {
  "alerts": [
   {
+   "id": "1797875870013-5",
+   "at": "2026-12-21T17:57:50+00:00",
+   "title": "🎮 114 of your games are on sale",
+   "body": "17 at your price: Resident Evil 6, Mega Man 11, Roots of Pacha…. Biggest: Mega Man 11 87% off (£3.19 on Green Man Gaming). 14 of them are on Game Pass.",
+   "url": null,
+   "delivered": false
+  },
+  {
+   "id": "1797875870012-4",
+   "at": "2026-12-21T17:57:50+00:00",
+   "title": "🎁 Free game: Demonic Mahjong",
+   "body": "Free on PC, Epic Games Store (normally $16.99) until 2026-12-22.",
+   "url": "https://www.gamerpower.com/open/demonic-mahjong-epic-games-giveaway",
+   "delivered": false
+  },
+  {
+   "id": "1797875870012-3",
+   "at": "2026-12-21T17:57:50+00:00",
+   "title": "🎮 Mega Man 11 hit your price on Green Man Gaming!",
+   "body": "Now £3.19 on Green Man Gaming (87% off £24.98). On Steam it's £3.74. Your target: 87% off (£3.25)",
+   "url": "https://itad.link/018d9386-9555-70b7-99f1-66da799ab7eb/?app=87950r",
+   "delivered": false
+  },
+  {
    "id": "1797797309434-2",
    "at": "2026-12-20T20:08:29+00:00",
    "title": "🎁 Free game: Graveyard Keeper",
