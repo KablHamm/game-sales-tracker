@@ -1,6 +1,14 @@
 {
  "alerts": [
   {
+   "id": "1798052728224-9",
+   "at": "2026-12-23T19:05:28+00:00",
+   "title": "🎁 Free game: Fortune Seller",
+   "body": "Free on PC, Epic Games Store (normally $6.99) until 2026-12-24.",
+   "url": "https://www.gamerpower.com/open/fortune-seller-epic-games-giveaway",
+   "delivered": false
+  },
+  {
    "id": "1798025722353-8",
    "at": "2026-12-23T11:35:22+00:00",
    "title": "🎮 114 of your games are on sale",
