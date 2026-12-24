@@ -2826,7 +2826,12 @@
    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5857750/422372388c5d3e7c0ea21fc5cc05f1d761d65e28/header.jpg?t=1797990201",
    "url": "https://store.steampowered.com/app/5857750/",
    "target": null,
+   "target_pct": null,
    "added": "2026-12-24T00:10:13.863Z",
+   "pending": null,
+   "bought": null,
+   "bought_reason": null,
+   "source": null,
    "kind": "dlc",
    "dlc_of": "steam:3764200",
    "parent_title": "Resident Evil Requiem"
