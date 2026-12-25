@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-25T15:47:15+00:00",
+ "updated": "2026-12-25T21:21:27+00:00",
  "giveaways": [
+  {
+   "id": 3183,
+   "title": "DEATHLOOP",
+   "worth": "$59.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-26 23:59:00",
+   "url": "https://www.gamerpower.com/open/deathloop-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6841b32328955.jpg"
+  },
   {
    "id": 3910,
    "title": "Memoria",
@@ -18,15 +27,6 @@
    "end_date": "2026-12-31 23:59:00",
    "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b2d4400c38b7.jpg"
-  },
-  {
-   "id": 3908,
-   "title": "Sea of Stars: Sunset Edition",
-   "worth": "$34.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-25 23:59:00",
-   "url": "https://www.gamerpower.com/open/sea-of-stars-sunset-edition-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b2d42b0af04d.jpg"
   },
   {
    "id": 3887,
