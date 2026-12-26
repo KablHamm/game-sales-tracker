@@ -1,6 +1,14 @@
 {
  "alerts": [
   {
+   "id": "1798296998958-18",
+   "at": "2026-12-26T14:56:38+00:00",
+   "title": "🎮 115 of your games are on sale",
+   "body": "17 at your price: Resident Evil 6, Mega Man 11, Roots of Pacha…. Biggest: Mega Man 11 87% off (£3.19 on Green Man Gaming). 14 of them are on Game Pass.",
+   "url": null,
+   "delivered": true
+  },
+  {
    "id": "1798265129683-17",
    "at": "2026-12-26T06:05:29+00:00",
    "title": "🎁 Free game: The Seven Enchantments",
