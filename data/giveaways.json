@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-26T14:56:38+00:00",
+ "updated": "2026-12-26T20:11:22+00:00",
  "giveaways": [
+  {
+   "id": 3917,
+   "title": "UNBEATABLE",
+   "worth": "$27.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-27 23:59:00",
+   "url": "https://www.gamerpower.com/open/unbeatable-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b2fe5aef27a2.jpg"
+  },
   {
    "id": 3555,
    "title": "Together After Dark",
@@ -18,15 +27,6 @@
    "end_date": "2026-12-29 23:59:00",
    "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg"
-  },
-  {
-   "id": 3183,
-   "title": "DEATHLOOP",
-   "worth": "$59.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-26 23:59:00",
-   "url": "https://www.gamerpower.com/open/deathloop-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6841b32328955.jpg"
   },
   {
    "id": 3910,
