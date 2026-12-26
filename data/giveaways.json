@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-25T21:21:27+00:00",
+ "updated": "2026-12-26T06:05:29+00:00",
  "giveaways": [
+  {
+   "id": 3555,
+   "title": "Together After Dark",
+   "worth": "$2.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2027-01-02 23:59:00",
+   "url": "https://www.gamerpower.com/open/together-after-dark-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/69cafab460c8e.jpg"
+  },
+  {
+   "id": 3915,
+   "title": "The Seven Enchantments",
+   "worth": "$9.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-29 23:59:00",
+   "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg"
+  },
   {
    "id": 3183,
    "title": "DEATHLOOP",

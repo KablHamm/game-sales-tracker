@@ -1,6 +1,22 @@
 {
  "alerts": [
   {
+   "id": "1798265129683-17",
+   "at": "2026-12-26T06:05:29+00:00",
+   "title": "🎁 Free game: The Seven Enchantments",
+   "body": "Free on PC, Epic Games Store (normally $9.99) until 2026-12-29.",
+   "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
+   "delivered": true
+  },
+  {
+   "id": "1798265129632-16",
+   "at": "2026-12-26T06:05:29+00:00",
+   "title": "🎁 Free game: Together After Dark",
+   "body": "Free on PC, Epic Games Store (normally $2.99) until 2027-01-02.",
+   "url": "https://www.gamerpower.com/open/together-after-dark-epic-games-giveaway",
+   "delivered": true
+  },
+  {
    "id": "1798233687812-15",
    "at": "2026-12-25T21:21:27+00:00",
    "title": "🎁 Free game: DEATHLOOP",
