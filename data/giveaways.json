@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-28T06:51:10+00:00",
+ "updated": "2026-12-28T19:10:41+00:00",
  "giveaways": [
+  {
+   "id": 609,
+   "title": "Alien: Isolation",
+   "worth": "$39.99",
+   "platforms": "PC, Epic Games Store",
+   "end_date": "2026-12-29 23:59:00",
+   "url": "https://www.gamerpower.com/open/free-alien-isolation-epic-store",
+   "image": "https://www.gamerpower.com/offers/1b/6b32885ca554c.jpg"
+  },
   {
    "id": 3919,
    "title": "Two Skateboards Driving Simulator",
@@ -9,15 +18,6 @@
    "end_date": "2027-01-10 23:59:00",
    "url": "https://www.gamerpower.com/open/two-skateboards-driving-simulator-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b319c067c7f1.jpg"
-  },
-  {
-   "id": 3918,
-   "title": "Monument Valley 3",
-   "worth": "$14.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-28 23:59:00",
-   "url": "https://www.gamerpower.com/open/monument-valley-3-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b313689dea99.jpg"
   },
   {
    "id": 3555,
@@ -36,15 +36,6 @@
    "end_date": "2026-12-29 23:59:00",
    "url": "https://www.gamerpower.com/open/the-seven-enchantments-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b2ee6f83ade8.jpg"
-  },
-  {
-   "id": 3910,
-   "title": "Memoria",
-   "worth": "$19.99",
-   "platforms": "PC, GOG",
-   "end_date": "2026-12-28 23:59:00",
-   "url": "https://www.gamerpower.com/open/memoria-gog-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b2e7f484d570.jpg"
   },
   {
    "id": 3909,

@@ -1,6 +1,22 @@
 {
  "alerts": [
   {
+   "id": "1798485042039-24",
+   "at": "2026-12-28T19:10:42+00:00",
+   "title": "🎮 115 of your games are on sale",
+   "body": "17 at your price: Resident Evil 6, Mega Man 11, Roots of Pacha…. Biggest: Mega Man 11 87% off (£3.19 on Green Man Gaming). 14 of them are on Game Pass.",
+   "url": null,
+   "delivered": true
+  },
+  {
+   "id": "1798485041961-23",
+   "at": "2026-12-28T19:10:41+00:00",
+   "title": "🎁 Free game: Alien: Isolation",
+   "body": "Free on PC, Epic Games Store (normally $39.99) until 2026-12-29.",
+   "url": "https://www.gamerpower.com/open/free-alien-isolation-epic-store",
+   "delivered": true
+  },
+  {
    "id": "1798440670908-22",
    "at": "2026-12-28T06:51:10+00:00",
    "title": "🎁 Free game: Two Skateboards Driving Simulator",
