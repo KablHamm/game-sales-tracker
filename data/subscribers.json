@@ -1,12 +1,14 @@
 {
  "subscriptions": [
   {
-   "endpoint": "https://fcm.googleapis.com/fcm/send/dfkcTfD8lr4:APA91bF2Opz4fwGF4w3KoOuqbw3MRR8rOwV6OLU9PFdrir0rd0_I4RN1osREg8jSD9Fec1DHKn-hxjrqZ65j5UnYBH0ieR6RBvkL5WYcMsw5GpDgaY4-_5GSjBBw1JXXyehX5VebxsJr",
+   "endpoint": "https://fcm.googleapis.com/fcm/send/db8Q7BdHrME:APA91bHpT0ttyvrOx6DubzNhpuxwpozfpO7_8UyXZ6_EagbqEd-nI-C_RQ86ALpnKmFs7PYDTH5u6UrGEle5SgBTU_5erouhNq7SoBZSe0JqwL4H9IEpVzxUo3arf3-t92c6AUWiiFmQ",
    "keys": {
-    "p256dh": "BJMSlYweVbQ0FHeTI6NNf-QMPX4Yp9jA1-pk2X_xOpt-8Jwd7wcbIjotSwBP7PX_grvrMKL7AaN4yt2SzqYIuZ4",
-    "auth": "Xxp_N4JgfI8I4j5J_sZcoQ"
+    "p256dh": "BJc2zuDqGPhnE3Tfe4rLVcqtOjmUzymwghToRr3UqcP9pEGukN2WZkrMmELr9Itf2HhNOWZtG_PY8H49OsYzonQ",
+    "auth": "Hs05UOrwWTdGqd0SRF6i0A"
    },
-   "added": "2026-12-28T15:48:47.037Z"
+   "added": "2026-12-29T19:05:08.556Z",
+   "renewed_because": "the phone had no subscription any more (Chrome or Android dropped it)",
+   "installed_app": true
   }
  ]
 }
