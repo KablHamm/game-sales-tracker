@@ -1,14 +1,23 @@
 {
- "updated": "2026-12-30T06:42:30+00:00",
+ "updated": "2026-12-30T16:14:38+00:00",
  "giveaways": [
   {
-   "id": 3920,
-   "title": "The Survivalists",
-   "worth": "$24.99",
+   "id": 3922,
+   "title": "Another Crab's Treasure",
+   "worth": "$29.99",
    "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-30 23:59:00",
-   "url": "https://www.gamerpower.com/open/the-survivalists-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b33da71e62f7.jpg"
+   "end_date": "2026-12-31 23:59:00",
+   "url": "https://www.gamerpower.com/open/another-crabs-treasure-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b352b122c532.jpg"
+  },
+  {
+   "id": 3921,
+   "title": "Anna's Quest",
+   "worth": "$19.99",
+   "platforms": "PC, GOG",
+   "end_date": "2027-01-02 23:59:00",
+   "url": "https://www.gamerpower.com/open/annas-quest-gog-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b3510a9390fa.jpg"
   },
   {
    "id": 3919,

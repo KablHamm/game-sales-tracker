@@ -1,6 +1,30 @@
 {
  "alerts": [
   {
+   "id": "1798647279148-29",
+   "at": "2026-12-30T16:14:39+00:00",
+   "title": "🎮 115 of your games are on sale",
+   "body": "17 at your price: Resident Evil 6, Mega Man 11, Roots of Pacha…. Biggest: Mega Man 11 87% off (£3.19 on Green Man Gaming). 14 of them are on Game Pass.",
+   "url": null,
+   "delivered": false
+  },
+  {
+   "id": "1798647279148-28",
+   "at": "2026-12-30T16:14:39+00:00",
+   "title": "🎁 Free game: Anna's Quest",
+   "body": "Free on PC, GOG (normally $19.99) until 2027-01-02.",
+   "url": "https://www.gamerpower.com/open/annas-quest-gog-giveaway",
+   "delivered": false
+  },
+  {
+   "id": "1798647279147-27",
+   "at": "2026-12-30T16:14:39+00:00",
+   "title": "🎁 Free game: Another Crab's Treasure",
+   "body": "Free on PC, Epic Games Store (normally $29.99) until 2026-12-31.",
+   "url": "https://www.gamerpower.com/open/another-crabs-treasure-epic-games-giveaway",
+   "delivered": false
+  },
+  {
    "id": "1798582529447-26",
    "at": "2026-12-29T22:15:29+00:00",
    "title": "🎁 Free game: The Survivalists",
