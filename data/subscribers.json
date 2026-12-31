@@ -1,14 +1,3 @@
 {
- "subscriptions": [
-  {
-   "endpoint": "https://fcm.googleapis.com/fcm/send/eSaTnpQuWgE:APA91bFxbWE5aAG0D6Z9gAB8dO-sqXlCJ3T2GCFQDhybKgsTDw9v_UTZjmHZ6YOKUerW9zWUETUp5Smc4e4Ssjogq84BmrqGB4fFK5r0LUHo5GiLYrsKaY4DQmxhLbW3s6cdFGinOK5Q",
-   "keys": {
-    "p256dh": "BB3zkMgS3W_Ofx3Wb9ec4TWGoxHHcHs-vZXEtybLGy13U8ONq7oiM5LYFfoQp-JT4gkVjul1SPaAiMtWW4XrX8k",
-    "auth": "6m75A_HQEUvO3PNWzgZmkg"
-   },
-   "added": "2026-12-30T22:39:52.765Z",
-   "renewed_because": "the phone had no subscription any more (Chrome or Android dropped it)",
-   "installed_app": true
-  }
- ]
+ "subscriptions": []
 }
