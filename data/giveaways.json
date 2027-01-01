@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-31T16:29:39+00:00",
+ "updated": "2027-01-01T01:26:20+00:00",
  "giveaways": [
+  {
+   "id": 3924,
+   "title": "Mark of the Deep (Mobile)",
+   "worth": "$19.99",
+   "platforms": "Epic Games Store, iOS, Android",
+   "end_date": "2027-01-07 23:59:00",
+   "url": "https://www.gamerpower.com/open/mark-of-the-deep-mobile-epic-games-giveaway",
+   "image": "https://www.gamerpower.com/offers/1b/6b3683c6f3c55.jpg"
+  },
   {
    "id": 3923,
    "title": "PAYDAY 3",
@@ -9,15 +18,6 @@
    "end_date": "2027-01-07 23:59:00",
    "url": "https://www.gamerpower.com/open/payday-3-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b367c9252a53.jpg"
-  },
-  {
-   "id": 3922,
-   "title": "Another Crab's Treasure",
-   "worth": "$29.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-31 23:59:00",
-   "url": "https://www.gamerpower.com/open/another-crabs-treasure-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b352b122c532.jpg"
   },
   {
    "id": 3921,
@@ -47,15 +47,6 @@
    "image": "https://www.gamerpower.com/offers/1b/69cafab460c8e.jpg"
   },
   {
-   "id": 3909,
-   "title": "Calico (Mobile)",
-   "worth": "$11.99",
-   "platforms": "Epic Games Store, Android, iOS",
-   "end_date": "2026-12-31 23:59:00",
-   "url": "https://www.gamerpower.com/open/calico-mobile-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b2d4400c38b7.jpg"
-  },
-  {
    "id": 3887,
    "title": "Courier of the Dead",
    "worth": "$6.99",
@@ -63,15 +54,6 @@
    "end_date": "2027-01-03 23:59:00",
    "url": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway",
    "image": "https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg"
-  },
-  {
-   "id": 3886,
-   "title": "Bunnyhop",
-   "worth": "$4.99",
-   "platforms": "PC, Epic Games Store",
-   "end_date": "2026-12-31 23:59:00",
-   "url": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway",
-   "image": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg"
   },
   {
    "id": 3877,
